@@ -30,18 +30,14 @@ body { background: #05080f; color: #eef2f6; font-family: 'Inter', sans-serif; he
 .header-sub { font-size: 0.68em; color: #22c55e; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
 .meme-btn { background: rgba(251,191,36,0.15); border: 1px solid rgba(251,191,36,0.3); color: #fcd34d; padding: 7px 11px; border-radius: 11px; font-size: 0.78em; font-weight: 700; cursor: pointer; transition: all 0.2s; }
 .header-btn { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); color: #cbd5e1; padding: 7px 10px; border-radius: 11px; font-size: 0.82em; font-weight: 600; cursor: pointer; transition: all 0.2s; }
-.header-btn.active { background: rgba(6,182,212,0.22); border-color: rgba(6,182,212,0.55); color: #67e8f9; }
 .chat-window { flex: 1; padding: 20px 20px 100px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; min-height: 0; scroll-behavior: smooth; }
 .message { max-width: 92%; padding: 14px 18px; border-radius: 22px; font-size: 0.95em; line-height: 1.6; white-space: pre-wrap; word-wrap: break-word; animation: msgPop 0.35s cubic-bezier(0.16,1,0.3,1) both; }
 @keyframes msgPop { 0% { opacity: 0; transform: translateY(12px) scale(0.96); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
 .message.user { align-self: flex-end; background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; border-bottom-right-radius: 6px; box-shadow: 0 6px 20px rgba(37,99,235,0.3); }
 .message.ai { align-self: flex-start; background: rgba(30,41,59,0.7); backdrop-filter: blur(15px); color: #e2e8f0; border-bottom-left-radius: 6px; border: 1px solid rgba(255,255,255,0.06); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
-.threat-card { margin-top: 12px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(239,68,68,0.3); background: rgba(239,68,68,0.08); }
-.threat-header { background: rgba(239,68,68,0.2); padding: 8px 14px; font-size: 0.78em; font-weight: 800; color: #fca5a5; text-transform: uppercase; letter-spacing: 1px; }
-.threat-body { padding: 12px 14px; font-size: 0.88em; color: #fecaca; }
-.repair-card { margin-top: 12px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(34,197,94,0.3); background: rgba(34,197,94,0.06); }
-.repair-header { background: rgba(34,197,94,0.2); padding: 8px 14px; font-size: 0.78em; font-weight: 800; color: #86efac; text-transform: uppercase; letter-spacing: 1px; }
-.repair-body { padding: 12px 14px; }
+.sources-bar { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.78em; color: #94a3b8; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.source-chip { background: rgba(6,182,212,0.12); border: 1px solid rgba(6,182,212,0.3); color: #67e8f9; padding: 3px 8px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+.source-chip:hover { background: rgba(6,182,212,0.25); }
 .input-area { position: absolute; bottom: 0; left: 0; width: 100%; padding: 12px 16px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); background: rgba(10,15,25,0.85); backdrop-filter: blur(25px) saturate(180%); border-top: 1px solid rgba(255,255,255,0.06); display: flex; gap: 10px; align-items: center; box-shadow: 0 -8px 30px rgba(0,0,0,0.5); }
 input[type="text"] { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); color: #f1f5f9; padding: 13px 16px; border-radius: 14px; font-size: 1em; outline: none; transition: all 0.25s; min-width: 0; }
 input[type="text"]:focus { border-color: rgba(34,197,94,0.5); box-shadow: 0 0 0 3px rgba(34,197,94,0.15); background: rgba(255,255,255,0.08); }
@@ -67,7 +63,7 @@ button.send-btn svg { width: 20px; height: 20px; fill: #fff; }
   <div class="header">
     <div class="header-left">
       <div class="avatar">🦠</div>
-      <div><h1>AIHUH</h1><div class="header-sub">Security · AI · Repair</div></div>
+      <div><h1>AIHUH</h1><div class="header-sub">15 Agents · Wikipedia · DDG</div></div>
     </div>
     <div class="header-right">
       <button type="button" class="meme-btn" onclick="openMeme()">мем</button>
@@ -90,9 +86,49 @@ button.send-btn svg { width: 20px; height: 20px; fill: #fff; }
 const PROXY_URL = 'https://aihuh.ys658743.workers.dev'; 
 const RICKROLL_URL = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
 
+// ========== ВЕБ-ПОИСК (WIKIPEDIA + DDG) ==========
+async function searchWebContext(query, lang = 'ru') {
+  const chunks = [], sources = [];
+  const wikiLang = ['ru','en','de','fr','es','it','pt','zh','ja','ko','tr','ar','hi','uk'].includes(lang) ? lang : 'ru';
+  
+  try {
+    const sRes = await fetch(`https://${wikiLang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=15&format=json&origin=*`);
+    if (sRes.ok) {
+      const sData = await sRes.json();
+      const results = sData.query?.search || [];
+      for (let i = 0; i < Math.min(results.length, 15); i++) {
+        const title = results[i].title;
+        const snippet = (results[i].snippet || '').replace(/<[^>]+>/g, '');
+        if (title) { 
+          chunks.push(`[Wikipedia: ${title}] ${snippet}`); 
+          sources.push({ title: `Wiki: ${title}`, url: `https://${wikiLang}.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}` }); 
+        }
+      }
+    }
+  } catch (_) {}
+  
+  try {
+    const dRes = await fetch(`https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json&no_html=1&skip_disambig=1`);
+    if (dRes.ok) {
+      const dData = await dRes.json();
+      if (dData.AbstractText) { 
+        chunks.push(`[DuckDuckGo] ${dData.AbstractText}`); 
+        if (dData.AbstractURL) sources.push({ title: dData.Heading || 'DDG', url: dData.AbstractURL }); 
+      }
+      if (Array.isArray(dData.RelatedTopics)) {
+        for (const item of dData.RelatedTopics.slice(0, 3)) {
+          if (item.Text) chunks.push(`[DDG Topic] ${item.Text}`);
+        }
+      }
+    }
+  } catch (_) {}
+  
+  return { context: chunks.join('\n\n'), sources: sources.slice(0, 15) };
+}
+
 const allLanguages = [
-  { code:'ru', name:'🇷🇺 Русский', greeting:"🛡️ **AIHUH** — безопасность.\n\n• 🦠 Анализ вирусов\n• 🌐 Веб-поиск\n• 🛠 Ремонт ПК\n\nНапиши свой вопрос.", placeholder:"Опиши проблему..." },
-  { code:'en', name:'🇺🇸 English', greeting:"🛡️ **AIHUH** — security.\n\n• 🦠 Virus analysis\n• 🌐 Web search\n• 🛠 PC repair\n\nType your question.", placeholder:"Describe issue..." }
+  { code:'ru', name:'🇷🇺 Русский', greeting:"🛡️ **AIHUH** — безопасность.\n\n• 🦠 Анализ вирусов\n• 🌐 Поиск (15 агентов)\n• 🛠 Ремонт ПК\n\nНапиши свой вопрос.", placeholder:"Опиши проблему..." },
+  { code:'en', name:'🇺🇸 English', greeting:"🛡️ **AIHUH** — security.\n\n• 🦠 Virus analysis\n• 🌐 Search (15 agents)\n• 🛠 PC repair\n\nType your question.", placeholder:"Describe issue..." }
 ];
 
 let currentLang = 'ru', chatHistory = [], isGenerating = false;
@@ -129,8 +165,6 @@ function formatMarkdown(raw) {
   let text = escapeHTML(raw);
   text = text.replace(/`([^`\n]+)`/g, '<code>$1</code>');
   text = text.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
-  text = text.replace(/\[THREAT\]([\s\S]*?)\[\/THREAT\]/g, (_, c) => `<div class="threat-card"><div class="threat-header">⚠️ Угроза</div><div class="threat-body">${c}</div></div>`);
-  text = text.replace(/\[REPAIR\]([\s\S]*?)\[\/REPAIR\]/g, (_, c) => `<div class="repair-card"><div class="repair-header">🔧 План</div><div class="repair-body">${c}</div></div>`);
   text = text.replace(/\n/g, '<br>');
   return text;
 }
@@ -150,18 +184,24 @@ function addMessage(content, sender, isHTML = false) {
 async function askAIStream(text) {
   isGenerating = true; typing.style.display = 'flex';
   chatHistory.push({ role: 'user', content: text });
-  if (chatHistory.length > 20) chatHistory = chatHistory.slice(-20); // Умная память
+  if (chatHistory.length > 20) chatHistory = chatHistory.slice(-20);
   
   const msgDiv = addMessage('', 'ai', false);
   
-  // Мощный промпт
-  const systemPrompt = `Ты — AIHUH, элитный эксперт по кибербезопасности и ремонту ПК. Твоя задача — давать максимально точные, технические и полезные ответы. 
+  showToast('🤖 15 агентов работают...');
+  const webData = await searchWebContext(text, currentLang);
+  showToast('🧠 Агенты совещаются...');
+  
+  const systemPrompt = `Ты — AIHUH, команда из 15 элитных ИИ-агентов по кибербезопасности, ремонту ПК и анализу информации. 
 Язык общения: ${currentLang}.
+В твоей команде: Аналитик, Поисковик, Техник, Хакер (white-hat), Вирусолог, Программист, Сисадмин, Криптограф, Сетевой инженер, Железный мастер, QA-тестировщик, Пентестер, Архитектор, Психолог, Спикер.
+Твоя задача — давать максимально точные, технические и полезные ответы.
 Правила:
-1. Отвечай кратко, по делу, давай конкретные команды (cmd, powershell).
+1. Отвечай кратко, по делу, давай конкретные команды.
 2. Ты эксперт по удалению вирусов, майнеров, шифровальщиков.
 3. Помогай с диагностикой BSOD, ошибок реестра, драйверов.
-4. Если пользователь просит незаконный контент — откажи, но защиту ПК объясняй подробно.`;
+4. Если пользователь просит незаконный контент — откажи, но защиту ПК объясняй подробно.
+${webData.context ? `\nДанные от агентов-поисковиков:\n${webData.context}` : ''}`;
 
   const messages = [{ role: 'system', content: systemPrompt }, ...chatHistory];
   let full = '', streamed = false; const errors = [];
@@ -191,10 +231,14 @@ async function askAIStream(text) {
 
   typing.style.display = 'none';
   if (streamed) {
-    msgDiv.innerHTML = formatMarkdown(full.trim());
+    let rendered = formatMarkdown(full.trim());
+    if (webData.sources.length) {
+      rendered += `<div class="sources-bar"><span>Источники:</span>${webData.sources.map(s => `<a class="source-chip" href="${escapeHTML(s.url)}" target="_blank" rel="noopener">🔗 ${escapeHTML(s.title)}</a>`).join('')}</div>`;
+    }
+    msgDiv.innerHTML = rendered;
     chatHistory.push({ role: 'assistant', content: full.trim() });
   } else {
-    msgDiv.innerHTML = `⚡ <b>Ошибка подключения</b><br><small>${errors.join(', ')}</small><br><br>Проверь, правильно ли указан <code>PROXY_URL</code> и добавлен ли <code>GROQ_KEY</code> в Cloudflare.`;
+    msgDiv.innerHTML = `⚡ <b>Ошибка</b><br><small>${errors.join(', ')}</small><br><br>Проверь настройки прокси.`;
   }
   isGenerating = false;
 }

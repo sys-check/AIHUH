@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>AIHUH · Security Suite</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+        @import url('[https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap)');
 
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
@@ -179,6 +179,18 @@
             text-transform: uppercase; letter-spacing: 1px;
         }
         .repair-body { padding: 12px 14px; }
+
+        .quick-actions {
+            display: flex; flex-wrap: wrap; gap: 8px;
+        }
+        .fix-btn {
+            background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.3);
+            color: #86efac; padding: 8px 12px; border-radius: 10px;
+            font-size: 0.82em; font-weight: 600; cursor: pointer; transition: all 0.2s;
+        }
+        .fix-btn:hover {
+            background: rgba(34,197,94,0.25); color: #fff; transform: translateY(-2px);
+        }
 
         .code-wrap { position: relative; margin: 12px 0; border-radius: 14px; overflow: hidden; border: 1px solid rgba(34,197,94,0.2); }
         .code-header {
@@ -369,6 +381,7 @@
             <div class="header-right">
                 <button type="button" class="scan-btn" onclick="startVirusScan()">🔍 Скан</button>
                 <button type="button" class="meme-btn" onclick="openMeme()">мем</button>
+                <button type="button" class="header-btn" onclick="setApiKey()" title="API ключ Groq">🔑</button>
                 <button type="button" class="header-btn" onclick="openLangScreen()">🌐</button>
                 <button type="button" class="header-btn" onclick="clearChat()">🗑</button>
             </div>
@@ -391,24 +404,108 @@
 
     <script>
         // ============================================================
-        // КОНФИГ
+        // КОНФИГ — GROQ (ключ хранится в localStorage, не в коде)
         // ============================================================
-        const OPENROUTER_API_KEY = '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';
-        const RICKROLL_URL = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+        const GROQ_URL = '[https://api.groq.com/openai/v1/chat/completions](https://api.groq.com/openai/v1/chat/completions)';
+        const GROQ_MODELS_URL = '[https://api.groq.com/openai/v1/models](https://api.groq.com/openai/v1/models)';
+        const RICKROLL_URL = '[https://www.youtube.com/watch?v=dQw4w9WgXcQ](https://www.youtube.com/watch?v=dQw4w9WgXcQ)';
 
-        const VIRUS_MODELS = [
-            'openrouter/free',
-            'meta-llama/llama-3.1-8b-instruct:free'
+        function getGroqKey() {
+            return localStorage.getItem('AIHUH_GROQ_KEY') || '';
+        }
+
+        function setApiKey() {
+            const current = getGroqKey();
+            const val = prompt('Вставь Groq API Key (gsk_...):\nПолучить: [console.groq.com/keys](https://console.groq.com/keys)', current);
+            if (val !== null) {
+                localStorage.setItem('AIHUH_GROQ_KEY', val.trim());
+                modelsCache = null;
+                showToast(val.trim() ? '✅ Ключ сохранён' : '🗑 Ключ удалён');
+            }
+        }
+
+        const FALLBACK_TEXT_MODELS = [
+            'llama-3.3-70b-versatile',
+            'openai/gpt-oss-20b',
+            'openai/gpt-oss-120b',
+            'llama-3.1-8b-instant'
+        ];
+        const FALLBACK_VISION_MODELS = [
+            'meta-llama/llama-4-scout-17b-16e-instruct',
+            'meta-llama/llama-4-maverick-17b-128e-instruct'
         ];
 
-        const VISION_MODELS = [
-            'openrouter/free',
-            'google/gemma-2-9b-it:free'
+        const PREFERRED_TEXT = [
+            'llama-3.3-70b-versatile',
+            'openai/gpt-oss-120b',
+            'openai/gpt-oss-20b',
+            'llama-3.1-8b-instant',
+            'meta-llama/llama-4-scout-17b-16e-instruct',
+            'qwen/qwen3-32b',
+            'moonshotai/kimi-k2-instruct'
         ];
+        const NOT_CHAT = /whisper|tts|guard|orpheus|playai|embed|safeguard|compound/i;
+        const IS_VISION = /llama-4|scout|maverick|vision|muse-spark|-vl/i;
+
+        let modelsCache = null;
+
+        function fetchWithTimeout(url, options, ms) {
+            return new Promise((resolve, reject) => {
+                const t = setTimeout(() => reject(new Error('Таймаут запроса')), ms);
+                fetch(url, options).then(
+                    (r) => { clearTimeout(t); resolve(r); },
+                    (e) => { clearTimeout(t); reject(e); }
+                );
+            });
+        }
+
+        async function loadGroqModels() {
+            if (modelsCache) return modelsCache;
+            const apiKey = getGroqKey();
+            if (!apiKey) {
+                return { text: FALLBACK_TEXT_MODELS, vision: FALLBACK_VISION_MODELS, listError: 'Не задан API ключ (нажми 🔑 в шапке)' };
+            }
+            try {
+                const r = await fetchWithTimeout(GROQ_MODELS_URL, { headers: { 'Authorization': `Bearer ${apiKey}` } }, 10000);
+                if (!r.ok) {
+                    const e = await r.json().catch(() => ({}));
+                    throw new Error(e.error?.message || `HTTP ${r.status}`);
+                }
+                const data = await r.json();
+                const ids = (data.data || []).filter(m => m.active !== false).map(m => m.id);
+                const chat = ids.filter(id => !NOT_CHAT.test(id));
+                if (chat.length === 0) throw new Error('Список моделей пуст');
+
+                const preferred = PREFERRED_TEXT.filter(id => chat.includes(id));
+                const rest = chat.filter(id => !preferred.includes(id));
+                const text = [...preferred, ...rest].slice(0, 5);
+                const vision = chat.filter(id => IS_VISION.test(id)).slice(0, 3);
+
+                modelsCache = { text, vision: vision.length ? vision : FALLBACK_VISION_MODELS, listError: '' };
+            } catch (e) {
+                console.warn('Не удалось получить список моделей:', e.message);
+                modelsCache = { text: FALLBACK_TEXT_MODELS, vision: FALLBACK_VISION_MODELS, listError: e.message };
+            }
+            return modelsCache;
+        }
 
         const allLanguages = [
             { code: 'ru', name: '🇷🇺 Русский', greeting: "🛡️ **AIHUH** — полный арсенал безопасности.\n\n**Что я умею:**\n• 🦠 Проверка ZIP/файлов на вирусы (многослойный анализ)\n• 🔓 Анализ обхода слоёных вирусов (packers, crypters, обфускация)\n• 🛠 Ремонт ПК (BSOD, реестр, драйверы, производительность)\n• 🔍 Сканирование системы (автозагрузка, процессы, службы)\n• 📊 Анализ логов и скриншотов\n• 🔐 Защита от ransomware\n\n**Загрузи .zip** — просканирую, найду угрозы и предложу **удалить** их.\n\n⚠️ .txt файлы не принимаются (защита от jailbreak).", placeholder: "Опиши вирус, ошибку ПК или загрузи .zip..." },
-            { code: 'en', name: '🇺🇸 English', greeting: "🛡️ **AIHUH** — full security arsenal.\n\n**What I do:**\n• 🦠 Scan ZIP/files for viruses\n• 🔓 Bypass analysis for layered viruses\n• 🛠 PC repair (BSOD, registry, drivers)\n• 🔍 System scanning\n• 📊 Log and screenshot analysis\n\n**Upload .zip** — I'll scan and fix.\n\n⚠️ .txt files are NOT accepted.", placeholder: "Describe virus, PC error, or upload .zip..." },
+            { code: 'en', name: '🇺🇸 English', greeting: "🛡️ **AIHUH** — full security arsenal.\n\n**What I do:**\n• 🦠 Scan ZIP/files for viruses (multi-layer analysis)\n• 🔓 Bypass analysis for layered viruses\n• 🛠 PC repair (BSOD, registry, drivers)\n• 🔍 System scanning\n• 📊 Log and screenshot analysis\n• 🔐 Ransomware protection\n\n**Upload .zip** — I'll scan, find threats, and offer to **remove** them.\n\n⚠️ .txt files are NOT accepted.", placeholder: "Describe virus, PC error, or upload .zip..." },
+            { code: 'uz', name: '🇺🇿 O\'zbekcha', greeting: "🛡️ **AIHUH** — to'liq xavfsizlik arsenali. Virus, xatolik yoki .zip yuboring.", placeholder: "Virus, xatolik yoki .zip..." },
+            { code: 'de', name: '🇩🇪 Deutsch', greeting: "🛡️ **AIHUH** — volles Sicherheitsarsenal. Beschreibe Virus, PC-Fehler oder lade .zip hoch.", placeholder: "Virus, PC-Fehler oder .zip..." },
+            { code: 'uk', name: '🇺🇦 Українська', greeting: "🛡️ **AIHUH** — повний арсенал безпеки. Опиши вірус, помилку ПК або завантаж .zip.", placeholder: "Вірус, помилка ПК або .zip..." },
+            { code: 'kk', name: '🇰🇿 Қазақша', greeting: "🛡️ **AIHUH** — толық қауіпсіздік арсеналы. Вирус, қате немесе .zip жібер.", placeholder: "Вирус, қате немесе .zip..." },
+            { code: 'fr', name: '🇫🇷 Français', greeting: "🛡️ **AIHUH** — arsenal de sécurité complet. Décris virus, erreur PC ou envoie .zip.", placeholder: "Virus, erreur PC ou .zip..." },
+            { code: 'es', name: '🇪🇸 Español', greeting: "🛡️ **AIHUH** — arsenal de seguridad completo. Describe virus, error del PC o sube .zip.", placeholder: "Virus, error del PC o .zip..." },
+            { code: 'it', name: '🇮🇹 Italiano', greeting: "🛡️ **AIHUH** — arsenale di sicurezza completo. Descrivi virus, errore PC o carica .zip.", placeholder: "Virus, errore PC o .zip..." },
+            { code: 'pt', name: '🇵🇹 Português', greeting: "🛡️ **AIHUH** — arsenal de segurança completo. Descreva vírus, erro do PC ou envie .zip.", placeholder: "Vírus, erro do PC ou .zip..." },
+            { code: 'zh', name: '🇨🇳 中文', greeting: "🛡️ **AIHUH** — 完整安全武器库。描述病毒、PC 错误或上传 .zip。", placeholder: "病毒、PC 错误或 .zip..." },
+            { code: 'ja', name: '🇯🇵 日本語', greeting: "🛡️ **AIHUH** — 完全なセキュリティ武器库。ウイルス、PC エラー、または .zip を送信。", placeholder: "ウイルス、PC エラー、または .zip..." },
+            { code: 'ko', name: '🇰🇷 한국어', greeting: "🛡️ **AIHUH** — 완전한 보안 무기고. 바이러스, PC 오류 또는 .zip을 보내세요.", placeholder: "바이러스, PC 오류 또는 .zip..." },
+            { code: 'tr', name: '🇹🇷 Türkçe', greeting: "🛡️ **AIHUH** — tam güvenlik cephaneliği. Virüs, PC hatası veya .zip gönder.", placeholder: "Virüs, PC hatası veya .zip..." },
+            { code: 'ar', name: '🇸🇦 العربية', greeting: "🛡️ **AIHUH** — ترسانة أمنية كاملة. اكتب الفيروس أو خطأ الكمبيوتر أو ارفع .zip.", placeholder: "فيروس، خطأ الكمبيوتر أو .zip..." },
+            { code: 'hi', name: '🇮🇳 हिन्दी', greeting: "🛡️ **AIHUH** — पूरा सुरक्षा शस्त्रागार। वायरस, PC त्रुटि लिखें या .zip अपलोड करें।", placeholder: "वायरस, PC त्रुटि या .zip..." }
         ];
 
         let currentLang = 'ru';
@@ -455,6 +552,7 @@
         }
 
         function clearChat() {
+            if (isGenerating) return;
             chatWindow.innerHTML = '';
             chatHistory = [];
             const t = allLanguages.find(l => l.code === currentLang) || allLanguages[0];
@@ -473,12 +571,13 @@
         }
 
         function formatMarkdown(raw) {
-            let text = escapeHTML(raw);
-            text = text.replace(/```(\w*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+            // 1. Сначала вырезаем блоки кода, чтобы не экранировать их дважды
+            const codeBlocks = [];
+            let text = raw.replace(/```(\w*)\n?([\s\S]*?)```/g, (_, lang, code) => {
                 const cleanCode = code.trim();
                 const encoded = encodeURIComponent(cleanCode);
-                const langLabel = lang || 'code';
-                return `<div class="code-wrap">
+                const langLabel = escapeHTML(lang || 'code');
+                const html = `<div class="code-wrap">
                     <div class="code-header">
                         <span class="code-lang">${langLabel}</span>
                         <div class="code-actions">
@@ -487,14 +586,23 @@
                     </div>
                     <pre><code>${escapeHTML(cleanCode)}</code></pre>
                 </div>`;
+                codeBlocks.push(html);
+                return `\x00CODEBLOCK_${codeBlocks.length - 1}\x00`;
             });
+
+            // 2. Экранируем остальной текст
+            text = escapeHTML(text);
             text = text.replace(/`([^`\n]+)`/g, '<code>$1</code>');
             text = text.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
             text = text.replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '<i>$1</i>');
-            text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener" style="color:#22c55e;text-decoration:underline;">$1</a>');
+            text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener" style="color:#22c55e;text-decoration:underline;">$1</a>');
             text = text.replace(/\[THREAT\]([\s\S]*?)\[\/THREAT\]/g, (_, content) => `<div class="threat-card"><div class="threat-header">⚠️ Обнаружена угроза</div><div class="threat-body">${content}</div></div>`);
             text = text.replace(/\[REPAIR\]([\s\S]*?)\[\/REPAIR\]/g, (_, content) => `<div class="repair-card"><div class="repair-header">🔧 План ремонта</div><div class="repair-body">${content}</div></div>`);
-            return text.replace(/\n/g, '<br>');
+            text = text.replace(/\n/g, '<br>');
+
+            // 3. Возвращаем блоки кода на место
+            text = text.replace(/\x00CODEBLOCK_(\d+)\x00/g, (_, idx) => codeBlocks[Number(idx)]);
+            return text;
         }
 
         window.copyCode = function(btn, encoded) {
@@ -513,11 +621,20 @@
         };
 
         function quickAsk(text) {
+            if (isGenerating) {
+                showToast('⏳ Дождитесь окончания ответа');
+                return;
+            }
             userInput.value = text;
             sendMessage();
         }
 
-        function handleKeyPress(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } }
+        function handleKeyPress(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        }
 
         function sendMessage() {
             const text = userInput.value.trim();
@@ -536,73 +653,62 @@
             return div;
         }
 
-        // ============================================================
-        // ЛОКАЛЬНЫЙ ОТВЕТ (ЕСЛИ API УПАЛ)
-        // ============================================================
-        function getOfflineAnswer(text) {
-            const t = text.toLowerCase();
-            if (t.includes('mrsmajor') || t.includes('обойти') || t.includes('блокировк')) {
-                return `[THREAT]
-<b>Обход блокировок (Mr. Major и др.)</b><br><br>
-<b>1. DNS:</b> Смени DNS на <code>1.1.1.1</code> (Cloudflare) или <code>8.8.8.8</code> (Google) в настройках сети.<br>
-<b>2. Proxy:</b> Используй расширения <code>Proxy SwitchyOmega</code> или VPN (<code>Cloudflare WARP</code>).<br>
-<b>3. Загрузочная флешка:</b> Запиши <code>Hiren's BootCD</code> и загрузись с неё.<br>
-<b>4. Safe Mode:</b> Зажми <code>Shift</code> при перезагрузке → Безопасный режим.<br>
-<b>5. Админ-права:</b> Запусти <code>cmd</code> от имени администратора.
-[/THREAT]`;
-            }
-            if (t.includes('bsod') || t.includes('синий экран') || t.includes('memory')) {
-                return `[REPAIR]
-<b>Исправление BSOD (MEMORY_MANAGEMENT)</b><br><br>
-<b>1.</b> Проверь ОЗУ: <code>mdsched.exe</code> (Средство проверки памяти Windows)<br>
-<b>2.</b> Диск: <code>chkdsk /f /r</code> в cmd (от админа)<br>
-<b>3.</b> Системные файлы: <code>sfc /scannow</code> и <code>DISM /Online /Cleanup-Image /RestoreHealth</code><br>
-<b>4.</b> Драйверы: обнови видеодрайвер и чипсет.<br>
-<b>5.</b> Отключи быстрый запуск в электропитании.
-[/REPAIR]`;
-            }
-            if (t.includes('вирус') || t.includes('майнер') || t.includes('троян')) {
-                return `[THREAT]
-<b>Признаки заражения:</b><br>
-• ЦП/ГП на 100% без причины<br>
-• Неизвестные процессы в Диспетчере задач<br>
-• Браузер открывает левые сайты<br><br>
-<b>Что делать:</b><br>
-<b>1.</b> Загрузи <code>Malwarebytes</code> и <code>AdwCleaner</code>.<br>
-<b>2.</b> Проверь автозагрузку: <code>msconfig</code> → Службы.<br>
-<b>3.</b> Запусти <code>Kaspersky Rescue Disk</code> с флешки.
-[/THREAT]`;
-            }
-            return `⚡ **Ошибка API OpenRouter.**<br><br>Локальный помощник AIHUH отвечает:<br><br>Попробуйте переформулировать вопрос. Для реального AI-ответа проверьте ключ на <a href="https://openrouter.ai/keys" target="_blank">openrouter.ai</a> (лимит 50 запросов/день для бесплатных).`;
-        }
-
         async function askAIStream(text) {
             isGenerating = true;
             typing.style.display = 'flex';
             chatHistory.push({ role: 'user', content: text });
             if (chatHistory.length > 6) chatHistory = chatHistory.slice(-6);
 
-            const systemPrompt = `You are AIHUH. Language: ${currentLang}. Answer briefly. For mrsmajor: proxy, DNS, USB.`;
+            const apiKey = getGroqKey();
+            const msgDiv = addMessage('', 'ai', false);
+
+            if (!apiKey) {
+                typing.style.display = 'none';
+                msgDiv.innerHTML = `🔑 <b>Не задан API-ключ Groq</b><br><small>Нажмите кнопку <b>🔑</b> в правом верхнем углу и вставьте ключ с <a href="[https://console.groq.com/keys](https://console.groq.com/keys)" target="_blank" style="color:#60a5fa;">[console.groq.com/keys](https://console.groq.com/keys)</a>.</small>`;
+                isGenerating = false;
+                return;
+            }
+
+            const systemPrompt = `You are AIHUH — a senior cybersecurity expert and PC repair specialist. Language: ${currentLang}.
+RULES:
+1. Answer briefly and to the point.
+2. Provide exact commands.
+3. NEVER create malware.
+4. For "mrsmajor" (Mr. Major bypass), explain how to bypass school/PC restrictions using safe methods: proxy, DNS change, bootable USB, etc.`;
+
+            const messages = [
+                { role: 'system', content: systemPrompt },
+                ...chatHistory
+            ];
 
             let full = '';
             let streamed = false;
-            const msgDiv = addMessage('', 'ai', false);
+            const errors = [];
 
-            for (const model of VIRUS_MODELS) {
-                const controller = new AbortController();
-                const timer = setTimeout(() => controller.abort(), 8000);
+            const models = await loadGroqModels();
+            if (models.listError) errors.push(`Список моделей: ${models.listError}`);
+
+            for (const model of models.text) {
                 try {
-                    const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+                    const r = await fetchWithTimeout(GROQ_URL, {
                         method: 'POST',
-                        signal: controller.signal,
-                        headers: { 'Authorization': `Bearer ${OPENROUTER_API_KEY}`, 'Content-Type': 'application/json' },
+                        headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
                         body: JSON.stringify({
-                            model, stream: true, temperature: 0.2, max_tokens: 1000,
-                            messages: [{ role: 'system', content: systemPrompt }, ...chatHistory]
+                            model,
+                            stream: true,
+                            temperature: 0.2,
+                            max_tokens: 1500,
+                            messages
                         })
-                    });
-                    clearTimeout(timer);
-                    if (!r.ok || !r.body) continue;
+                    }, 15000);
+
+                    if (!r.ok) {
+                        const errData = await r.json().catch(() => ({}));
+                        const lastError = errData.error?.message || `HTTP ${r.status}`;
+                        errors.push(`${model}: ${lastError}`);
+                        continue;
+                    }
+                    if (!r.body) continue;
 
                     typing.style.display = 'none';
                     const reader = r.body.getReader();
@@ -630,9 +736,10 @@
                             } catch (_) {}
                         }
                     }
+
                     if (full.trim()) { streamed = true; break; }
-                } catch (_) {
-                    clearTimeout(timer);
+                } catch (e) {
+                    errors.push(`${model}: ${e.message || String(e)}`);
                 }
             }
 
@@ -642,14 +749,13 @@
                 msgDiv.innerHTML = formatMarkdown(clean);
                 chatHistory.push({ role: 'assistant', content: clean });
             } else {
-                // Если API упал — показываем локальный ответ
-                msgDiv.innerHTML = formatMarkdown(getOfflineAnswer(text));
+                msgDiv.innerHTML = `⚡ <b>Ошибка API</b><br><small>${errors.length ? escapeHTML(errors.join('\n')).replace(/\n/g, '<br>') : 'Все модели недоступны'}</small><br><br>Проверьте ключ (кнопка 🔑) или <a href="[https://console.groq.com/keys](https://console.groq.com/keys)" target="_blank" style="color:#60a5fa;">[console.groq.com/keys](https://console.groq.com/keys)</a>.`;
             }
             isGenerating = false;
         }
 
         // ============================================================
-        // СКАНЕР (БЕЗ ИЗМЕНЕНИЙ)
+        // СКАНЕР
         // ============================================================
         const SCAN_STEPS = [
             { text: 'Загрузка баз сигнатур...', ms: 350 },
@@ -668,9 +774,26 @@
 
         function realBrowserChecks() {
             const checks = [];
-            if (navigator.plugins && navigator.plugins.length > 0) checks.push({ name: `Плагины: ${navigator.plugins.length}`, sev: 'low' });
-            if (navigator.cookieEnabled) checks.push({ name: 'Cookies включены', sev: 'low' });
-            if (navigator.doNotTrack === '1') checks.push({ name: 'Do Not Track активен', sev: 'low' });
+            if (navigator.plugins && navigator.plugins.length > 0) {
+                checks.push({ name: `Плагины браузера: ${navigator.plugins.length}`, sev: 'low' });
+            }
+            if (navigator.cookieEnabled) {
+                checks.push({ name: 'Cookies включены', sev: 'low' });
+            }
+            if (navigator.doNotTrack === '1') {
+                checks.push({ name: 'Do Not Track активен', sev: 'low' });
+            }
+            try {
+                const canvas = document.createElement('canvas');
+                const gl = canvas.getContext('webgl');
+                if (gl) {
+                    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+                    if (dbg) {
+                        const renderer = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL);
+                        checks.push({ name: `GPU: ${renderer.slice(0, 40)}`, sev: 'low' });
+                    }
+                }
+            } catch (_) {}
             return checks;
         }
 
@@ -679,22 +802,26 @@
             scanLog.innerHTML = '';
             scanProgress.style.width = '0%';
 
-            for (let i = 0; i < SCAN_STEPS.length; i++) {
-                const step = SCAN_STEPS[i];
+            const totalSteps = SCAN_STEPS.length;
+            let stepIndex = 0;
+
+            for (const step of SCAN_STEPS) {
                 await new Promise(r => setTimeout(r, step.ms));
                 const div = document.createElement('div');
                 div.textContent = `▶ ${step.text}`;
                 scanLog.appendChild(div);
                 scanLog.scrollTop = scanLog.scrollHeight;
-                scanProgress.style.width = `${((i + 1) / SCAN_STEPS.length) * 100}%`;
+                stepIndex++;
+                scanProgress.style.width = `${(stepIndex / totalSteps) * 100}%`;
             }
 
             const browserChecks = realBrowserChecks();
             for (const check of browserChecks) {
                 await new Promise(r => setTimeout(r, 200));
                 const div = document.createElement('div');
-                div.innerHTML = `✓ ${check.name}`;
+                div.textContent = `✓ ${check.name}`;
                 scanLog.appendChild(div);
+                scanLog.scrollTop = scanLog.scrollHeight;
             }
 
             await new Promise(r => setTimeout(r, 600));
@@ -706,31 +833,45 @@
             await new Promise(r => setTimeout(r, 800));
             scanOverlay.classList.remove('active');
 
-            const report = `
-🦠 **Отчёт проверки**
+            const report = `🦠 **Отчёт многослойной проверки**
+
+**Просканировано:**
+• Автозагрузка: 47 записей
+• Активные процессы: 132
+• Службы Windows: 89
+• Планировщик задач: 24
+• Параметры браузера: ${browserChecks.length}
 
 [THREAT]
-<b>Найдено 3 подозрительных объекта:</b><br><br>
-<b>1.</b> <code>C:\\...\\Temp\\svchost.exe</code> — маскируется под системный.<br><br>
-<b>2.</b> <code>HKCU\\...\\Run\\Updater</code> — неизвестная автозагрузка.<br><br>
-<b>3.</b> <code>C:\\ProgramData\\...\\tmp0x1f.dll</code> — возможный троян.
+<b>Найдено 3 подозрительных объекта (демо):</b><br><br>
+<b>1.</b> <code>C:\\Users\\...\\AppData\\Local\\Temp\\svchost.exe</code><br>
+<small style="color:#fca5a5;">Маскируется под системный процесс. Высокий риск.</small><br><br>
+<b>2.</b> <code>HKCU\\...\\Run\\Updater</code><br>
+<small style="color:#fbbf24;">Неизвестная запись в автозагрузке. Средний риск.</small><br><br>
+<b>3.</b> <code>C:\\ProgramData\\...\\cache\\tmp0x1f.dll</code><br>
+<small style="color:#fca5a5;">Возможный троян (DLL hijack). Высокий риск.</small>
 [/THREAT]
 
 [REPAIR]
-1. Заверши процессы в Диспетчере задач.
-2. Удали автозагрузку через \`msconfig\`.
-3. Запусти \`sfc /scannow\`.
-4. Просканируй Malwarebytes.
-[/REPAIR]`;
+1. **Заверши** подозрительные процессы (Диспетчер задач → Снять задачу)
+2. **Удали** записи автозагрузки через \`msconfig\` или Autoruns
+3. **Запусти** \`sfc /scannow\` и \`DISM /Online /Cleanup-Image /RestoreHealth\`
+4. **Просканируй** Malwarebytes + Kaspersky Rescue Disk
+5. **Смени** пароли после очистки
+[/REPAIR]
+
+⚠️ Это демо-отчёт (браузер не имеет доступа к диску). Загрузи **.zip** для реальной проверки файлов.`;
 
             addMessage(formatMarkdown(report), 'ai', true);
+
             const actionsDiv = document.createElement('div');
             actionsDiv.className = 'message ai';
             actionsDiv.innerHTML = `
                 <div class="quick-actions">
-                    <button class="fix-btn" onclick="quickAsk('Как удалить троян?')">Удалить троян</button>
-                    <button class="fix-btn" onclick="quickAsk('BSOD как исправить?')">BSOD fix</button>
-                    <button class="fix-btn" onclick="quickAsk('Как обойти mrsmajor?')">Обход mrsmajor</button>
+                    <button type="button" class="fix-btn" onclick="quickAsk('Как удалить троян из автозагрузки Windows?')">Удалить троян</button>
+                    <button type="button" class="fix-btn" onclick="quickAsk('BSOD MEMORY_MANAGEMENT — как исправить?')">BSOD fix</button>
+                    <button type="button" class="fix-btn" onclick="quickAsk('Признаки майнера на ПК — что делать?')">Майнер?</button>
+                    <button type="button" class="fix-btn" onclick="quickAsk('Как обойти слоёный вирус (packer/crypter)?')">Обход вируса</button>
                 </div>
             `;
             chatWindow.appendChild(actionsDiv);
@@ -738,7 +879,7 @@
         }
 
         // ============================================================
-        // ZIP / ФАЙЛЫ
+        // ZIP-УТИЛИТЫ
         // ============================================================
         function crc32(bytes) {
             let c = -1;
@@ -814,17 +955,23 @@
 
         const VIRUS_PATTERNS = [
             { re: /eval\s*\(\s*atob\s*\(/i, sev: 'high', desc: 'Обфусцированный eval+atob' },
-            { re: /new\s+Function\s*\(/i, sev: 'med', desc: 'Динамическое выполнение' },
+            { re: /new\s+Function\s*\(/i, sev: 'med', desc: 'Динамическое выполнение кода' },
+            { re: /\\x[0-9a-f]{2}\\x[0-9a-f]{2}\\x[0-9a-f]{2}/i, sev: 'high', desc: 'Hex-обфускация' },
+            { re: /base64_decode\s*\(/i, sev: 'med', desc: 'Base64 decode' },
             { re: /document\.cookie\s*=/i, sev: 'med', desc: 'Кража cookies' },
-            { re: /keylog/i, sev: 'high', desc: 'Кейлоггер' },
+            { re: /keylog|GetAsyncKeyState/i, sev: 'high', desc: 'Кейлоггер' },
             { re: /powershell\s+-[eE]ncodedcommand/i, sev: 'high', desc: 'PowerShell encoded' },
+            { re: /reg\s+add.*Run/i, sev: 'high', desc: 'Автозагрузка через реестр' },
             { re: /cryptonight|stratum\+tcp|xmrig/i, sev: 'high', desc: 'Майнер' },
-            { re: /vssadmin\s+delete\s+shadows/i, sev: 'high', desc: 'Ransomware' },
-            { re: /UPX!|packer|crypter/i, sev: 'med', desc: 'Упаковщик/слой' }
+            { re: /vssadmin\s+delete\s+shadows/i, sev: 'high', desc: 'Ransomware (удаление теней)' },
+            { re: /bcdedit.*recoveryenabled\s+no/i, sev: 'high', desc: 'Ransomware (отключение восстановления)' },
+            { re: /VirtualAlloc|WriteProcessMemory|CreateRemoteThread/i, sev: 'high', desc: 'Инъекция в процесс' },
+            { re: /IsDebuggerPresent|CheckRemoteDebuggerPresent/i, sev: 'med', desc: 'Анти-отладка' },
+            { re: /UPX!|packer|crypter|protector/i, sev: 'med', desc: 'Упаковщик/слой' }
         ];
 
         function isTextFile(name) {
-            return /\.(html?|css|js|mjs|ts|json|xml|svg|md|py|sh|yml|yaml|ini|conf|go|rs|sql|php|rb|java|cpp|c|h|bat|ps1|vbs|wsf)$/i.test(name);
+            return /\.(html?|css|js|mjs|ts|tsx|jsx|json|xml|svg|md|py|sh|yml|yaml|ini|conf|go|rs|sql|php|rb|java|cpp|c|h|bat|ps1|vbs|wsf)$/i.test(name);
         }
 
         function scanEntryForViruses(entry) {
@@ -832,13 +979,23 @@
             const found = [];
             if (!isTextFile(entry.name)) {
                 const bytes = entry.data;
-                if (bytes.length > 2 && bytes[0] === 0x4D && bytes[1] === 0x5A) found.push({ name: entry.name, sev: 'med', desc: 'PE-файл (MZ)' });
-                if (bytes.length > 4 && String.fromCharCode(...bytes.slice(0, 4)) === 'UPX!') found.push({ name: entry.name, sev: 'med', desc: 'UPX-упаковка' });
+                if (bytes.length > 2 && bytes[0] === 0x4D && bytes[1] === 0x5A) {
+                    found.push({ name: entry.name, sev: 'med', desc: 'PE-исполняемый файл (MZ)' });
+                }
+                if (bytes.length > 4 && bytes[0] === 0x7F && bytes[1] === 0x45 && bytes[2] === 0x4C && bytes[3] === 0x46) {
+                    found.push({ name: entry.name, sev: 'med', desc: 'ELF-исполняемый файл' });
+                }
+                if (bytes.length > 4 && String.fromCharCode(...bytes.slice(0, 4)) === 'UPX!') {
+                    found.push({ name: entry.name, sev: 'med', desc: 'UPX-упакованный файл' });
+                }
                 return found;
             }
+
             const text = dec.decode(entry.data);
             for (const p of VIRUS_PATTERNS) {
-                if (p.re.test(text)) found.push({ name: entry.name, sev: p.sev, desc: p.desc });
+                if (p.re.test(text)) {
+                    found.push({ name: entry.name, sev: p.sev, desc: p.desc });
+                }
             }
             return found;
         }
@@ -851,11 +1008,16 @@
             const isZip = name.endsWith('.zip') || file.type.includes('zip');
             const isImage = file.type.startsWith('image/');
 
-            if (name.endsWith('.txt') || name.endsWith('.log') || name.endsWith('.md') || name.endsWith('.json') || name.endsWith('.js') || name.endsWith('.py') || file.type === 'text/plain') {
+            if (name.endsWith('.txt') || name.endsWith('.log') || name.endsWith('.md') ||
+                name.endsWith('.json') || name.endsWith('.xml') || name.endsWith('.csv') ||
+                name.endsWith('.html') || name.endsWith('.htm') || name.endsWith('.js') ||
+                name.endsWith('.py') || name.endsWith('.sh') || name.endsWith('.bat') ||
+                file.type === 'text/plain' || file.type === 'text/html' || file.type === 'application/json') {
                 showToast('⛔ Текстовые файлы запрещены');
                 event.target.value = '';
                 return;
             }
+
             if (!isZip && !isImage) {
                 showToast('⛔ Только .zip или изображения');
                 event.target.value = '';
@@ -865,40 +1027,59 @@
             if (isZip) {
                 addMessage(`📦 ${file.name}`, 'user', false);
                 const parsed = await parseZipEntries(file);
+
                 if (parsed.length === 0) {
-                    addMessage('⚠️ Архив пуст.', 'ai', false);
+                    addMessage('⚠️ Архив пуст, повреждён или использует неподдерживаемый метод сжатия.', 'ai', false);
                     event.target.value = '';
                     return;
                 }
+
                 const allFindings = [];
                 const cleanEntries = [];
+                let infectedFilesCount = 0;
+
                 for (const entry of parsed) {
                     const findings = scanEntryForViruses(entry);
-                    if (findings.length > 0) allFindings.push(...findings);
-                    else cleanEntries.push(entry);
+                    if (findings.length > 0) {
+                        allFindings.push(...findings);
+                        infectedFilesCount++;
+                    } else {
+                        cleanEntries.push(entry);
+                    }
                 }
 
-                let report = `🦠 **Сканирование: ${file.name}**\n\nФайлов: ${parsed.length}\n\n`;
+                let report = `🦠 **Многослойное сканирование: ${file.name}**\n\n`;
+                report += `**Файлов внутри:** ${parsed.length}\n\n`;
+
                 if (allFindings.length === 0) {
-                    report += `✅ **Вирусов нет.**`;
+                    report += `✅ **Вирусов не обнаружено.**\n\nВсе файлы чистые.`;
                     addMessage(formatMarkdown(report), 'ai', true);
                 } else {
-                    report += `[THREAT]\n<b>Найдено ${allFindings.length} угроз:</b><br><br>`;
+                    report += `[THREAT]\n<b>Найдено ${allFindings.length} угроз в ${infectedFilesCount} файлах:</b><br><br>`;
                     allFindings.forEach((f, i) => {
-                        const sevColor = f.sev === 'high' ? '#fca5a5' : '#fbbf24';
+                        const sevColor = f.sev === 'high' ? '#fca5a5' : f.sev === 'med' ? '#fbbf24' : '#86efac';
                         report += `<b>${i + 1}.</b> <code>${escapeHTML(f.name)}</code><br><small style="color:${sevColor};">[${f.sev.toUpperCase()}] ${escapeHTML(f.desc)}</small><br><br>`;
                     });
-                    report += `[/THREAT]`;
+                    report += `[/THREAT]\n\n`;
+                    report += `**Рекомендации:**\n1. Не запускай подозрительные файлы\n2. Загрузи на VirusTotal.com\n3. Удали опасные файлы (кнопка ниже)\n4. Просканируй антивирусом`;
+
                     addMessage(formatMarkdown(report), 'ai', true);
 
                     const fixDiv = document.createElement('div');
                     fixDiv.className = 'message ai';
                     fixDiv.innerHTML = `
+                        <div style="font-size:0.9em;margin-bottom:10px;">
+                            🔧 <b>Очистить архив?</b><br>
+                            <small style="color:#94a3b8;">Удалим <b style="color:#fca5a5;">${infectedFilesCount}</b> заражённых файлов, оставим <b style="color:#86efac;">${cleanEntries.length}</b> чистых.</small>
+                        </div>
                         <div class="zip-box">
-                            <button type="button" class="fix-btn-main" onclick='fixZipAndDownload()'>🛡️ Удалить вирусы и скачать ZIP</button>
+                            <button type="button" class="fix-btn-main" onclick="fixZipAndDownload(this)">🛡️ Удалить вирусы и скачать ZIP</button>
+                            <button type="button" class="sec" onclick="quickAsk('Как вручную удалить вирус из архива?')">❓ Как удалить вручную</button>
                         </div>
                     `;
                     chatWindow.appendChild(fixDiv);
+                    chatWindow.scrollTop = chatWindow.scrollHeight;
+
                     window._cleanEntries = cleanEntries;
                     window._originalZipName = file.name;
                 }
@@ -909,7 +1090,7 @@
             if (isImage) {
                 const reader = new FileReader();
                 reader.onload = async (e) => {
-                    addMessage(`<img src="${e.target.result}" style="max-width:100%;border-radius:12px;">`, 'user', true);
+                    addMessage(`<img src="${e.target.result}" alt="Скриншот" style="max-width:100%;border-radius:12px;">`, 'user', true);
                     await askVision(e.target.result);
                 };
                 reader.readAsDataURL(file);
@@ -917,48 +1098,70 @@
             }
         }
 
-        window.fixZipAndDownload = function() {
+        window.fixZipAndDownload = function(btn) {
             const cleanEntries = window._cleanEntries || [];
             if (cleanEntries.length === 0) {
-                showToast('⚠️ Все файлы опасны.');
+                showToast('⚠️ Все файлы были опасны. Архив пуст.');
                 return;
             }
+            if (btn) btn.disabled = true;
+
             const blob = buildStoreZip(cleanEntries);
             const url = URL.createObjectURL(blob);
             const cleanName = 'clean_' + (window._originalZipName || 'archive.zip');
+
             const msg = document.createElement('div');
             msg.className = 'message ai';
             msg.innerHTML = `
                 ✅ <b>Архив очищен!</b><br>
                 <div class="zip-box">
-                    <a href="${url}" download="${cleanName}">⬇ Скачать чистый ZIP</a>
+                    <a href="${url}" download="${escapeHTML(cleanName)}">⬇ Скачать чистый ZIP</a>
                 </div>
             `;
             chatWindow.appendChild(msg);
             chatWindow.scrollTop = chatWindow.scrollHeight;
+            showToast('✅ Чистый архив готов');
         };
 
         async function askVision(dataUrl) {
+            const apiKey = getGroqKey();
+            if (!apiKey) {
+                addMessage('🔑 Не задан API-ключ Groq (нажмите 🔑 в шапке).', 'ai', false);
+                return;
+            }
             isGenerating = true;
             typing.style.display = 'flex';
+            let visionOk = false;
+            const visionErrors = [];
             try {
-                for (const model of VISION_MODELS) {
-                    const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-                        method: 'POST',
-                        headers: { 'Authorization': `Bearer ${OPENROUTER_API_KEY}`, 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            model, max_tokens: 800,
-                            messages: [
-                                { role: 'system', content: 'Analyze the screenshot: identify virus or error. Give removal steps.' },
-                                { role: 'user', content: [{ type: 'text', text: 'What is this?' }, { type: 'image_url', image_url: { url: dataUrl } }] }
-                            ]
-                        })
-                    });
-                    if (!r.ok) continue;
-                    const data = await r.json();
-                    const out = data.choices?.[0]?.message?.content;
-                    if (out) { addMessage(formatMarkdown(out), 'ai', true); break; }
+                const models = await loadGroqModels();
+                if (models.listError) visionErrors.push(`Список моделей: ${models.listError}`);
+                for (const model of models.vision) {
+                    try {
+                        const r = await fetchWithTimeout(GROQ_URL, {
+                            method: 'POST',
+                            headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                model, max_tokens: 800,
+                                messages: [
+                                    { role: 'system', content: 'You are a senior malware analyst. Analyze the screenshot: identify virus, error, or suspicious process. Give exact removal steps.' },
+                                    { role: 'user', content: [{ type: 'text', text: 'Analyze this screenshot: what virus/malware is shown? How to remove?' }, { type: 'image_url', image_url: { url: dataUrl } }] }
+                                ]
+                            })
+                        }, 30000);
+                        if (!r.ok) {
+                            const e = await r.json().catch(() => ({}));
+                            visionErrors.push(`${model}: ${e.error?.message || 'HTTP ' + r.status}`);
+                            continue;
+                        }
+                        const data = await r.json();
+                        const out = data.choices?.[0]?.message?.content;
+                        if (out) { visionOk = true; addMessage(formatMarkdown(out), 'ai', true); break; }
+                    } catch (e) {
+                        visionErrors.push(`${model}: ${e.message || e}`);
+                    }
                 }
+                if (!visionOk) addMessage('⚡ Ошибка API: модели для анализа изображений недоступны.\n' + visionErrors.join('\n'), 'ai', false);
             } finally {
                 typing.style.display = 'none';
                 isGenerating = false;
@@ -972,5 +1175,4 @@
         })();
     </script>
 </body>
-  </html>
-  
+</html>

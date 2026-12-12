@@ -119,6 +119,9 @@
             font-weight: 600; cursor: pointer; transition: all 0.2s;
         }
         .header-btn:hover { background: rgba(255,255,255,0.12); color: #fff; transform: translateY(-2px); }
+        .header-btn.active {
+            background: rgba(6,182,212,0.22); border-color: rgba(6,182,212,0.55); color: #67e8f9;
+        }
         .scan-btn {
             background: linear-gradient(135deg, #22c55e, #16a34a); border: none;
             color: #fff; padding: 7px 12px; border-radius: 11px; font-size: 0.82em;
@@ -157,6 +160,19 @@
             border: 1px solid rgba(255,255,255,0.06);
             box-shadow: 0 6px 20px rgba(0,0,0,0.3);
         }
+
+        .sources-bar {
+            margin-top: 10px; padding-top: 8px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            font-size: 0.78em; color: #94a3b8;
+            display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+        }
+        .source-chip {
+            background: rgba(6,182,212,0.12); border: 1px solid rgba(6,182,212,0.3);
+            color: #67e8f9; padding: 3px 8px; border-radius: 8px;
+            text-decoration: none; font-weight: 600;
+        }
+        .source-chip:hover { background: rgba(6,182,212,0.25); }
 
         .threat-card {
             margin-top: 12px; border-radius: 14px; overflow: hidden;
@@ -236,12 +252,12 @@
             padding: 12px 16px; padding-bottom: calc(12px + env(safe-area-inset-bottom));
             background: rgba(10,15,25,0.85); backdrop-filter: blur(25px) saturate(180%);
             border-top: 1px solid rgba(255,255,255,0.06);
-            display: flex; gap: 12px; align-items: center;
+            display: flex; gap: 10px; align-items: center;
             box-shadow: 0 -8px 30px rgba(0,0,0,0.5);
         }
         .attach-btn {
             background: rgba(255,255,255,0.06); color: #94a3b8; border: 1px solid rgba(255,255,255,0.08);
-            width: 46px; height: 46px; border-radius: 14px; cursor: pointer;
+            width: 44px; height: 44px; border-radius: 14px; cursor: pointer;
             display: flex; justify-content: center; align-items: center; flex-shrink: 0; transition: all 0.2s;
         }
         .attach-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
@@ -250,8 +266,8 @@
 
         input[type="text"], input[type="password"] {
             flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
-            color: #f1f5f9; padding: 14px 18px; border-radius: 14px; font-size: 1em;
-            outline: none; transition: all 0.25s;
+            color: #f1f5f9; padding: 13px 16px; border-radius: 14px; font-size: 1em;
+            outline: none; transition: all 0.25s; min-width: 0;
         }
         input[type="text"]:focus, input[type="password"]:focus {
             border-color: rgba(34,197,94,0.5);
@@ -262,7 +278,7 @@
 
         button.send-btn {
             background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; border: none;
-            width: 46px; height: 46px; border-radius: 14px; cursor: pointer;
+            width: 44px; height: 44px; border-radius: 14px; cursor: pointer;
             display: flex; justify-content: center; align-items: center; flex-shrink: 0;
             transition: all 0.25s; box-shadow: 0 6px 20px rgba(34,197,94,0.4);
         }
@@ -414,9 +430,10 @@
             </div>
             <div class="header-right">
                 <button type="button" class="scan-btn" onclick="startVirusScan()">🔍 Скан</button>
+                <button type="button" class="header-btn active" id="webSearchToggle" onclick="toggleWebSearch()" title="Веб-поиск (Wikipedia + DuckDuckGo)">🌐 Поиск: Авто</button>
                 <button type="button" class="meme-btn" onclick="openMeme()">мем</button>
                 <button type="button" class="header-btn" onclick="openKeyModal()" title="API ключ Groq">🔑</button>
-                <button type="button" class="header-btn" onclick="openLangScreen()">🌐</button>
+                <button type="button" class="header-btn" onclick="openLangScreen()">🗣</button>
                 <button type="button" class="header-btn" onclick="clearChat()">🗑</button>
             </div>
         </div>
@@ -438,13 +455,36 @@
 
     <script>
         // ============================================================
-        // КОНФИГ — GROQ
+        // КОНФИГ — GROQ + LOCALSTORAGE
         // ============================================================
         const DEFAULT_GROQ_KEY = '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';
         const STORAGE_KEY = 'AIHUH_GROQ_KEY';
         const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
         const GROQ_MODELS_URL = 'https://api.groq.com/openai/v1/models';
         const RICKROLL_URL = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+
+        // Режим поиска: 'auto' | 'always' | 'off'
+        let webSearchMode = 'auto';
+
+        function toggleWebSearch() {
+            const btn = document.getElementById('webSearchToggle');
+            if (webSearchMode === 'auto') {
+                webSearchMode = 'always';
+                btn.textContent = '🌐 Поиск: Всегда';
+                btn.classList.add('active');
+                showToast('🌐 Поиск включён для всех запросов');
+            } else if (webSearchMode === 'always') {
+                webSearchMode = 'off';
+                btn.textContent = '🌐 Поиск: Выкл';
+                btn.classList.remove('active');
+                showToast('🚫 Веб-поиск выключен');
+            } else {
+                webSearchMode = 'auto';
+                btn.textContent = '🌐 Поиск: Авто';
+                btn.classList.add('active');
+                showToast('🤖 Автоматический веб-поиск');
+            }
+        }
 
         function getGroqKey() {
             return (localStorage.getItem(STORAGE_KEY) || '').trim() || DEFAULT_GROQ_KEY;
@@ -540,17 +580,80 @@
             return modelsCache;
         }
 
+        // ============================================================
+        // БЕСПЛАТНЫЙ ВЕБ-ПОИСК (Wikipedia + DuckDuckGo)
+        // ============================================================
+        function needsWebSearch(query) {
+            if (webSearchMode === 'off') return false;
+            if (webSearchMode === 'always') return true;
+            return /(кто|что такое|когда|где|сколько|версия|цена|вышел|новости|сравни|ошибка|код ошибки|bsod|who|what|when|latest|cve|exploit)/i.test(query);
+        }
+
+        async function searchWebContext(query, lang = 'ru') {
+            const chunks = [];
+            const sources = [];
+            const wikiLang = ['ru', 'en', 'de', 'fr', 'es', 'it', 'pt', 'zh', 'ja', 'ko', 'tr', 'ar', 'hi', 'uk'].includes(lang) ? lang : 'ru';
+
+            // 1. Wikipedia Search + Summary
+            try {
+                const searchUrl = `https://${wikiLang}.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(query)}&limit=3&format=json&origin=*`;
+                const sRes = await fetchWithTimeout(searchUrl, {}, 6000);
+                if (sRes.ok) {
+                    const sData = await sRes.json();
+                    const titles = sData[1] || [];
+                    const links = sData[3] || [];
+                    for (let i = 0; i < Math.min(titles.length, 2); i++) {
+                        const sumUrl = `https://${wikiLang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(titles[i])}`;
+                        const pRes = await fetchWithTimeout(sumUrl, {}, 6000);
+                        if (pRes.ok) {
+                            const pData = await pRes.json();
+                            const pageUrl = links[i] || pData.content_urls?.desktop?.page || '';
+                            if (pData.extract) {
+                                chunks.push(`[Wikipedia: ${pData.title}] ${pData.extract}`);
+                                if (pageUrl) sources.push({ title: `Wiki: ${pData.title}`, url: pageUrl });
+                            }
+                        }
+                    }
+                }
+            } catch (_) {}
+
+            // 2. DuckDuckGo Instant Answer
+            try {
+                const ddgUrl = `https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json&no_html=1&skip_disambig=1`;
+                const dRes = await fetchWithTimeout(ddgUrl, {}, 6000);
+                if (dRes.ok) {
+                    const dData = await dRes.json();
+                    if (dData.AbstractText) {
+                        chunks.push(`[DuckDuckGo] ${dData.AbstractText}`);
+                        if (dData.AbstractURL) {
+                            sources.push({ title: dData.Heading || 'DuckDuckGo', url: dData.AbstractURL });
+                        }
+                    }
+                    if (Array.isArray(dData.RelatedTopics)) {
+                        for (const item of dData.RelatedTopics.slice(0, 2)) {
+                            if (item.Text) chunks.push(`[DuckDuckGo Topic] ${item.Text}`);
+                        }
+                    }
+                }
+            } catch (_) {}
+
+            return {
+                context: chunks.slice(0, 4).join('\n\n'),
+                sources: sources.slice(0, 3)
+            };
+        }
+
         const allLanguages = [
-            { code: 'ru', name: '🇷🇺 Русский', greeting: "🛡️ **AIHUH** — полный арсенал безопасности.\n\n**Что я умею:**\n• 🦠 Проверка ZIP/файлов на вирусы (многослойный анализ)\n• 🔓 Анализ обхода слоёных вирусов (packers, crypters, обфускация)\n• 🛠 Ремонт ПК (BSOD, реестр, драйверы, производительность)\n• 🔍 Сканирование системы (автозагрузка, процессы, службы)\n• 📊 Анализ логов и скриншотов\n• 🔐 Защита от ransomware\n\n**Загрузи .zip** — просканирую, найду угрозы и предложу **удалить** их.\n\n⚠️ .txt файлы не принимаются (защита от jailbreak).", placeholder: "Опиши вирус, ошибку ПК или загрузи .zip..." },
-            { code: 'en', name: '🇺🇸 English', greeting: "🛡️ **AIHUH** — full security arsenal.\n\n**What I do:**\n• 🦠 Scan ZIP/files for viruses (multi-layer analysis)\n• 🔓 Bypass analysis for layered viruses\n• 🛠 PC repair (BSOD, registry, drivers)\n• 🔍 System scanning\n• 📊 Log and screenshot analysis\n• 🔐 Ransomware protection\n\n**Upload .zip** — I'll scan, find threats, and offer to **remove** them.\n\n⚠️ .txt files are NOT accepted.", placeholder: "Describe virus, PC error, or upload .zip..." },
+            { code: 'ru', name: '🇷🇺 Русский', greeting: "🛡️ **AIHUH** — полный арсенал безопасности.\n\n**Что я умею:**\n• 🦠 Проверка ZIP/файлов на вирусы (многослойный анализ)\n• 🔓 Анализ обхода слоёных вирусов (packers, crypters, обфускация)\n• 🛠 Ремонт ПК (BSOD, реестр, драйверы, производительность)\n• 🌐 Поиск фактов в сети (Wikipedia + DuckDuckGo)\n• 📊 Анализ логов и скриншотов\n\n**Загрузи .zip** — просканирую, найду угрозы и предложу **удалить** их.\n\n⚠️ .txt файлы не принимаются.", placeholder: "Опиши вирус, ошибку ПК или загрузи .zip..." },
+            { code: 'en', name: '🇺🇸 English', greeting: "🛡️ **AIHUH** — full security arsenal.\n\n**What I do:**\n• 🦠 Scan ZIP/files for viruses (multi-layer analysis)\n• 🔓 Bypass analysis for layered viruses\n• 🛠 PC repair (BSOD, registry, drivers)\n• 🌐 Live web context (Wikipedia + DuckDuckGo)\n• 📊 Log and screenshot analysis\n\n**Upload .zip** — I'll scan, find threats, and offer to **remove** them.\n\n⚠️ .txt files are NOT accepted.", placeholder: "Describe virus, PC error, or upload .zip..." },
             { code: 'uz', name: '🇺🇿 O\'zbekcha', greeting: "🛡️ **AIHUH** — to'liq xavfsizlik arsenali. Virus, xatolik yoki .zip yuboring.", placeholder: "Virus, xatolik yoki .zip..." },
             { code: 'de', name: '🇩🇪 Deutsch', greeting: "🛡️ **AIHUH** — volles Sicherheitsarsenal. Beschreibe Virus, PC-Fehler oder lade .zip hoch.", placeholder: "Virus, PC-Fehler oder .zip..." },
             { code: 'uk', name: '🇺🇦 Українська', greeting: "🛡️ **AIHUH** — повний арсенал безпеки. Опиши вірус, помилку ПК або завантаж .zip.", placeholder: "Вірус, помилка ПК або .zip..." },
             { code: 'kk', name: '🇰🇿 Қазақша', greeting: "🛡️ **AIHUH** — толық қауіпсіздік арсеналы. Вирус, қате немесе .zip жібер.", placeholder: "Вирус, қате немесе .zip..." },
             { code: 'fr', name: '🇫🇷 Français', greeting: "🛡️ **AIHUH** — arsenal de sécurité complet. Décris virus, erreur PC ou envoie .zip.", placeholder: "Virus, erreur PC ou .zip..." },
             { code: 'es', name: '🇪🇸 Español', greeting: "🛡️ **AIHUH** — arsenal de seguridad completo. Describe virus, error del PC o sube .zip.", placeholder: "Virus, error del PC o .zip..." },
-            { code: 'it', name: '🇮🇹 Italiano', greeting: "🛡️ **AIHUH** — arsenale di sicurezza completo. Descrivi virus, errore PC o carica .zip.", placeholder: "Virus, errore PC o .zip..." },
-            { code: 'pt', name: '🇵🇹 Português', greeting: "🛡️ **AIHUH** — arsenal de segurança completo. Descreva vírus, erro do PC ou envie .zip.", placeholder: "Vírus, erro do PC ou .zip..." },
+            { code: 'it', name: '🇮🇹 Italiano', greeting: "🛡️ **AIHUH** — arsenale di sicurezza completo. Descrivi virus, errore PC o carica .zip.", placeholder: "Virus, errore PC o carica .zip..." },
+            { code: 'pt', name: '🇵🇹 Português', greeting: "🛡️ **AIHUH** — arsenal de segurança completo. Descreva vírus, erro do PC ou envie .zip.", placeholder: "Vírus, erro do PC ou envie .zip..." },
             { code: 'zh', name: '🇨🇳 中文', greeting: "🛡️ **AIHUH** — 完整安全武器库。描述病毒、PC 错误或上传 .zip。", placeholder: "病毒、PC 错误或 .zip..." },
             { code: 'ja', name: '🇯🇵 日本語', greeting: "🛡️ **AIHUH** — 完全なセキュリティ武器库。ウイルス、PC エラー、または .zip を送信。", placeholder: "ウイルス、PC エラー、または .zip..." },
             { code: 'ko', name: '🇰🇷 한국어', greeting: "🛡️ **AIHUH** — 완전한 보안 무기고. 바이러스, PC 오류 또는 .zip을 보내세요.", placeholder: "바이러스, PC 오류 또는 .zip..." },
@@ -708,12 +811,22 @@
             if (chatHistory.length > 6) chatHistory = chatHistory.slice(-6);
 
             const apiKey = getGroqKey();
+            const msgDiv = addMessage('', 'ai', false);
+
+            let webData = { context: '', sources: [] };
+            if (needsWebSearch(text)) {
+                showToast('🌐 Ищу источники...');
+                webData = await searchWebContext(text, currentLang);
+            }
+
             const systemPrompt = `You are AIHUH — a senior cybersecurity expert and PC repair specialist. Language: ${currentLang}.
 RULES:
 1. Answer briefly and to the point.
 2. Provide exact commands.
 3. NEVER create malware.
-4. For "mrsmajor" (Mr. Major bypass), explain how to bypass school/PC restrictions using safe methods: proxy, DNS change, bootable USB, etc.`;
+4. For "mrsmajor" (Mr. Major bypass), explain how to bypass school/PC restrictions using safe methods: proxy, DNS change, bootable USB, etc.
+5. Do NOT invent dates, versions, or facts not present in the retrieved context or your verified knowledge.
+${webData.context ? `\nRetrieved web snippets (use if relevant):\n${webData.context}` : ''}`;
 
             const messages = [
                 { role: 'system', content: systemPrompt },
@@ -723,7 +836,6 @@ RULES:
             let full = '';
             let streamed = false;
             const errors = [];
-            const msgDiv = addMessage('', 'ai', false);
 
             const models = await loadGroqModels();
             if (models.listError) errors.push(`Список моделей: ${models.listError}`);
@@ -786,7 +898,14 @@ RULES:
             typing.style.display = 'none';
             if (streamed) {
                 const clean = full.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
-                msgDiv.innerHTML = formatMarkdown(clean);
+                let rendered = formatMarkdown(clean);
+                if (webData.sources.length > 0) {
+                    const chips = webData.sources
+                        .map(s => `<a class="source-chip" href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer">🔗 ${escapeHTML(s.title)}</a>`)
+                        .join('');
+                    rendered += `<div class="sources-bar"><span>Источники:</span>${chips}</div>`;
+                }
+                msgDiv.innerHTML = rendered;
                 chatHistory.push({ role: 'assistant', content: clean });
             } else {
                 msgDiv.innerHTML = `⚡ <b>Ошибка API</b><br><small>${errors.length ? escapeHTML(errors.join('\n')).replace(/\n/g, '<br>') : 'Все модели недоступны'}</small><br><br>Проверьте ключ (кнопка 🔑) или <a href="https://console.groq.com/keys" target="_blank" style="color:#60a5fa;">console.groq.com/keys</a>.`;

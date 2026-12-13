@@ -413,7 +413,7 @@ button.send-btn svg { width: 20px; height: 20px; fill: #fff; }
     </div>
 
     <div class="key-bar">
-      <input type="password" id="keyInput" placeholder="API-ключ (Groq, OpenRouter, Gemini, OpenAI, Claude, DeepSeek, xAI)">
+      <input type="password" id="keyInput" placeholder="API-ключ (Groq, OpenRouter, Gemini, AQ., OpenAI, Claude, DeepSeek, xAI)">
       <button class="sec" onclick="testKey()">Тест</button>
       <button onclick="saveKey()">ОК</button>
     </div>
@@ -437,7 +437,7 @@ button.send-btn svg { width: 20px; height: 20px; fill: #fff; }
 <script>
 const STORAGE_KEY = 'AIHUH_UNIVERSAL_KEY';
 const CODE_LANG_KEY = 'AIHUH_CODE_LANG';
-const ENGINE_MODE_KEY = 'AIHUH_ENGINE_MODE'; // 'hybrid' | 'builtin' | 'api'
+const ENGINE_MODE_KEY = 'AIHUH_ENGINE_MODE';
 const FENCE = String.fromCharCode(96).repeat(3);
 
 const chatWindow = document.getElementById('chatWindow');
@@ -462,8 +462,8 @@ let codeLang = '';
 let engineMode = 'hybrid';
 
 const LANGS = {
-  ru: { name: '🇷🇺 Русский', lang: 'Russian', greeting: 'Привет! Это **AIHUH Ultra IT**. Работает в 3 режимах: **Гибрид** (API + мощный встроенный ИИ + Wiki/SO), **Встроенный** (офлайн/локальный движок) и **Только API**. Ключ сохраняется локально.', placeholder: 'Задача, код, ошибка или команда...' },
-  en: { name: '🇺🇸 English', lang: 'English', greeting: 'Hi! This is **AIHUH Ultra IT**. Supports **Hybrid**, **Built-in**, and **API-only** modes.', placeholder: 'Task, code, error or command...' },
+  ru: { name: '🇷🇺 Русский', lang: 'Russian', greeting: 'Привет! Это **AIHUH Ultra IT**. Поддерживает **Гибрид**, **Встроенный** и **Только API**, включая ключи `AQ.`.', placeholder: 'Задача, код, ошибка или команда...' },
+  en: { name: '🇺🇸 English', lang: 'English', greeting: 'Hi! This is **AIHUH Ultra IT**. Supports **Hybrid**, **Built-in**, and **API-only** modes, including `AQ.` keys.', placeholder: 'Task, code, error or command...' },
   uz: { name: "🇺🇿 O'zbekcha", lang: 'Uzbek', greeting: "Salom! Bu **AIHUH Ultra IT** — gibrid va ichki IT dvigatel.", placeholder: "Vazifa, kod yoki xato..." },
   kk: { name: '🇰🇿 Қазақша', lang: 'Kazakh', greeting: 'Сәлем! Бұл **AIHUH Ultra IT**.', placeholder: 'Тапсырма, код немесе қате...' },
   tr: { name: '🇹🇷 Türkçe', lang: 'Turkish', greeting: 'Merhaba! **AIHUH Ultra IT** hazır.', placeholder: 'Görev, kod veya hata...' },
@@ -488,7 +488,24 @@ const QUICK = {
 };
 
 const PROVIDERS = {
-  groq: { label: 'Groq', kind: 'openai', vision: true, url: 'https://api.groq.com/openai/v1/chat/completions', text: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'], visionModels: ['meta-llama/llama-4-scout-17b-16e-instruct'] },
+  aq: {
+    label: 'Google AQ / Express',
+    kind: 'openai',
+    vision: true,
+    url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+    modelsUrl: null,
+    text: ['gemini-2.5-flash', 'gemini-flash-latest'],
+    visionModels: ['gemini-2.5-flash', 'gemini-flash-latest']
+  },
+  groq: {
+    label: 'Groq',
+    kind: 'openai',
+    vision: true,
+    url: 'https://api.groq.com/openai/v1/chat/completions',
+    modelsUrl: 'https://api.groq.com/openai/v1/models',
+    text: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'],
+    visionModels: ['meta-llama/llama-4-scout-17b-16e-instruct']
+  },
   openrouter: { label: 'OpenRouter', kind: 'openai', vision: true, url: 'https://openrouter.ai/api/v1/chat/completions', text: ['openrouter/free'], visionModels: ['openrouter/free'] },
   gemini: { label: 'Google Gemini', kind: 'openai', vision: true, url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', text: ['gemini-flash-latest'], visionModels: ['gemini-flash-latest'] },
   openai: { label: 'OpenAI', kind: 'openai', vision: true, url: 'https://api.openai.com/v1/chat/completions', text: ['gpt-4o-mini'], visionModels: ['gpt-4o-mini'] },
@@ -499,6 +516,7 @@ const PROVIDERS = {
 
 function providerByPrefix(key) {
   if (!key) return null;
+  if (key.startsWith('AQ.')) return 'aq';
   if (key.startsWith('sk-or-v1-')) return 'openrouter';
   if (key.startsWith('sk-ant-')) return 'anthropic';
   if (key.startsWith('gsk_')) return 'groq';
@@ -509,9 +527,6 @@ function providerByPrefix(key) {
   return null;
 }
 
-// ============================================================
-// МОЩНЫЙ ВСТРОЕННЫЙ ДВИЖОК (ИНТЕНТЫ + КОД + ДИАГНОСТИКА)
-// ============================================================
 const KNOWLEDGE_PACKS = [
   {
     id: 'wifi',
@@ -525,7 +540,7 @@ const KNOWLEDGE_PACKS = [
     id: 'malware',
     re: /(вирус|троян|руткит|майнер|malware|virus|mrsmajor|диспетчер задач|антивирус|autoruns)/i,
     title: '🦠 Лечение и обход блокировок вируса',
-    summary: '1. Отключите сеть и не вводите пароли.\n2. Загрузитесь в безопасный режим или с Live-USB (Defender Offline / Kaspersky Rescue Disk).\n3. Проверьте процессы, службы, задачи и автозагрузку.',
+    summary: '1. Отключите сеть и не вводите пароли.\n2. Загрузитесь в безопасный режим или с Live-USB.\n3. Проверьте процессы, службы, задачи и автозагрузку.',
     lang: 'powershell',
     code: `tasklist /svc\nschtasks /query /fo LIST /v\nreg query HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\nsfc /scannow\nDISM /Online /Cleanup-Image /RestoreHealth`
   },
@@ -573,10 +588,19 @@ function analyzeCodeSnippet(text) {
   return notes;
 }
 
-function builtinEngine(text, webContext) {
+function isChitChat(q) {
+  return /^(привет|здравствуй|hi|hello|йо|ку|кто ты|ты кто|как дела|что умеешь)/i.test(q.trim());
+}
+
+function builtinEngine(text, apiErrors) {
   const q = (text || '').trim();
   const hits = KNOWLEDGE_PACKS.filter(p => p.re.test(q));
   const codeNotes = analyzeCodeSnippet(q);
+
+  if (isChitChat(q)) {
+    const note = apiErrors?.length ? '\n\nОблачный API сейчас недоступен (смотри блок ошибок ниже), поэтому отвечаю локально.' : '';
+    return `Я **AIHUH Ultra IT** — локальный помощник по коду, сетям, Windows и диагностике. Выбери язык кода внизу или задай задачу.${note}`;
+  }
 
   const parts = [];
   if (hits.length > 0) {
@@ -585,21 +609,13 @@ function builtinEngine(text, webContext) {
     });
   } else {
     const targetLang = codeLang || 'Python';
-    parts.push(`**Встроенный движок AIHUH Ultra** *(локальный разбор + поиск)*\n\nЗапрос: *${q.slice(0, 180)}*\n• Если это ошибка кода — приложите стектрейс или выберите язык внизу (сейчас: **${targetLang}**).\n• Если это проблема ОС/сети — укажите ОС и команду, с которой сбой.`);
+    parts.push(`**Встроенный движок AIHUH Ultra**\nЗапрос: *${q.slice(0, 180)}*\n• Для разбора кода приложи стектрейс или выбери язык (сейчас: **${targetLang}**).\n• Для ОС/сети укажи ОС, команду и текст ошибки.`);
   }
 
-  if (codeNotes.length > 0) {
-    parts.push('**Проверка кода:**\n• ' + codeNotes.join('\n• '));
-  }
-  if (webContext) {
-    parts.push('**Кратко из найденных источников:**\n' + webContext.slice(0, 900));
-  }
+  if (codeNotes.length > 0) parts.push('**Проверка кода:**\n• ' + codeNotes.join('\n• '));
   return parts.join('\n\n');
 }
 
-// ============================================================
-// СЕТЕВЫЕ ФУНКЦИИ
-// ============================================================
 function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (_) { return ''; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
 function escapeHtml(s) {
@@ -616,16 +632,21 @@ function fetchWithTimeout(url, options, ms) {
 }
 
 const hasCyr = s => /[а-яё]/i.test(s);
+const isSafeTechQuery = q => !/(долбо|дебил|идиот|вертолёт|мем|прикол)/i.test(q) && q.trim().length >= 4;
 
 async function searchWiki(query) {
   const out = { context: [], sources: [] };
+  if (!isSafeTechQuery(query) || isChitChat(query)) return out;
   try {
     const wl = (currentLang === 'ru' && !hasCyr(query)) ? 'en' : currentLang;
-    const r = await fetchWithTimeout(`https://${wl}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=2&format=json&origin=*`, {}, 4000);
+    const r = await fetchWithTimeout(`https://${wl}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=2&format=json&origin=*`, {}, 3500);
     const d = await r.json();
     (d.query?.search || []).forEach(it => {
-      out.context.push(`[Wiki: ${it.title}] ${decodeEntities(it.snippet.replace(/<[^>]+>/g, ''))}`);
-      out.sources.push({ title: it.title, url: `https://${wl}.wikipedia.org/wiki/${encodeURIComponent(it.title)}` });
+      const title = decodeEntities(it.title || '');
+      const snip = decodeEntities((it.snippet || '').replace(/<[^>]+>/g, ''));
+      if (!title || /вертолёт|сексуально идентифицирую/i.test(title + ' ' + snip)) return;
+      out.context.push(`[Wiki: ${title}] ${snip}`);
+      out.sources.push({ title, url: `https://${wl}.wikipedia.org/wiki/${encodeURIComponent(title)}` });
     });
   } catch (_) {}
   return out;
@@ -633,9 +654,10 @@ async function searchWiki(query) {
 
 async function searchStack(query) {
   const out = { context: [], sources: [] };
+  if (!isSafeTechQuery(query) || isChitChat(query)) return out;
   try {
     const site = hasCyr(query) ? 'ru.stackoverflow' : 'stackoverflow';
-    const r = await fetchWithTimeout(`https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=relevance&q=${encodeURIComponent(query)}&site=${site}&pagesize=2`, {}, 4000);
+    const r = await fetchWithTimeout(`https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=relevance&q=${encodeURIComponent(query)}&site=${site}&pagesize=2`, {}, 3500);
     const d = await r.json();
     (d.items || []).forEach(it => {
       if (!it.title || !/^https:\/\//.test(it.link || '')) return;
@@ -665,14 +687,34 @@ function buildSystem(context) {
   return lines.join('\n');
 }
 
+async function fetchDynamicModels(name, key) {
+  const P = PROVIDERS[name];
+  if (!P?.modelsUrl) return [];
+  try {
+    const r = await fetchWithTimeout(P.modelsUrl, { headers: { Authorization: `Bearer ${key}` } }, 5000);
+    if (!r.ok) return [];
+    const d = await r.json();
+    return (d.data || []).map(m => m.id).filter(id => id && !/whisper|tts|guard|embedding|audio/i.test(id)).slice(0, 3);
+  } catch (_) { return []; }
+}
+
 async function callModels(name, key, models, system, msgs) {
   const P = PROVIDERS[name];
   const errors = [];
-  for (const model of models) {
+  let list = [...models];
+  if (P.modelsUrl) {
+    const dyn = await fetchDynamicModels(name, key);
+    if (dyn.length) list = [...dyn, ...list];
+  }
+  list = [...new Set(list)];
+
+  for (const model of list) {
     try {
       const headers = P.kind === 'anthropic'
         ? { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true', 'Content-Type': 'application/json' }
-        : { 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json' };
+        : (name === 'aq'
+            ? { 'x-goog-api-key': key, 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json' }
+            : { 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json' });
       const body = P.kind === 'anthropic'
         ? { model, max_tokens: 2000, system, messages: msgs }
         : { model, messages: [{ role: 'system', content: system }, ...msgs], temperature: 0.2, max_tokens: 2000 };
@@ -688,12 +730,10 @@ async function callModels(name, key, models, system, msgs) {
   return { out: null, errors };
 }
 
-// ============================================================
-// UI И РЕНДЕР
-// ============================================================
 function formatInline(s) {
   s = escapeHtml(s);
   s = s.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
+  s = s.replace(/\*([^*\n]+)\*/g, '<i>$1</i>');
   s = s.replace(/`([^`\n]+)`/g, '<code class="ic">$1</code>');
   s = s.replace(/^[ \t]*[-*][ \t]+/gm, '• ');
   return s.replace(/\n/g, '<br>');
@@ -916,7 +956,7 @@ async function sendMessage() {
     }
 
     if (!out) {
-      out = builtinEngine(text || file?.name || '', web.context);
+      out = builtinEngine(text || file?.name || '', apiErrors);
       mode = apiErrors.length ? 'Встроенный ИИ (фолбэк после ошибки API)' : 'Встроенный ИИ';
       badgeClass = apiErrors.length ? 'mode-badge warn' : 'mode-badge';
     }
@@ -924,7 +964,7 @@ async function sendMessage() {
     typing.remove();
     let html = `<span class="${badgeClass}">${escapeHtml(mode)}</span><br>` + renderReply(out);
     if (apiErrors.length > 0) {
-      html += `<div class="err-box">⚠️ API: ${escapeHtml(apiErrors.join(' | '))}</div>`;
+      html += `<div class="err-box">⚠️ API: ${escapeHtml(apiErrors.slice(0, 3).join(' | '))}</div>`;
     }
     if (web.sources.length > 0) {
       html += '<div class="sources-bar"><span>Источники:</span>';

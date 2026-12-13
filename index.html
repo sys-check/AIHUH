@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>AIHUH · Premium IT</title>
+<title>AIHUH · Ultra IT</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
 
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
@@ -27,44 +27,25 @@ body {
   z-index: 0;
   overflow: hidden;
   background:
-    radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.15), transparent 40%),
-    radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.15), transparent 40%),
-    radial-gradient(circle at 50% 50%, rgba(30, 41, 59, 0.5), #03050a);
+    radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.18), transparent 42%),
+    radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.18), transparent 42%),
+    radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.08), #03050a);
 }
 
 .nova {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.4;
-  animation: float 20s infinite ease-in-out alternate;
+  filter: blur(85px);
+  opacity: 0.38;
+  animation: float 18s infinite ease-in-out alternate;
 }
-.nova-1 { width: 400px; height: 400px; background: #0ea5e9; top: -100px; left: -100px; }
-.nova-2 { width: 500px; height: 500px; background: #8b5cf6; bottom: -150px; right: -150px; animation-delay: -5s; }
-.nova-3 { width: 300px; height: 300px; background: #10b981; top: 40%; left: 50%; transform: translate(-50%, -50%); opacity: 0.15; animation-delay: -10s; }
+.nova-1 { width: 420px; height: 420px; background: #0ea5e9; top: -120px; left: -120px; }
+.nova-2 { width: 520px; height: 520px; background: #8b5cf6; bottom: -160px; right: -160px; animation-delay: -5s; }
+.nova-3 { width: 320px; height: 320px; background: #10b981; top: 42%; left: 50%; transform: translate(-50%, -50%); opacity: 0.16; animation-delay: -9s; }
 
 @keyframes float {
   0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(40px, -40px) scale(1.1); }
-}
-
-.stars {
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.8), transparent),
-    radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.6), transparent),
-    radial-gradient(2px 2px at 70% 30%, rgba(255,255,255,0.4), transparent),
-    radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,0.7), transparent),
-    radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.5), transparent);
-  background-size: 200px 200px;
-  opacity: 0.6;
-  animation: twinkle 4s infinite alternate;
-}
-
-@keyframes twinkle {
-  0% { opacity: 0.4; }
-  100% { opacity: 0.8; }
+  100% { transform: translate(36px, -36px) scale(1.08); }
 }
 
 .chat-container {
@@ -76,86 +57,75 @@ body {
   position: relative;
   z-index: 10;
   opacity: 0;
-  transition: opacity 0.6s;
+  transition: opacity 0.45s;
 }
 .chat-container.visible { opacity: 1; }
 
 .header {
-  padding: 12px 20px;
+  padding: 12px 18px;
   padding-top: calc(12px + env(safe-area-inset-top));
-  background: rgba(15, 23, 42, 0.6);
-  backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(22px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
   flex-shrink: 0;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
-.header-top { display: flex; align-items: center; justify-content: space-between; }
+.header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .header-left { display: flex; align-items: center; gap: 12px; }
 
 .avatar {
   width: 42px;
   height: 42px;
-  background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+  background: linear-gradient(135deg, #0ea5e9, #8b5cf6, #10b981);
   border-radius: 50%;
   display: flex;
   justify-content: center;
   align-items: center;
   font-size: 20px;
-  box-shadow: 0 0 20px rgba(14, 165, 233, 0.5);
-  animation: pulseGlow 3s infinite alternate;
-}
-
-@keyframes pulseGlow {
-  0% { box-shadow: 0 0 15px rgba(14, 165, 233, 0.4); }
-  100% { box-shadow: 0 0 30px rgba(139, 92, 246, 0.6); }
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
 }
 
 .header h1 {
   font-size: 1.15em;
-  font-weight: 700;
-  background: linear-gradient(90deg, #fff, #94a3b8);
+  font-weight: 800;
+  background: linear-gradient(90deg, #fff, #7dd3fc, #c4b5fd);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .header-sub {
-  font-size: 0.65em;
+  font-size: 0.66em;
   color: #38bdf8;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: 600;
+  letter-spacing: 0.9px;
+  font-weight: 700;
 }
 
-.header-right { display: flex; gap: 8px; }
+.header-right { display: flex; gap: 6px; flex-wrap: wrap; }
 
 .header-btn {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #cbd5e1;
-  padding: 6px 12px;
+  color: #e2e8f0;
+  padding: 6px 11px;
   border-radius: 10px;
   font-size: 0.8em;
   cursor: pointer;
-  transition: 0.3s;
+  transition: 0.2s;
 }
-.header-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(56, 189, 248, 0.5);
-  color: #38bdf8;
-}
+.header-btn:hover { border-color: rgba(56, 189, 248, 0.6); color: #7dd3fc; }
+.header-btn.active { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
 
 .key-bar {
   display: flex;
   gap: 8px;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(2, 6, 23, 0.65);
   padding: 6px;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .key-bar input {
@@ -164,8 +134,9 @@ body {
   border: none;
   color: #fff;
   outline: none;
-  font-size: 0.85em;
+  font-size: 0.86em;
   padding: 4px 8px;
+  min-width: 0;
 }
 .key-bar input::placeholder { color: #64748b; }
 
@@ -173,76 +144,88 @@ body {
   background: linear-gradient(135deg, #0ea5e9, #6366f1);
   color: #fff;
   border: none;
-  padding: 6px 16px;
+  padding: 6px 13px;
   border-radius: 10px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  font-size: 0.8em;
-  transition: 0.3s;
+  font-size: 0.78em;
+  white-space: nowrap;
+}
+.key-bar button.sec {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.key-hint { font-size: 0.68em; color: #94a3b8; padding-left: 5px; }
+.key-hint { font-size: 0.7em; color: #94a3b8; padding-left: 4px; }
 
 .chat-window {
   flex: 1;
-  padding: 20px 20px 100px 20px;
+  padding: 18px 18px 110px 18px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .message {
-  max-width: 90%;
+  max-width: 92%;
   padding: 14px 18px;
   border-radius: 18px;
-  font-size: 0.95em;
+  font-size: 0.94em;
   line-height: 1.6;
   white-space: pre-wrap;
   word-wrap: break-word;
-  animation: msgIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
-@keyframes msgIn {
-  from { opacity: 0; transform: translateY(15px) scale(0.95); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
 .message.user {
   align-self: flex-end;
   background: linear-gradient(135deg, #0ea5e9, #2563eb);
   color: #fff;
   border-bottom-right-radius: 4px;
 }
-
 .message.ai {
   align-self: flex-start;
-  background: rgba(30, 41, 59, 0.7);
-  backdrop-filter: blur(10px);
+  background: rgba(30, 41, 59, 0.78);
+  backdrop-filter: blur(12px);
   color: #e2e8f0;
   border-bottom-left-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .mode-badge {
   display: inline-block;
   margin-bottom: 8px;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 999px;
   font-size: 0.72em;
-  font-weight: 600;
-  background: rgba(16, 185, 129, 0.14);
-  border: 1px solid rgba(16, 185, 129, 0.35);
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.4);
   color: #6ee7b7;
 }
 .mode-badge.api {
-  background: rgba(56, 189, 248, 0.14);
-  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.45);
   color: #7dd3fc;
+}
+.mode-badge.warn {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fcd34d;
+}
+
+.err-box {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+  font-size: 0.76em;
+  white-space: pre-wrap;
 }
 
 .sources-bar {
-  margin-top: 12px;
+  margin-top: 10px;
   padding-top: 8px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   font-size: 0.75em;
@@ -251,10 +234,9 @@ body {
   flex-wrap: wrap;
   gap: 6px;
 }
-
 .source-chip {
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
   color: #7dd3fc;
   padding: 3px 8px;
   border-radius: 6px;
@@ -264,24 +246,19 @@ body {
 .typing-indicator {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 12px 18px;
-  background: rgba(30, 41, 59, 0.7);
+  gap: 5px;
+  padding: 12px 16px;
+  background: rgba(30, 41, 59, 0.78);
   border-radius: 18px;
   align-self: flex-start;
   width: fit-content;
 }
-
 .typing-indicator span {
-  width: 6px;
-  height: 6px;
-  background: #38bdf8;
-  border-radius: 50%;
-  animation: bounce 1.4s infinite ease-in-out both;
+  width: 6px; height: 6px; background: #38bdf8; border-radius: 50%;
+  animation: bounce 1.3s infinite ease-in-out both;
 }
 .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
 .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
-
 @keyframes bounce {
   0%, 80%, 100% { transform: scale(0.4); opacity: 0.4; }
   40% { transform: scale(1); opacity: 1; }
@@ -289,222 +266,117 @@ body {
 
 .input-area {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  padding: 12px 16px;
-  padding-bottom: calc(12px + env(safe-area-inset-bottom));
-  background: rgba(15, 23, 42, 0.7);
-  backdrop-filter: blur(20px) saturate(180%);
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: flex-end;
+  bottom: 0; left: 0; width: 100%;
+  padding: 10px 14px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(22px) saturate(180%);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end;
 }
-
-#userInput {
-  flex: 1;
-  min-width: 0;
-  resize: none;
-  font-family: inherit;
-  line-height: 1.3;
-  max-height: 140px;
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #fff;
-  padding: 12px 16px;
-  border-radius: 14px;
-  font-size: 1em;
-  outline: none;
-}
-
-button.send-btn {
-  background: linear-gradient(135deg, #0ea5e9, #6366f1);
-  color: #fff;
-  border: none;
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
-  cursor: pointer;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-button.send-btn svg { width: 20px; height: 20px; fill: #fff; }
-
-#lang-screen {
-  position: fixed;
-  inset: 0;
-  background: rgba(3, 5, 10, 0.8);
-  backdrop-filter: blur(25px);
-  z-index: 1000;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  transition: opacity 0.5s;
-}
-#lang-screen.hidden { opacity: 0; pointer-events: none; }
-
-.lang-header { text-align: center; margin-bottom: 30px; }
-.lang-header h2 {
-  font-size: 2.8em;
-  font-weight: 800;
-  background: linear-gradient(135deg, #fff, #38bdf8, #8b5cf6);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.lang-header p { color: #94a3b8; }
-
-.lang-container {
-  width: 100%;
-  max-width: 600px;
-  max-height: 62vh;
-  overflow-y: auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 12px;
-  padding: 4px;
-}
-
-.lang-btn {
-  background: rgba(30, 41, 59, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  padding: 16px;
-  border-radius: 16px;
-  color: #cbd5e1;
-  font-weight: 600;
-  cursor: pointer;
-  text-align: left;
-}
-
-.toast {
-  position: fixed;
-  bottom: 90px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: linear-gradient(135deg, #0ea5e9, #6366f1);
-  color: #fff;
-  padding: 10px 20px;
-  border-radius: 10px;
-  font-size: 0.9em;
-  opacity: 0;
-  transition: 0.3s;
-  z-index: 2000;
-  pointer-events: none;
-}
-.toast.show { opacity: 1; }
-
-.attach-btn {
-  background: rgba(255, 255, 255, 0.06);
-  color: #94a3b8;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  width: 46px; height: 46px;
-  border-radius: 14px;
-  cursor: pointer;
-  display: flex; justify-content: center; align-items: center;
-  flex-shrink: 0; font-size: 1.2em;
-}
-input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
-
-.file-chip {
-  position: absolute;
-  left: 16px;
-  bottom: calc(78px + env(safe-area-inset-bottom));
-  z-index: 20;
-  display: none;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 10px;
-  border-radius: 12px;
-  background: rgba(30, 41, 59, 0.95);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  color: #7dd3fc;
-  font-size: 0.8em;
-}
-.file-chip button { background: none; border: none; color: #fca5a5; cursor: pointer; }
 
 .code-strip {
   flex: 0 0 100%;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  overflow-x: auto;
-  scrollbar-width: none;
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
 }
 .code-strip::-webkit-scrollbar { display: none; }
 .code-chip {
   flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: #94a3b8;
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: 0.72em;
-  font-weight: 600;
-  cursor: pointer;
+  font-size: 0.72em; font-weight: 600; cursor: pointer;
 }
-.code-chip.active {
-  background: linear-gradient(135deg, #0ea5e9, #6366f1);
-  color: #fff;
+.code-chip.active { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; }
+
+.attach-btn {
+  background: rgba(255, 255, 255, 0.06); color: #94a3b8;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  width: 44px; height: 44px; border-radius: 13px;
+  cursor: pointer; display: flex; justify-content: center; align-items: center; flex-shrink: 0;
 }
+input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
+
+.file-chip {
+  position: absolute; left: 14px; bottom: calc(76px + env(safe-area-inset-bottom));
+  z-index: 20; display: none; align-items: center; gap: 8px;
+  padding: 6px 10px; border-radius: 11px;
+  background: rgba(30, 41, 59, 0.96); border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #7dd3fc; font-size: 0.8em;
+}
+.file-chip button { background: none; border: none; color: #fca5a5; cursor: pointer; }
+
+#userInput {
+  flex: 1; min-width: 0; resize: none; font-family: inherit; line-height: 1.35; max-height: 140px;
+  background: rgba(2, 6, 23, 0.65); border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff; padding: 11px 14px; border-radius: 13px; font-size: 0.98em; outline: none;
+}
+
+button.send-btn {
+  background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; border: none;
+  width: 44px; height: 44px; border-radius: 13px; cursor: pointer;
+  display: flex; justify-content: center; align-items: center; flex-shrink: 0;
+}
+button.send-btn svg { width: 20px; height: 20px; fill: #fff; }
 
 .quick { display: flex; flex-wrap: wrap; gap: 8px; align-self: flex-start; max-width: 96%; }
 .quick button {
-  background: rgba(56, 189, 248, 0.08);
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  color: #7dd3fc;
-  padding: 8px 12px;
-  border-radius: 999px;
-  font-size: 0.8em;
-  cursor: pointer;
+  background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #7dd3fc; padding: 7px 12px; border-radius: 999px; font-size: 0.8em; cursor: pointer;
 }
 
 .ic {
-  background: rgba(56, 189, 248, 0.15);
-  padding: 2px 6px;
-  border-radius: 4px;
-  color: #7dd3fc;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.9em;
+  background: rgba(56, 189, 248, 0.16); padding: 2px 6px; border-radius: 4px;
+  color: #7dd3fc; font-family: 'JetBrains Mono', monospace; font-size: 0.9em;
 }
 .code-wrap {
-  margin: 10px 0;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(2, 6, 23, 0.85);
+  margin: 10px 0; border-radius: 12px; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09); background: rgba(2, 6, 23, 0.9);
 }
 .code-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 6px 10px;
-  background: rgba(255, 255, 255, 0.05);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7em;
-  color: #94a3b8;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 10px; background: rgba(255, 255, 255, 0.05);
+  font-family: 'JetBrains Mono', monospace; font-size: 0.72em; color: #94a3b8;
 }
 .code-head button {
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  color: #7dd3fc;
-  border-radius: 6px;
-  padding: 3px 10px;
-  cursor: pointer;
+  background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #7dd3fc; border-radius: 6px; padding: 3px 10px; cursor: pointer;
 }
 .code-wrap pre {
-  margin: 0;
-  padding: 12px;
-  overflow-x: auto;
-  white-space: pre;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.82em;
-  line-height: 1.5;
-  color: #e2e8f0;
+  margin: 0; padding: 12px; overflow-x: auto; white-space: pre;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.82em; line-height: 1.5; color: #e2e8f0;
 }
+
+#lang-screen {
+  position: fixed; inset: 0; background: rgba(3, 5, 10, 0.86); backdrop-filter: blur(24px);
+  z-index: 1000; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  padding: 20px; transition: opacity 0.4s;
+}
+#lang-screen.hidden { opacity: 0; pointer-events: none; }
+.lang-header { text-align: center; margin-bottom: 24px; }
+.lang-header h2 {
+  font-size: 2.6em; font-weight: 800;
+  background: linear-gradient(135deg, #fff, #38bdf8, #8b5cf6);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.lang-container {
+  width: 100%; max-width: 600px; max-height: 62vh; overflow-y: auto;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px;
+}
+.lang-btn {
+  background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 15px; border-radius: 15px; color: #e2e8f0; font-weight: 600; cursor: pointer; text-align: left;
+}
+
+.toast {
+  position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff;
+  padding: 10px 18px; border-radius: 10px; font-size: 0.88em; opacity: 0;
+  transition: 0.25s; z-index: 2000; pointer-events: none;
+}
+.toast.show { opacity: 1; }
 </style>
 </head>
 <body>
@@ -512,14 +384,12 @@ input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
   <div class="nova nova-1"></div>
   <div class="nova nova-2"></div>
   <div class="nova nova-3"></div>
-  <div class="stars"></div>
 </div>
-
 <div class="toast" id="toast"></div>
 
 <div id="lang-screen">
   <div class="lang-header">
-    <h2>AIHUH</h2>
+    <h2>AIHUH · ULTRA</h2>
     <p>Выберите язык / Select Language</p>
   </div>
   <div class="lang-container" id="langList"></div>
@@ -529,20 +399,22 @@ input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
   <div class="header">
     <div class="header-top">
       <div class="header-left">
-        <div class="avatar">🕊️</div>
+        <div class="avatar">⚡</div>
         <div>
           <h1>AIHUH</h1>
-          <div class="header-sub" id="headerSub">IT · Coding · Security</div>
+          <div class="header-sub" id="headerSub">IT · ULTRA ENGINE · SECURITY</div>
         </div>
       </div>
       <div class="header-right">
-        <button class="header-btn" onclick="openLangScreen()">🗣 Язык</button>
+        <button class="header-btn active" id="modeToggleBtn" onclick="toggleEngineMode()">Режим: Гибрид</button>
+        <button class="header-btn" onclick="openLangScreen()">🗣</button>
         <button class="header-btn" onclick="clearChat()">🗑</button>
       </div>
     </div>
 
     <div class="key-bar">
-      <input type="password" id="keyInput" placeholder="API-ключ (необязательно — без него работает встроенный ИИ)">
+      <input type="password" id="keyInput" placeholder="API-ключ (Groq, OpenRouter, Gemini, OpenAI, Claude, DeepSeek, xAI)">
+      <button class="sec" onclick="testKey()">Тест</button>
       <button onclick="saveKey()">ОК</button>
     </div>
     <div class="key-hint" id="keyHint"></div>
@@ -555,7 +427,7 @@ input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
     <div class="code-strip" id="codeStrip"></div>
     <label class="attach-btn" for="fileInput" title="Скриншот или текстовый файл">📎</label>
     <input type="file" id="fileInput" accept="image/*,.txt,.log,.json,.xml,.csv,.md,.html,.css,.js,.ts,.jsx,.tsx,.py,.java,.kt,.c,.cpp,.h,.cs,.go,.rs,.php,.rb,.lua,.sql,.sh,.bat,.ps1,.yml,.yaml,.toml,.ini,.conf,.cfg,text/*" onchange="handleFile(event)">
-    <textarea id="userInput" rows="1" placeholder="Задача, код или ошибка..." autocomplete="off" spellcheck="false"></textarea>
+    <textarea id="userInput" rows="1" placeholder="Задача, код, ошибка или Wi-Fi..." autocomplete="off" spellcheck="false"></textarea>
     <button class="send-btn" onclick="sendMessage()">
       <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
     </button>
@@ -565,6 +437,9 @@ input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
 <script>
 const STORAGE_KEY = 'AIHUH_UNIVERSAL_KEY';
 const CODE_LANG_KEY = 'AIHUH_CODE_LANG';
+const ENGINE_MODE_KEY = 'AIHUH_ENGINE_MODE'; // 'hybrid' | 'builtin' | 'api'
+const FENCE = String.fromCharCode(96).repeat(3);
+
 const chatWindow = document.getElementById('chatWindow');
 const userInput = document.getElementById('userInput');
 const toast = document.getElementById('toast');
@@ -576,7 +451,7 @@ const fileChip = document.getElementById('fileChip');
 const inputArea = document.getElementById('inputArea');
 const codeStrip = document.getElementById('codeStrip');
 const headerSub = document.getElementById('headerSub');
-const FENCE = String.fromCharCode(96).repeat(3);
+const modeToggleBtn = document.getElementById('modeToggleBtn');
 const isTouch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 
 let history = [];
@@ -584,227 +459,33 @@ let currentLang = 'ru';
 let pendingFile = null;
 let busy = false;
 let codeLang = '';
+let engineMode = 'hybrid';
 
 const LANGS = {
-  ru: { name: '🇷🇺 Русский', lang: 'Russian', greeting: 'Привет! Я AIHUH — гибридный IT-ассистент. Вставь любой API-ключ для облачного ИИ или пиши сразу: без ключа работает встроенный офлайн-движок + Wiki/StackOverflow.', placeholder: 'Задача, код или ошибка...' },
-  en: { name: '🇺🇸 English', lang: 'English', greeting: 'Hi! I am AIHUH. Paste any API key for cloud AI, or ask right away: without a key the built-in offline engine + Wiki/StackOverflow runs.', placeholder: 'Task, code or error...' },
-  uz: { name: "🇺🇿 O'zbekcha", lang: 'Uzbek', greeting: "Salom! Men AIHUH. Bulutli AI uchun API kalit qo'ying yoki kalitsiz ichki dvigatel + Wiki/StackOverflow dan foydalaning.", placeholder: "Vazifa, kod yoki xato..." },
-  kk: { name: '🇰🇿 Қазақша', lang: 'Kazakh', greeting: 'Сәлем! Мен AIHUH. API кілт қойыңыз немесе кілтсіз ішкі қозғалтқышты қолданыңыз.', placeholder: 'Тапсырма, код немесе қате...' },
-  tr: { name: '🇹🇷 Türkçe', lang: 'Turkish', greeting: 'Merhaba! Ben AIHUH. Bulut AI için API anahtarı ekleyin veya anahtarsız dahili motoru kullanın.', placeholder: 'Görev, kod veya hata...' },
-  uk: { name: '🇺🇦 Українська', lang: 'Ukrainian', greeting: 'Привіт! Я AIHUH. Вставте API-ключ або пишіть без нього.', placeholder: 'Задача, код або помилка...' },
-  zh: { name: '🇨🇳 中文', lang: 'Simplified Chinese', greeting: '你好！我是 AIHUH。可填写 API 密钥，也可无密钥使用内置引擎。', placeholder: '任务、代码或报错...' },
-  de: { name: '🇩🇪 Deutsch', lang: 'German', greeting: 'Hallo! Ich bin AIHUH. API-Schlüssel einfügen oder ohne Schlüssel starten.', placeholder: 'Aufgabe, Code oder Fehler...' },
-  es: { name: '🇪🇸 Español', lang: 'Spanish', greeting: '¡Hola! Soy AIHUH. Pega una clave API o usa el motor integrado.', placeholder: 'Tarea, código o error...' },
-  fr: { name: '🇫🇷 Français', lang: 'French', greeting: 'Salut ! Je suis AIHUH. Ajoutez une clé API ou utilisez le moteur intégré.', placeholder: 'Tâche, code ou erreur...' }
+  ru: { name: '🇷🇺 Русский', lang: 'Russian', greeting: 'Привет! Это **AIHUH Ultra IT**. Работает в 3 режимах: **Гибрид** (API + мощный встроенный ИИ + Wiki/SO), **Встроенный** (офлайн/локальный движок) и **Только API**. Ключ сохраняется локально.', placeholder: 'Задача, код, ошибка или команда...' },
+  en: { name: '🇺🇸 English', lang: 'English', greeting: 'Hi! This is **AIHUH Ultra IT**. Supports **Hybrid**, **Built-in**, and **API-only** modes.', placeholder: 'Task, code, error or command...' },
+  uz: { name: "🇺🇿 O'zbekcha", lang: 'Uzbek', greeting: "Salom! Bu **AIHUH Ultra IT** — gibrid va ichki IT dvigatel.", placeholder: "Vazifa, kod yoki xato..." },
+  kk: { name: '🇰🇿 Қазақша', lang: 'Kazakh', greeting: 'Сәлем! Бұл **AIHUH Ultra IT**.', placeholder: 'Тапсырма, код немесе қате...' },
+  tr: { name: '🇹🇷 Türkçe', lang: 'Turkish', greeting: 'Merhaba! **AIHUH Ultra IT** hazır.', placeholder: 'Görev, kod veya hata...' },
+  uk: { name: '🇺🇦 Українська', lang: 'Ukrainian', greeting: 'Привіт! Це **AIHUH Ultra IT**.', placeholder: 'Задача, код або помилка...' }
 };
 
 const PROG_LANGS = ['Python', 'JavaScript', 'TypeScript', 'HTML/CSS', 'C++', 'C#', 'Java', 'Kotlin', 'Go', 'Rust', 'PHP', 'SQL', 'Bash', 'PowerShell', 'Lua'];
 
 const QUICK = {
   ru: [
-    ['🐛 Ошибка в коде', 'Разбери ошибку: '],
-    ['🦠 Вирус на ПК', 'На ПК вирус, симптомы: '],
-    ['🚧 Обход вируса', 'Вирус блокирует диспетчер задач и антивирус, как вылечить: '],
-    ['🌐 Сеть / Wi-Fi', 'Проблема с сетью: '],
-    ['🐧 Linux / Windows', 'Команды для диагностики: ']
+    ['📶 Wi-Fi профили CMD', 'Как посмотреть сохранённые профили Wi-Fi и ключи в CMD'],
+    ['🦠 Вирус / Автозагрузка', 'Вирус блокирует диспетчер задач и антивирус, как вылечить'],
+    ['🐳 Docker / Git', 'Частые команды Git и Docker для отладки'],
+    ['🗄 SQL / Индексы', 'Как ускорить медленный SQL-запрос']
   ],
   en: [
-    ['🐛 Code error', 'Help me fix this error: '],
-    ['🦠 Virus on PC', 'My PC has a virus, symptoms: '],
-    ['🚧 Bypass virus', 'Malware blocks Task Manager and AV, how to clean: '],
-    ['🌐 Network / Wi-Fi', 'Network problem: '],
-    ['🐧 Linux / Windows', 'Diagnostic commands: ']
+    ['📶 Wi-Fi CMD', 'How to check saved Wi-Fi profiles in CMD'],
+    ['🦠 Malware cleanup', 'Malware blocks Task Manager, how to clean'],
+    ['🐳 Docker / Git', 'Useful Git and Docker debug commands'],
+    ['🗄 SQL tuning', 'How to speed up a slow SQL query']
   ]
 };
-
-const BUILTIN_PLAYBOOKS = [
-  {
-    match: /0x80070005|access is denied|отказано в доступе/i,
-    title: '🔐 Windows 0x80070005 (Отказано в доступе)',
-    body: 'Запустите командную строку от имени администратора и проверьте права на каталог обновления/службы.',
-    codeLang: 'powershell',
-    code: `sfc /scannow\nDISM /Online /Cleanup-Image /RestoreHealth\nnet stop wuauserv && ren C:\\Windows\\SoftwareDistribution SoftwareDistribution.old && net start wuauserv`
-  },
-  {
-    match: /0x800f081f|component store|cbs/i,
-    title: '📦 Windows 0x800f081f (Повреждено хранилище компонентов)',
-    body: 'Укажите свежий источник образа и восстановите системные файлы.',
-    codeLang: 'powershell',
-    code: `DISM /Online /Cleanup-Image /RestoreHealth /LimitAccess\nsfc /scannow`
-  },
-  {
-    match: /0xc000021a|status_system_process_terminated/i,
-    title: '🛑 Windows 0xc000021a (Критическая ошибка системного процесса)',
-    body: 'Загрузитесь в среду восстановления (WinRE) → Устранение неполадок → Командная строка и откатите последние драйверы/обновления.',
-    codeLang: 'cmd',
-    code: `bootrec /scanos\nbootrec /rebuildbcd\nsfc /scannow /offbootdir=C:\\ /offwindir=C:\\Windows`
-  },
-  {
-    match: /(вирус|троян|руткит|майнер|malware|virus|mrsmajor|диспетчер задач|антивирус)/i,
-    title: '🦠 Лечение и обход блокировок вируса',
-    body: '1. Отключите сеть.\n2. Загрузитесь в безопасный режим или с Live-USB.\n3. Проверьте автозагрузку, службы и задачи.',
-    codeLang: 'powershell',
-    code: `tasklist /svc\nschtasks /query /fo LIST /v\nreg query HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run`
-  },
-  {
-    match: /(bsod|синий экран|memory_management|kernel_security|driver)/i,
-    title: '🛠 Диагностика BSOD',
-    body: 'Проверьте ОЗУ, диск и системный журнал ошибок.',
-    codeLang: 'powershell',
-    code: `mdsched.exe\nwevtutil qe System /q:"*[System[(Level=1 or Level=2)]]" /c:10 /f:text`
-  },
-  {
-    match: /(сеть|wi-?fi|dns|ping|интернет|cors)/i,
-    title: '🌐 Сетевая диагностика',
-    body: 'Сбросьте DNS-кэш и проверьте доступность шлюза.',
-    codeLang: 'bash',
-    code: `ipconfig /flushdns\nping -n 4 1.1.1.1\nnslookup example.com`
-  }
-];
-
-function localCodeLintHint(text) {
-  if (!codeLang) return '';
-  if (codeLang === 'Python' && /console\.log|===\s*/.test(text)) return '\n⚠️ Подсказка: в коде встречаются конструкции JS (`console.log` / `===`), проверьте язык.';
-  if (codeLang === 'JavaScript' && /\bdef\s+\w+\s*\(/.test(text)) return '\n⚠️ Подсказка: в коде встречается синтаксис Python (`def`), проверьте язык.';
-  if (codeLang === 'SQL' && /\bdelete\s+from\b/i.test(text) && !/\bwhere\b/i.test(text)) return '\n⚠️ `DELETE FROM` без `WHERE` удалит все строки таблицы.';
-  return '';
-}
-
-function builtinReply(text) {
-  const hit = BUILTIN_PLAYBOOKS.find(p => p.match.test(text));
-  const hint = localCodeLintHint(text);
-  if (hit) {
-    return `**${hit.title}**${hint}\n\n${hit.body}\n\n${FENCE}${hit.codeLang}\n${hit.code}\n${FENCE}`;
-  }
-  return `**Встроенный ИИ (офлайн-справочник)**${hint}\n\nДля сложных задач и генерации кода с нуля вставьте ключ Groq, OpenRouter, Gemini, OpenAI или Claude в шапке. По запросу *«${text.slice(0, 120)}»* см. ссылки ниже.`;
-}
-
-function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
-function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-function escapeHtml(s) {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-function fetchWithTimeout(url, options, ms) {
-  return new Promise((resolve, reject) => {
-    const t = setTimeout(() => reject(new Error('Таймаут запроса')), ms);
-    fetch(url, options).then(
-      (r) => { clearTimeout(t); resolve(r); },
-      (e) => { clearTimeout(t); reject(e); }
-    );
-  });
-}
-function showToast(text) { toast.textContent = text; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2500); }
-function decodeEntities(s) { const t = document.createElement('textarea'); t.innerHTML = s; return t.value; }
-
-function formatInline(s) {
-  s = escapeHtml(s);
-  s = s.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
-  s = s.replace(/`([^`\n]+)`/g, '<code class="ic">$1</code>');
-  s = s.replace(/^[ \t]*#{1,6}[ \t]+(.+)$/gm, '<b>$1</b>');
-  s = s.replace(/^[ \t]*[-*][ \t]+/gm, '• ');
-  return s.replace(/\n/g, '<br>');
-}
-
-function renderReply(text) {
-  const parts = String(text).split(FENCE);
-  let html = '';
-  parts.forEach((p, i) => {
-    if (i % 2 === 0) {
-      let t = p;
-      if (i > 0) t = t.replace(/^(\r?\n)+/, '');
-      if (i < parts.length - 1) t = t.replace(/(\r?\n)+$/, '');
-      if (t) html += formatInline(t);
-    } else {
-      let lang = '', code = p;
-      const nl = p.indexOf('\n');
-      if (nl !== -1) {
-        const first = p.slice(0, nl).trim();
-        if (/^[\w+#.\-]{0,15}$/.test(first)) { lang = first; code = p.slice(nl + 1); }
-      }
-      code = code.replace(/\s+$/, '');
-      html += `<div class="code-wrap"><div class="code-head"><span>${escapeHtml(lang || 'code')}</span><button type="button" onclick="copyCode(this)">${currentLang === 'ru' ? 'Копировать' : 'Copy'}</button></div><pre><code>${escapeHtml(code)}</code></pre></div>`;
-    }
-  });
-  return html;
-}
-
-function copyCode(btn) {
-  const wrap = btn.closest('.code-wrap');
-  if (!wrap) return;
-  const text = wrap.querySelector('pre').textContent;
-  navigator.clipboard?.writeText(text).then(() => { btn.textContent = '✓'; setTimeout(() => { btn.textContent = 'Копировать'; }, 1500); });
-}
-
-function layoutBottom() {
-  const h = inputArea.offsetHeight;
-  if (!h) return;
-  chatWindow.style.paddingBottom = (h + 20) + 'px';
-  fileChip.style.bottom = (h + 8) + 'px';
-  toast.style.bottom = (h + 14) + 'px';
-}
-
-function autoGrow() {
-  if (!userInput.value) { userInput.style.height = ''; layoutBottom(); return; }
-  userInput.style.height = 'auto';
-  userInput.style.height = Math.min(userInput.scrollHeight + 2, 140) + 'px';
-  layoutBottom();
-}
-
-function onInputKey(e) {
-  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !isTouch) { e.preventDefault(); sendMessage(); }
-}
-
-function removeQuick() { chatWindow.querySelectorAll('.quick').forEach(n => n.remove()); }
-
-function addQuick() {
-  const list = QUICK[currentLang] || QUICK.en;
-  const box = document.createElement('div');
-  box.className = 'quick';
-  list.forEach(([label, prefix]) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = label;
-    b.onclick = () => { userInput.value = prefix; autoGrow(); userInput.focus(); };
-    box.appendChild(b);
-  });
-  chatWindow.appendChild(box);
-  chatWindow.scrollTop = chatWindow.scrollHeight;
-}
-
-function setCodeLang(name, silent) {
-  codeLang = name;
-  lsSet(CODE_LANG_KEY, name);
-  codeStrip.querySelectorAll('.code-chip').forEach(b => b.classList.toggle('active', b.dataset.lang === name));
-  headerSub.textContent = name ? 'IT · ' + name : 'IT · Coding · Security';
-  if (!silent) showToast(name ? '💻 ' + name : '💻 auto');
-}
-
-function buildCodeStrip() {
-  const label = document.createElement('span');
-  label.textContent = '💻';
-  codeStrip.appendChild(label);
-  PROG_LANGS.forEach(name => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'code-chip';
-    b.textContent = name;
-    b.dataset.lang = name;
-    b.onclick = () => setCodeLang(codeLang === name ? '' : name);
-    codeStrip.appendChild(b);
-  });
-  const saved = lsGet(CODE_LANG_KEY);
-  setCodeLang(PROG_LANGS.includes(saved) ? saved : '', true);
-}
-
-function buildSystem(context) {
-  const lines = [
-    `Ты — AIHUH, старший IT-инженер и специалист по безопасности. Язык: ${LANGS[currentLang].lang}. Пиши кратко и по делу.`,
-    'Весь код и команды давай в блоках кода. Опасные команды помечай ⚠️.'
-  ];
-  if (codeLang) lines.push('Основной язык: ' + codeLang);
-  if (context) lines.push('Контекст:\n' + context);
-  return lines.join('\n');
-}
 
 const PROVIDERS = {
   groq: { label: 'Groq', kind: 'openai', vision: true, url: 'https://api.groq.com/openai/v1/chat/completions', text: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'], visionModels: ['meta-llama/llama-4-scout-17b-16e-instruct'] },
@@ -817,6 +498,7 @@ const PROVIDERS = {
 };
 
 function providerByPrefix(key) {
+  if (!key) return null;
   if (key.startsWith('sk-or-v1-')) return 'openrouter';
   if (key.startsWith('sk-ant-')) return 'anthropic';
   if (key.startsWith('gsk_')) return 'groq';
@@ -825,6 +507,162 @@ function providerByPrefix(key) {
   if (/^sk-[a-f0-9]{32}$/i.test(key)) return 'deepseek';
   if (/^sk-/.test(key)) return 'openai';
   return null;
+}
+
+// ============================================================
+// МОЩНЫЙ ВСТРОЕННЫЙ ДВИЖОК (ИНТЕНТЫ + КОД + ДИАГНОСТИКА)
+// ============================================================
+const KNOWLEDGE_PACKS = [
+  {
+    id: 'wifi',
+    re: /(wifi|wi-?fi|парол.*wi-?fi|netsh|wlan|сохранённ.*сет)/i,
+    title: '📶 Профили и ключи Wi-Fi в Windows (CMD)',
+    summary: 'Команды работают только для профилей, уже сохранённых в системе, и требуют прав пользователя/администратора.',
+    lang: 'cmd',
+    code: `netsh wlan show profiles\nnetsh wlan show profile name="ИМЯ_СЕТИ" key=clear`
+  },
+  {
+    id: 'malware',
+    re: /(вирус|троян|руткит|майнер|malware|virus|mrsmajor|диспетчер задач|антивирус|autoruns)/i,
+    title: '🦠 Лечение и обход блокировок вируса',
+    summary: '1. Отключите сеть и не вводите пароли.\n2. Загрузитесь в безопасный режим или с Live-USB (Defender Offline / Kaspersky Rescue Disk).\n3. Проверьте процессы, службы, задачи и автозагрузку.',
+    lang: 'powershell',
+    code: `tasklist /svc\nschtasks /query /fo LIST /v\nreg query HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\nsfc /scannow\nDISM /Online /Cleanup-Image /RestoreHealth`
+  },
+  {
+    id: 'winerr',
+    re: /(0x80070005|0x800f081f|0xc000021a|bsod|синий экран|memory_management)/i,
+    title: '🛠 Диагностика ошибок Windows и BSOD',
+    summary: 'Проверьте целостность образа, права доступа и системный журнал ошибок.',
+    lang: 'powershell',
+    code: `DISM /Online /Cleanup-Image /RestoreHealth\nsfc /scannow\nmdsched.exe\nwevtutil qe System /q:"*[System[(Level=1 or Level=2)]]" /c:15 /f:text`
+  },
+  {
+    id: 'git_docker',
+    re: /(git|docker|контейнер|compose|rebase|merge|cherry-pick)/i,
+    title: '🐳 Git и Docker — быстрая отладка',
+    summary: 'Проверка статуса репозитория, логов контейнеров и пересборка без кэша.',
+    lang: 'bash',
+    code: `git status -sb && git log -n 5 --oneline\ndocker compose ps && docker compose logs --tail=100 -f\ndocker compose build --no-cache`
+  },
+  {
+    id: 'sql',
+    re: /(sql|индекс|explain|postgres|mysql|запрос|медленн)/i,
+    title: '🗄 Оптимизация SQL-запросов',
+    summary: 'Смотрите план выполнения, избегайте `SELECT *` и добавляйте составные индексы под фильтры и `JOIN`.',
+    lang: 'sql',
+    code: `EXPLAIN (ANALYZE, BUFFERS)\nSELECT id, created_at\nFROM orders\nWHERE status = 'pending'\nORDER BY created_at DESC\nLIMIT 50;`
+  },
+  {
+    id: 'net',
+    re: /(сеть|dns|ping|cors|порт|firewall|ssh|tcp|udp)/i,
+    title: '🌐 Сетевая диагностика и порты',
+    summary: 'Проверьте разрешение имён, маршрутизацию и слушающие порты.',
+    lang: 'bash',
+    code: `ping -c 4 1.1.1.1\ndig +short example.com\nss -tulpn`
+  }
+];
+
+function analyzeCodeSnippet(text) {
+  const notes = [];
+  const active = codeLang || '';
+  if (active === 'Python' && (/console\.log|===\s*/.test(text))) notes.push('В коде есть JS-конструкции (`console.log` / `===`).');
+  if (active === 'JavaScript' && (/\bdef\s+\w+\s*\(/.test(text))) notes.push('В коде есть синтаксис Python (`def`).');
+  if (active === 'SQL' && (/\bdelete\s+from\b/i.test(text) && !/\bwhere\b/i.test(text))) notes.push('⚠️ `DELETE FROM` без `WHERE` затронет все строки.');
+  if (/rm\s+-rf\s+\/|format\s+[a-z]:|diskpart/i.test(text)) notes.push('⚠️ Обнаружена разрушительная команда — проверяйте цель перед запуском.');
+  return notes;
+}
+
+function builtinEngine(text, webContext) {
+  const q = (text || '').trim();
+  const hits = KNOWLEDGE_PACKS.filter(p => p.re.test(q));
+  const codeNotes = analyzeCodeSnippet(q);
+
+  const parts = [];
+  if (hits.length > 0) {
+    hits.slice(0, 2).forEach(h => {
+      parts.push(`**${h.title}**\n${h.summary}\n\n${FENCE}${h.lang}\n${h.code}\n${FENCE}`);
+    });
+  } else {
+    const targetLang = codeLang || 'Python';
+    parts.push(`**Встроенный движок AIHUH Ultra** *(локальный разбор + поиск)*\n\nЗапрос: *${q.slice(0, 180)}*\n• Если это ошибка кода — приложите стектрейс или выберите язык внизу (сейчас: **${targetLang}**).\n• Если это проблема ОС/сети — укажите ОС и команду, с которой сбой.`);
+  }
+
+  if (codeNotes.length > 0) {
+    parts.push('**Проверка кода:**\n• ' + codeNotes.join('\n• '));
+  }
+  if (webContext) {
+    parts.push('**Кратко из найденных источников:**\n' + webContext.slice(0, 900));
+  }
+  return parts.join('\n\n');
+}
+
+// ============================================================
+// СЕТЕВЫЕ ФУНКЦИИ
+// ============================================================
+function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (_) { return ''; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function decodeEntities(s) { const t = document.createElement('textarea'); t.innerHTML = s; return t.value; }
+function showToast(text) { toast.textContent = text; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2300); }
+
+function fetchWithTimeout(url, options, ms) {
+  return new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error('Таймаут')), ms);
+    fetch(url, options).then(r => { clearTimeout(t); resolve(r); }, e => { clearTimeout(t); reject(e); });
+  });
+}
+
+const hasCyr = s => /[а-яё]/i.test(s);
+
+async function searchWiki(query) {
+  const out = { context: [], sources: [] };
+  try {
+    const wl = (currentLang === 'ru' && !hasCyr(query)) ? 'en' : currentLang;
+    const r = await fetchWithTimeout(`https://${wl}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=2&format=json&origin=*`, {}, 4000);
+    const d = await r.json();
+    (d.query?.search || []).forEach(it => {
+      out.context.push(`[Wiki: ${it.title}] ${decodeEntities(it.snippet.replace(/<[^>]+>/g, ''))}`);
+      out.sources.push({ title: it.title, url: `https://${wl}.wikipedia.org/wiki/${encodeURIComponent(it.title)}` });
+    });
+  } catch (_) {}
+  return out;
+}
+
+async function searchStack(query) {
+  const out = { context: [], sources: [] };
+  try {
+    const site = hasCyr(query) ? 'ru.stackoverflow' : 'stackoverflow';
+    const r = await fetchWithTimeout(`https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=relevance&q=${encodeURIComponent(query)}&site=${site}&pagesize=2`, {}, 4000);
+    const d = await r.json();
+    (d.items || []).forEach(it => {
+      if (!it.title || !/^https:\/\//.test(it.link || '')) return;
+      const title = decodeEntities(it.title);
+      out.context.push(`[SO: ${title}]`);
+      out.sources.push({ title: 'SO: ' + title, url: it.link });
+    });
+  } catch (_) {}
+  return out;
+}
+
+async function searchWeb(query) {
+  const q = query.slice(0, 180);
+  const [w, s] = await Promise.all([searchWiki(q), searchStack(q)]);
+  return { context: s.context.concat(w.context).join('\n\n'), sources: s.sources.concat(w.sources) };
+}
+
+function buildSystem(context) {
+  const lines = [
+    `Ты — AIHUH Ultra IT, старший инженер по безопасности, сетям и разработке. Язык: ${LANGS[currentLang].lang}.`,
+    'Сначала дай точный ответ по делу, затем команды в блоках ```язык ... ```.',
+    'Не выдумывай факты и флаги. Опасные команды помечай ⚠️.',
+    'Не пиши вредоносный код; для защиты и диагностики своего ПК давай легальные инструкции.'
+  ];
+  if (codeLang) lines.push('Основной язык пользователя: ' + codeLang);
+  if (context) lines.push('Контекст из поиска:\n' + context);
+  return lines.join('\n');
 }
 
 async function callModels(name, key, models, system, msgs) {
@@ -838,50 +676,54 @@ async function callModels(name, key, models, system, msgs) {
       const body = P.kind === 'anthropic'
         ? { model, max_tokens: 2000, system, messages: msgs }
         : { model, messages: [{ role: 'system', content: system }, ...msgs], temperature: 0.2, max_tokens: 2000 };
-      const r = await fetchWithTimeout(P.url, { method: 'POST', headers, body: JSON.stringify(body) }, 30000);
-      const data = await r.json().catch(() => ({}));
-      if (!r.ok) { errors.push(`${model}: ${data.error?.message || r.status}`); continue; }
+      const r = await fetchWithTimeout(P.url, { method: 'POST', headers, body: JSON.stringify(body) }, 25000);
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) { errors.push(`${model}: ${d.error?.message || ('HTTP ' + r.status)}`); continue; }
       const out = P.kind === 'anthropic'
-        ? (data.content || []).map(c => c.text).join('\n')
-        : data.choices?.[0]?.message?.content;
+        ? (d.content || []).map(c => c.text).join('\n')
+        : d.choices?.[0]?.message?.content;
       if (out) return { out, errors };
     } catch (e) { errors.push(`${model}: ${e.message || e}`); }
   }
   return { out: null, errors };
 }
 
-function openLangScreen() { document.getElementById('lang-screen').classList.remove('hidden'); }
-
-function setLanguage(code) {
-  currentLang = code;
-  document.getElementById('lang-screen').classList.add('hidden');
-  document.getElementById('chat-container').classList.add('visible');
-  userInput.placeholder = LANGS[code].placeholder;
-  chatWindow.innerHTML = '';
-  history = [];
-  addMsg(LANGS[code].greeting, 'ai');
-  addQuick();
+// ============================================================
+// UI И РЕНДЕР
+// ============================================================
+function formatInline(s) {
+  s = escapeHtml(s);
+  s = s.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
+  s = s.replace(/`([^`\n]+)`/g, '<code class="ic">$1</code>');
+  s = s.replace(/^[ \t]*[-*][ \t]+/gm, '• ');
+  return s.replace(/\n/g, '<br>');
 }
 
-function getKey() { return keyInput.value.trim() || lsGet(STORAGE_KEY); }
-
-function updateHint() {
-  const key = getKey();
-  const p = key ? providerByPrefix(key) : null;
-  if (!key) keyHint.textContent = 'Режим: встроенный ИИ (офлайн-справочник + Wiki/SO). Ключ можно вставить в любой момент.';
-  else if (p) keyHint.textContent = '✅ Ключ активен: ' + PROVIDERS[p].label + ' (при сбое включится встроенный ИИ)';
-  else keyHint.textContent = '🔎 Ключ не распознан по префиксу — при сбое включится встроенный ИИ';
+function renderReply(text) {
+  const parts = String(text).split(FENCE);
+  let html = '';
+  parts.forEach((p, i) => {
+    if (i % 2 === 0) {
+      const t = p.replace(/^(\r?\n)+|(\r?\n)+$/g, '');
+      if (t) html += formatInline(t);
+    } else {
+      let lang = 'code', code = p;
+      const nl = p.indexOf('\n');
+      if (nl !== -1) {
+        const first = p.slice(0, nl).trim();
+        if (/^[\w+#.\-]{1,15}$/.test(first)) { lang = first; code = p.slice(nl + 1); }
+      }
+      html += `<div class="code-wrap"><div class="code-head"><span>${escapeHtml(lang)}</span><button type="button" onclick="copyCode(this)">Копировать</button></div><pre><code>${escapeHtml(code.trimEnd())}</code></pre></div>`;
+    }
+  });
+  return html;
 }
 
-function saveKey() {
-  const val = keyInput.value.trim();
-  if (!val) { lsSet(STORAGE_KEY, ''); updateHint(); showToast('Очищено: встроенный ИИ'); return; }
-  lsSet(STORAGE_KEY, val);
-  updateHint();
-  showToast('Ключ сохранён');
+function copyCode(btn) {
+  const pre = btn.closest('.code-wrap')?.querySelector('pre');
+  if (!pre) return;
+  navigator.clipboard?.writeText(pre.textContent).then(() => { btn.textContent = '✓'; setTimeout(() => { btn.textContent = 'Копировать'; }, 1400); });
 }
-
-function clearChat() { chatWindow.innerHTML = ''; history = []; clearPending(); addMsg(LANGS[currentLang].greeting, 'ai'); addQuick(); }
 
 function addMsg(text, type, isHtml = false) {
   const div = document.createElement('div');
@@ -892,7 +734,7 @@ function addMsg(text, type, isHtml = false) {
   return div;
 }
 
-function addTypingIndicator() {
+function addTyping() {
   const div = document.createElement('div');
   div.className = 'typing-indicator';
   div.innerHTML = '<span></span><span></span><span></span>';
@@ -901,8 +743,75 @@ function addTypingIndicator() {
   return div;
 }
 
-function clearPending() { pendingFile = null; fileInput.value = ''; fileChip.style.display = 'none'; fileChip.innerHTML = ''; }
+function removeQuick() { chatWindow.querySelectorAll('.quick').forEach(n => n.remove()); }
+function addQuick() {
+  const list = QUICK[currentLang] || QUICK.en;
+  const box = document.createElement('div');
+  box.className = 'quick';
+  list.forEach(([label, prompt]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.onclick = () => { userInput.value = prompt; autoGrow(); userInput.focus(); };
+    box.appendChild(b);
+  });
+  chatWindow.appendChild(box);
+  chatWindow.scrollTop = chatWindow.scrollHeight;
+}
 
+function getKey() { return keyInput.value.trim() || lsGet(STORAGE_KEY); }
+
+function updateHint() {
+  const key = getKey();
+  const p = providerByPrefix(key);
+  const modeLabel = engineMode === 'hybrid' ? 'Гибрид' : (engineMode === 'builtin' ? 'Встроенный' : 'Только API');
+  if (!key) keyHint.textContent = `Режим: ${modeLabel}. Ключ не задан — активен встроенный движок + Wiki/SO.`;
+  else if (p) keyHint.textContent = `Режим: ${modeLabel} · Ключ: ${PROVIDERS[p].label}`;
+  else keyHint.textContent = `Режим: ${modeLabel} · Ключ не распознан по префиксу.`;
+}
+
+function toggleEngineMode() {
+  engineMode = engineMode === 'hybrid' ? 'builtin' : (engineMode === 'builtin' ? 'api' : 'hybrid');
+  lsSet(ENGINE_MODE_KEY, engineMode);
+  modeToggleBtn.textContent = 'Режим: ' + (engineMode === 'hybrid' ? 'Гибрид' : (engineMode === 'builtin' ? 'Встроенный' : 'Только API'));
+  updateHint();
+  showToast(modeToggleBtn.textContent);
+}
+
+function saveKey() {
+  const v = keyInput.value.trim();
+  lsSet(STORAGE_KEY, v);
+  updateHint();
+  showToast(v ? 'Ключ сохранён' : 'Ключ очищен');
+}
+
+async function testKey() {
+  const key = getKey();
+  const p = providerByPrefix(key);
+  if (!key || !p) { showToast('Введите корректный API-ключ'); return; }
+  showToast('Проверяю ключ...');
+  const res = await callModels(p, key, [PROVIDERS[p].text[0]], 'Reply with OK', [{ role: 'user', content: 'ping' }]);
+  showToast(res.out ? `✅ ${PROVIDERS[p].label} работает` : `❌ ${res.errors[0] || 'Ошибка'}`);
+}
+
+function openLangScreen() { document.getElementById('lang-screen').classList.remove('hidden'); }
+function setLanguage(code) {
+  currentLang = code;
+  document.getElementById('lang-screen').classList.add('hidden');
+  document.getElementById('chat-container').classList.add('visible');
+  userInput.placeholder = LANGS[code].placeholder;
+  clearChat();
+}
+
+function clearChat() {
+  chatWindow.innerHTML = '';
+  history = [];
+  clearPending();
+  addMsg(renderReply(LANGS[currentLang].greeting), 'ai', true);
+  addQuick();
+}
+
+function clearPending() { pendingFile = null; fileInput.value = ''; fileChip.style.display = 'none'; fileChip.innerHTML = ''; }
 function showChip(name) {
   fileChip.innerHTML = `<span>📎 ${escapeHtml(name)}</span><button type="button" onclick="clearPending()">✕</button>`;
   fileChip.style.display = 'flex';
@@ -917,64 +826,59 @@ function readAs(file, mode) {
   });
 }
 
-async function handleFile(event) {
-  const file = event.target.files?.[0];
+async function handleFile(e) {
+  const file = e.target.files?.[0];
   if (!file) return;
-  if (file.type.startsWith('image/')) {
-    pendingFile = { kind: 'image', name: file.name, dataUrl: await readAs(file, 'dataurl') };
-  } else {
-    pendingFile = { kind: 'text', name: file.name, text: (await readAs(file, 'text')).slice(0, 12000) };
-  }
+  if (file.type.startsWith('image/')) pendingFile = { kind: 'image', name: file.name, dataUrl: await readAs(file, 'dataurl') };
+  else pendingFile = { kind: 'text', name: file.name, text: (await readAs(file, 'text')).slice(0, 12000) };
   showChip(file.name);
 }
 
-const hasCyr = s => /[а-яё]/i.test(s);
-
-async function searchWiki(query) {
-  const out = { context: [], sources: [] };
-  try {
-    const wl = (currentLang === 'ru' && !hasCyr(query)) ? 'en' : currentLang;
-    const res = await fetchWithTimeout(`https://${wl}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=2&format=json&origin=*`, {}, 4000);
-    const data = await res.json();
-    (data.query?.search || []).forEach(item => {
-      out.context.push(`[Wiki: ${item.title}] ${decodeEntities(item.snippet.replace(/<[^>]+>/g, ''))}`);
-      out.sources.push({ title: item.title, url: `https://${wl}.wikipedia.org/wiki/${encodeURIComponent(item.title)}` });
-    });
-  } catch (_) {}
-  return out;
+function layoutBottom() {
+  const h = inputArea.offsetHeight;
+  if (!h) return;
+  chatWindow.style.paddingBottom = (h + 22) + 'px';
+  fileChip.style.bottom = (h + 8) + 'px';
+  toast.style.bottom = (h + 14) + 'px';
 }
 
-async function searchStack(query) {
-  const out = { context: [], sources: [] };
-  try {
-    const site = hasCyr(query) ? 'ru.stackoverflow' : 'stackoverflow';
-    const res = await fetchWithTimeout(`https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=relevance&q=${encodeURIComponent(query)}&site=${site}&pagesize=2`, {}, 4000);
-    const data = await res.json();
-    (data.items || []).forEach(it => {
-      if (!it.title || !/^https:\/\//.test(it.link || '')) return;
-      const title = decodeEntities(it.title);
-      out.context.push(`[SO: ${title}]`);
-      out.sources.push({ title: 'SO: ' + title, url: it.link });
-    });
-  } catch (_) {}
-  return out;
+function autoGrow() {
+  if (!userInput.value) { userInput.style.height = ''; layoutBottom(); return; }
+  userInput.style.height = 'auto';
+  userInput.style.height = Math.min(userInput.scrollHeight + 2, 140) + 'px';
+  layoutBottom();
 }
 
-async function searchWeb(query) {
-  const q = query.slice(0, 200);
-  const [w, s] = await Promise.all([searchWiki(q), searchStack(q)]);
-  return { context: s.context.concat(w.context).join('\n\n'), sources: s.sources.concat(w.sources) };
+function setCodeLang(name, silent) {
+  codeLang = name;
+  lsSet(CODE_LANG_KEY, name);
+  codeStrip.querySelectorAll('.code-chip').forEach(b => b.classList.toggle('active', b.dataset.lang === name));
+  headerSub.textContent = name ? `IT · ${name} · ULTRA` : 'IT · ULTRA ENGINE · SECURITY';
+  if (!silent) showToast(name ? '💻 ' + name : '💻 auto');
+}
+
+function buildCodeStrip() {
+  PROG_LANGS.forEach(name => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'code-chip';
+    b.textContent = name;
+    b.dataset.lang = name;
+    b.onclick = () => setCodeLang(codeLang === name ? '' : name);
+    codeStrip.appendChild(b);
+  });
+  const saved = lsGet(CODE_LANG_KEY);
+  setCodeLang(PROG_LANGS.includes(saved) ? saved : '', true);
 }
 
 async function sendMessage() {
   if (busy) return;
-  const key = getKey();
   const text = userInput.value.trim();
   const file = pendingFile;
   if (!text && !file) return;
 
   busy = true;
-  const typing = addTypingIndicator();
+  const typing = addTyping();
   try {
     userInput.value = '';
     autoGrow();
@@ -983,42 +887,51 @@ async function sendMessage() {
     addMsg(text + (file ? `${text ? '\n' : ''}📎 ${file.name}` : ''), 'user');
 
     const web = (file || !text) ? { context: '', sources: [] } : await searchWeb(text);
-    const provider = key ? providerByPrefix(key) : null;
-    let out = null;
-    let mode = 'builtin';
+    const key = getKey();
+    const provider = providerByPrefix(key);
 
-    if (provider) {
+    let out = null;
+    let mode = 'Встроенный ИИ';
+    let badgeClass = 'mode-badge';
+    let apiErrors = [];
+
+    const wantApi = engineMode === 'api' || (engineMode === 'hybrid' && !!provider);
+    if (wantApi && provider) {
       const P = PROVIDERS[provider];
       const userContent = file?.kind === 'image'
-        ? [{ type: 'text', text: text || 'Проанализируй изображение.' }, { type: 'image_url', image_url: { url: file.dataUrl } }]
+        ? [{ type: 'text', text: text || 'Проанализируй скриншот.' }, { type: 'image_url', image_url: { url: file.dataUrl } }]
         : (file ? `${text}\n\n[Файл ${file.name}]\n${file.text}` : text);
       history.push({ role: 'user', content: typeof userContent === 'string' ? userContent : text });
       if (history.length > 8) history = history.slice(-8);
 
       const models = file?.kind === 'image' ? (P.visionModels || P.text) : P.text;
       const res = await callModels(provider, key, models, buildSystem(web.context), [...history.slice(0, -1), { role: 'user', content: userContent }]);
+      apiErrors = res.errors || [];
       if (res.out) {
         out = res.out;
         mode = `API · ${P.label}`;
+        badgeClass = 'mode-badge api';
+        history.push({ role: 'assistant', content: out });
       }
     }
 
     if (!out) {
-      out = builtinReply(text || file?.name || '');
-      mode = 'Встроенный ИИ';
-    } else {
-      history.push({ role: 'assistant', content: out });
+      out = builtinEngine(text || file?.name || '', web.context);
+      mode = apiErrors.length ? 'Встроенный ИИ (фолбэк после ошибки API)' : 'Встроенный ИИ';
+      badgeClass = apiErrors.length ? 'mode-badge warn' : 'mode-badge';
     }
 
     typing.remove();
-    const badgeClass = mode.startsWith('API') ? 'mode-badge api' : 'mode-badge';
-    let reply = `<span class="${badgeClass}">${escapeHtml(mode)}</span><br>` + renderReply(out);
-    if (web.sources.length > 0) {
-      reply += '<div class="sources-bar"><span>Источники:</span>';
-      web.sources.forEach(s => { reply += `<a class="source-chip" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">🔗 ${escapeHtml(s.title)}</a>`; });
-      reply += '</div>';
+    let html = `<span class="${badgeClass}">${escapeHtml(mode)}</span><br>` + renderReply(out);
+    if (apiErrors.length > 0) {
+      html += `<div class="err-box">⚠️ API: ${escapeHtml(apiErrors.join(' | '))}</div>`;
     }
-    addMsg(reply, 'ai', true);
+    if (web.sources.length > 0) {
+      html += '<div class="sources-bar"><span>Источники:</span>';
+      web.sources.forEach(s => { html += `<a class="source-chip" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">🔗 ${escapeHtml(s.title)}</a>`; });
+      html += '</div>';
+    }
+    addMsg(html, 'ai', true);
   } finally {
     typing.remove();
     busy = false;
@@ -1027,19 +940,26 @@ async function sendMessage() {
 
 function init() {
   if (langList.children.length) return;
-  for (const [code, data] of Object.entries(LANGS)) {
-    const btn = document.createElement('button');
-    btn.className = 'lang-btn';
-    btn.innerText = data.name;
-    btn.onclick = () => setLanguage(code);
-    langList.appendChild(btn);
-  }
+  Object.entries(LANGS).forEach(([code, d]) => {
+    const b = document.createElement('button');
+    b.className = 'lang-btn';
+    b.textContent = d.name;
+    b.onclick = () => setLanguage(code);
+    langList.appendChild(b);
+  });
   buildCodeStrip();
+
+  const savedMode = lsGet(ENGINE_MODE_KEY);
+  if (['hybrid', 'builtin', 'api'].includes(savedMode)) engineMode = savedMode;
+  modeToggleBtn.textContent = 'Режим: ' + (engineMode === 'hybrid' ? 'Гибрид' : (engineMode === 'builtin' ? 'Встроенный' : 'Только API'));
+
   const savedKey = lsGet(STORAGE_KEY);
   if (savedKey) keyInput.value = savedKey;
   keyInput.addEventListener('input', updateHint);
   userInput.addEventListener('input', autoGrow);
-  userInput.addEventListener('keydown', onInputKey);
+  userInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !isTouch) { e.preventDefault(); sendMessage(); }
+  });
   window.addEventListener('resize', layoutBottom);
   updateHint();
   layoutBottom();

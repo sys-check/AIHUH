@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>AIHUH · Ultra IT</title>
+<title>AIHUH · Omni IT</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
 
@@ -27,8 +27,8 @@ body {
   z-index: 0;
   overflow: hidden;
   background:
-    radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.18), transparent 42%),
-    radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.18), transparent 42%),
+    radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.2), transparent 42%),
+    radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.2), transparent 42%),
     radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.08), #03050a);
 }
 
@@ -41,7 +41,7 @@ body {
 }
 .nova-1 { width: 420px; height: 420px; background: #0ea5e9; top: -120px; left: -120px; }
 .nova-2 { width: 520px; height: 520px; background: #8b5cf6; bottom: -160px; right: -160px; animation-delay: -5s; }
-.nova-3 { width: 320px; height: 320px; background: #10b981; top: 42%; left: 50%; transform: translate(-50%, -50%); opacity: 0.16; animation-delay: -9s; }
+.nova-3 { width: 320px; height: 320px; background: #10b981; top: 42%; left: 50%; transform: translate(-50%, -50%); opacity: 0.14; animation-delay: -9s; }
 
 @keyframes float {
   0% { transform: translate(0, 0) scale(1); }
@@ -64,12 +64,12 @@ body {
 .header {
   padding: 12px 18px;
   padding-top: calc(12px + env(safe-area-inset-top));
-  background: rgba(15, 23, 42, 0.72);
+  background: rgba(15, 23, 42, 0.74);
   backdrop-filter: blur(22px) saturate(180%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
   flex-shrink: 0;
 }
 
@@ -100,7 +100,7 @@ body {
   font-size: 0.66em;
   color: #38bdf8;
   text-transform: uppercase;
-  letter-spacing: 0.9px;
+  letter-spacing: 0.8px;
   font-weight: 700;
 }
 
@@ -110,14 +110,38 @@ body {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: #e2e8f0;
-  padding: 6px 11px;
+  padding: 6px 10px;
   border-radius: 10px;
-  font-size: 0.8em;
+  font-size: 0.78em;
   cursor: pointer;
   transition: 0.2s;
 }
 .header-btn:hover { border-color: rgba(56, 189, 248, 0.6); color: #7dd3fc; }
 .header-btn.active { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
+
+.vibe-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.vibe-strip::-webkit-scrollbar { display: none; }
+.vibe-chip {
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #cbd5e1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72em;
+  font-weight: 600;
+  cursor: pointer;
+}
+.vibe-chip.active {
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  border-color: transparent;
+  color: #fff;
+}
 
 .key-bar {
   display: flex;
@@ -160,7 +184,7 @@ body {
 
 .chat-window {
   flex: 1;
-  padding: 18px 18px 110px 18px;
+  padding: 18px 18px 115px 18px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -172,19 +196,19 @@ body {
   padding: 14px 18px;
   border-radius: 18px;
   font-size: 0.94em;
-  line-height: 1.6;
+  line-height: 1.62;
   white-space: pre-wrap;
   word-wrap: break-word;
 }
 .message.user {
   align-self: flex-end;
-  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
   color: #fff;
   border-bottom-right-radius: 4px;
 }
 .message.ai {
   align-self: flex-start;
-  background: rgba(30, 41, 59, 0.78);
+  background: rgba(30, 41, 59, 0.8);
   backdrop-filter: blur(12px);
   color: #e2e8f0;
   border-bottom-left-radius: 4px;
@@ -269,7 +293,7 @@ body {
   bottom: 0; left: 0; width: 100%;
   padding: 10px 14px;
   padding-bottom: calc(10px + env(safe-area-inset-bottom));
-  background: rgba(15, 23, 42, 0.82);
+  background: rgba(15, 23, 42, 0.84);
   backdrop-filter: blur(22px) saturate(180%);
   border-top: 1px solid rgba(255, 255, 255, 0.07);
   display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end;
@@ -389,7 +413,7 @@ button.send-btn svg { width: 20px; height: 20px; fill: #fff; }
 
 <div id="lang-screen">
   <div class="lang-header">
-    <h2>AIHUH · ULTRA</h2>
+    <h2>AIHUH · OMNI IT</h2>
     <p>Выберите язык / Select Language</p>
   </div>
   <div class="lang-container" id="langList"></div>
@@ -402,7 +426,7 @@ button.send-btn svg { width: 20px; height: 20px; fill: #fff; }
         <div class="avatar">⚡</div>
         <div>
           <h1>AIHUH</h1>
-          <div class="header-sub" id="headerSub">IT · ULTRA ENGINE · SECURITY</div>
+          <div class="header-sub" id="headerSub">IT CORE · OMNI ANSWERS · ULTRA</div>
         </div>
       </div>
       <div class="header-right">
@@ -411,6 +435,8 @@ button.send-btn svg { width: 20px; height: 20px; fill: #fff; }
         <button class="header-btn" onclick="clearChat()">🗑</button>
       </div>
     </div>
+
+    <div class="vibe-strip" id="vibeStrip"></div>
 
     <div class="key-bar">
       <input type="password" id="keyInput" placeholder="API-ключ (Groq, OpenRouter, Gemini, AQ., OpenAI, Claude, DeepSeek, xAI)">
@@ -427,7 +453,7 @@ button.send-btn svg { width: 20px; height: 20px; fill: #fff; }
     <div class="code-strip" id="codeStrip"></div>
     <label class="attach-btn" for="fileInput" title="Скриншот или текстовый файл">📎</label>
     <input type="file" id="fileInput" accept="image/*,.txt,.log,.json,.xml,.csv,.md,.html,.css,.js,.ts,.jsx,.tsx,.py,.java,.kt,.c,.cpp,.h,.cs,.go,.rs,.php,.rb,.lua,.sql,.sh,.bat,.ps1,.yml,.yaml,.toml,.ini,.conf,.cfg,text/*" onchange="handleFile(event)">
-    <textarea id="userInput" rows="1" placeholder="Задача, код, ошибка или Wi-Fi..." autocomplete="off" spellcheck="false"></textarea>
+    <textarea id="userInput" rows="1" placeholder="Любой вопрос (в основе IT, код, сети, логика и т.д.)..." autocomplete="off" spellcheck="false"></textarea>
     <button class="send-btn" onclick="sendMessage()">
       <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
     </button>
@@ -435,9 +461,10 @@ button.send-btn svg { width: 20px; height: 20px; fill: #fff; }
 </div>
 
 <script>
-const STORAGE_KEY = 'AIHUH_UNIVERSAL_KEY';
-const CODE_LANG_KEY = 'AIHUH_CODE_LANG';
-const ENGINE_MODE_KEY = 'AIHUH_ENGINE_MODE';
+const STORAGE_KEY = 'AIHUH_UNIVERSAL_KEY_V2';
+const CODE_LANG_KEY = 'AIHUH_CODE_LANG_V2';
+const ENGINE_MODE_KEY = 'AIHUH_ENGINE_MODE_V2';
+const VIBE_MODE_KEY = 'AIHUH_VIBE_MODE_V2';
 const FENCE = String.fromCharCode(96).repeat(3);
 
 const chatWindow = document.getElementById('chatWindow');
@@ -450,6 +477,7 @@ const fileInput = document.getElementById('fileInput');
 const fileChip = document.getElementById('fileChip');
 const inputArea = document.getElementById('inputArea');
 const codeStrip = document.getElementById('codeStrip');
+const vibeStrip = document.getElementById('vibeStrip');
 const headerSub = document.getElementById('headerSub');
 const modeToggleBtn = document.getElementById('modeToggleBtn');
 const isTouch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
@@ -460,61 +488,64 @@ let pendingFile = null;
 let busy = false;
 let codeLang = '';
 let engineMode = 'hybrid';
+let vibeMode = 'it_omni';
+
+const PI_50 = '3.14159265358979323846264338327950288419716939937510';
+
+const VIBES = {
+  it_omni: {
+    label: '⚡ IT + Всё',
+    sub: 'IT CORE · OMNI ANSWERS · ULTRA',
+    prompt: 'Ты — AIHUH Omni IT. Отвечай на любые вопросы (жизнь, учёба, математика, языки, тексты, игры), но основной фокус и глубина — на IT: код, архитектура, сети, Linux/Windows, безопасность и автоматизация. Код — в блоках ```язык```, опасные команды помечай ⚠️.'
+  },
+  it_deep: {
+    label: '💻 IT Хардкор',
+    sub: 'IT · CODING · SECURITY',
+    prompt: 'Ты — senior-инженер по разработке, сетям и безопасности. Максимум практики, точные команды и разбор причин.'
+  },
+  study: {
+    label: '📚 Учёба и языки',
+    sub: 'STUDY · MATH · LANGUAGES',
+    prompt: 'Ты — сильный репетитор (математика, логика, языки, CS). Объясняй коротко и по шагам.'
+  },
+  creative: {
+    label: '🔥 Тексты и идеи',
+    sub: 'CREATIVE · COPY · BRAINSTORM',
+    prompt: 'Ты — креативный соавтор для постов, проектов, сценариев и мемов без воды.'
+  }
+};
 
 const LANGS = {
-  ru: { name: '🇷🇺 Русский', lang: 'Russian', greeting: 'Привет! Это **AIHUH Ultra IT**. Поддерживает **Гибрид**, **Встроенный** и **Только API**, включая ключи `AQ.`.', placeholder: 'Задача, код, ошибка или команда...' },
-  en: { name: '🇺🇸 English', lang: 'English', greeting: 'Hi! This is **AIHUH Ultra IT**. Supports **Hybrid**, **Built-in**, and **API-only** modes, including `AQ.` keys.', placeholder: 'Task, code, error or command...' },
-  uz: { name: "🇺🇿 O'zbekcha", lang: 'Uzbek', greeting: "Salom! Bu **AIHUH Ultra IT** — gibrid va ichki IT dvigatel.", placeholder: "Vazifa, kod yoki xato..." },
-  kk: { name: '🇰🇿 Қазақша', lang: 'Kazakh', greeting: 'Сәлем! Бұл **AIHUH Ultra IT**.', placeholder: 'Тапсырма, код немесе қате...' },
-  tr: { name: '🇹🇷 Türkçe', lang: 'Turkish', greeting: 'Merhaba! **AIHUH Ultra IT** hazır.', placeholder: 'Görev, kod veya hata...' },
-  uk: { name: '🇺🇦 Українська', lang: 'Ukrainian', greeting: 'Привіт! Це **AIHUH Ultra IT**.', placeholder: 'Задача, код або помилка...' }
+  ru: { name: '🇷🇺 Русский', lang: 'Russian', greeting: 'Привет! Это **AIHUH Omni IT** — отвечаю на любые вопросы, но в основе **IT, код, сети, безопасность, логика и т.д.**', placeholder: 'Любой вопрос (в основе IT, код, сети, логика и т.д.)...' },
+  en: { name: '🇺🇸 English', lang: 'English', greeting: 'Hi! This is **AIHUH Omni IT** — answers anything, with IT, code, networks, and security at the core.', placeholder: 'Ask anything (IT-first, code, networks, logic)...' },
+  uz: { name: "🇺🇿 O'zbekcha", lang: 'Uzbek', greeting: "Salom! Bu **AIHUH Omni IT** — har qanday savol, asosi IT va tizimlar.", placeholder: "Istalgan savol..." },
+  kk: { name: '🇰🇿 Қазақша', lang: 'Kazakh', greeting: 'Сәлем! Бұл **AIHUH Omni IT**.', placeholder: 'Кез келген сұрақ...' },
+  tr: { name: '🇹🇷 Türkçe', lang: 'Turkish', greeting: 'Merhaba! **AIHUH Omni IT** hazır.', placeholder: 'Her şeyi sor...' },
+  uk: { name: '🇺🇦 Українська', lang: 'Ukrainian', greeting: 'Привіт! Це **AIHUH Omni IT**.', placeholder: 'Будь-яке питання...' }
 };
 
 const PROG_LANGS = ['Python', 'JavaScript', 'TypeScript', 'HTML/CSS', 'C++', 'C#', 'Java', 'Kotlin', 'Go', 'Rust', 'PHP', 'SQL', 'Bash', 'PowerShell', 'Lua'];
 
 const QUICK = {
   ru: [
-    ['📶 Wi-Fi профили CMD', 'Как посмотреть сохранённые профили Wi-Fi и ключи в CMD'],
-    ['🦠 Вирус / Автозагрузка', 'Вирус блокирует диспетчер задач и антивирус, как вылечить'],
-    ['🐳 Docker / Git', 'Частые команды Git и Docker для отладки'],
-    ['🗄 SQL / Индексы', 'Как ускорить медленный SQL-запрос']
+    ['π 50 знаков', 'Первые 50 символов числа пи'],
+    ['📶 Wi-Fi CMD', 'Как посмотреть сохранённые профили Wi-Fi и ключи в CMD'],
+    ['🐳 Git / Docker', 'Частые команды Git и Docker для отладки'],
+    ['🧮 Расчёт', 'Посчитай: (1250 * 0.18) + 340'],
+    ['🇨🇳 Китайский', 'Разбери фразу: 你好，今天天气怎么样']
   ],
   en: [
+    ['π 50 digits', 'First 50 digits of pi'],
     ['📶 Wi-Fi CMD', 'How to check saved Wi-Fi profiles in CMD'],
-    ['🦠 Malware cleanup', 'Malware blocks Task Manager, how to clean'],
-    ['🐳 Docker / Git', 'Useful Git and Docker debug commands'],
-    ['🗄 SQL tuning', 'How to speed up a slow SQL query']
+    ['🐳 Git / Docker', 'Useful Git and Docker debug commands']
   ]
 };
 
 const PROVIDERS = {
-  aq: {
-    label: 'Google AQ / Gemini REST',
-    kind: 'gemini_native',
-    vision: true,
-    baseUrl: 'https://generativelanguage.googleapis.com/v1beta/models',
-    modelsUrl: null,
-    text: ['gemini-2.5-flash', 'gemini-2.0-flash'],
-    visionModels: ['gemini-2.5-flash', 'gemini-2.0-flash']
-  },
-  groq: {
-    label: 'Groq',
-    kind: 'openai',
-    vision: true,
-    url: 'https://api.groq.com/openai/v1/chat/completions',
-    modelsUrl: 'https://api.groq.com/openai/v1/models',
-    text: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'],
-    visionModels: ['meta-llama/llama-4-scout-17b-16e-instruct']
-  },
+  aq: { label: 'Google AQ / Gemini REST', kind: 'gemini_native', vision: true, baseUrl: 'https://generativelanguage.googleapis.com/v1beta/models', modelsUrl: null, text: ['gemini-2.5-flash', 'gemini-2.0-flash'], visionModels: ['gemini-2.5-flash', 'gemini-2.0-flash'] },
+  groq: { label: 'Groq', kind: 'openai', vision: true, url: 'https://api.groq.com/openai/v1/chat/completions', modelsUrl: 'https://api.groq.com/openai/v1/models', text: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'], visionModels: ['meta-llama/llama-4-scout-17b-16e-instruct'] },
   openrouter: { label: 'OpenRouter', kind: 'openai', vision: true, url: 'https://openrouter.ai/api/v1/chat/completions', text: ['openrouter/free'], visionModels: ['openrouter/free'] },
-  gemini: {
-    label: 'Google Gemini',
-    kind: 'gemini_native',
-    vision: true,
-    baseUrl: 'https://generativelanguage.googleapis.com/v1beta/models',
-    text: ['gemini-2.5-flash', 'gemini-2.0-flash'],
-    visionModels: ['gemini-2.5-flash', 'gemini-2.0-flash']
-  },
+  gemini: { label: 'Google Gemini', kind: 'gemini_native', vision: true, baseUrl: 'https://generativelanguage.googleapis.com/v1beta/models', text: ['gemini-2.5-flash', 'gemini-2.0-flash'], visionModels: ['gemini-2.5-flash', 'gemini-2.0-flash'] },
   openai: { label: 'OpenAI', kind: 'openai', vision: true, url: 'https://api.openai.com/v1/chat/completions', text: ['gpt-4o-mini'], visionModels: ['gpt-4o-mini'] },
   anthropic: { label: 'Anthropic Claude', kind: 'anthropic', vision: true, url: 'https://api.anthropic.com/v1/messages', text: ['claude-sonnet-4-5'], visionModels: ['claude-sonnet-4-5'] },
   deepseek: { label: 'DeepSeek', kind: 'openai', vision: false, url: 'https://api.deepseek.com/chat/completions', text: ['deepseek-chat'] },
@@ -534,100 +565,56 @@ function providerByPrefix(key) {
   return null;
 }
 
-const KNOWLEDGE_PACKS = [
-  {
-    id: 'wifi',
-    re: /(wifi|wi-?fi|парол.*wi-?fi|netsh|wlan|сохранённ.*сет)/i,
-    title: '📶 Профили и ключи Wi-Fi в Windows (CMD)',
-    summary: 'Команды работают только для профилей, уже сохранённых в системе, и требуют прав пользователя/администратора.',
-    lang: 'cmd',
-    code: `netsh wlan show profiles\nnetsh wlan show profile name="ИМЯ_СЕТИ" key=clear`
-  },
-  {
-    id: 'malware',
-    re: /(вирус|троян|руткит|майнер|malware|virus|mrsmajor|диспетчер задач|антивирус|autoruns)/i,
-    title: '🦠 Лечение и обход блокировок вируса',
-    summary: '1. Отключите сеть и не вводите пароли.\n2. Загрузитесь в безопасный режим или с Live-USB.\n3. Проверьте процессы, службы, задачи и автозагрузку.',
-    lang: 'powershell',
-    code: `tasklist /svc\nschtasks /query /fo LIST /v\nreg query HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\nsfc /scannow\nDISM /Online /Cleanup-Image /RestoreHealth`
-  },
-  {
-    id: 'winerr',
-    re: /(0x80070005|0x800f081f|0xc000021a|bsod|синий экран|memory_management)/i,
-    title: '🛠 Диагностика ошибок Windows и BSOD',
-    summary: 'Проверьте целостность образа, права доступа и системный журнал ошибок.',
-    lang: 'powershell',
-    code: `DISM /Online /Cleanup-Image /RestoreHealth\nsfc /scannow\nmdsched.exe\nwevtutil qe System /q:"*[System[(Level=1 or Level=2)]]" /c:15 /f:text`
-  },
-  {
-    id: 'git_docker',
-    re: /(git|docker|контейнер|compose|rebase|merge|cherry-pick)/i,
-    title: '🐳 Git и Docker — быстрая отладка',
-    summary: 'Проверка статуса репозитория, логов контейнеров и пересборка без кэша.',
-    lang: 'bash',
-    code: `git status -sb && git log -n 5 --oneline\ndocker compose ps && docker compose logs --tail=100 -f\ndocker compose build --no-cache`
-  },
-  {
-    id: 'sql',
-    re: /(sql|индекс|explain|postgres|mysql|запрос|медленн)/i,
-    title: '🗄 Оптимизация SQL-запросов',
-    summary: 'Смотрите план выполнения, избегайте `SELECT *` и добавляйте составные индексы под фильтры и `JOIN`.',
-    lang: 'sql',
-    code: `EXPLAIN (ANALYZE, BUFFERS)\nSELECT id, created_at\nFROM orders\nWHERE status = 'pending'\nORDER BY created_at DESC\nLIMIT 50;`
-  },
-  {
-    id: 'net',
-    re: /(сеть|dns|ping|cors|порт|firewall|ssh|tcp|udp)/i,
-    title: '🌐 Сетевая диагностика и порты',
-    summary: 'Проверьте разрешение имён, маршрутизацию и слушающие порты.',
-    lang: 'bash',
-    code: `ping -c 4 1.1.1.1\ndig +short example.com\nss -tulpn`
-  }
-];
-
-function analyzeCodeSnippet(text) {
-  const notes = [];
-  const active = codeLang || '';
-  if (active === 'Python' && (/console\.log|===\s*/.test(text))) notes.push('В коде есть JS-конструкции (`console.log` / `===`).');
-  if (active === 'JavaScript' && (/\bdef\s+\w+\s*\(/.test(text))) notes.push('В коде есть синтаксис Python (`def`).');
-  if (active === 'SQL' && (/\bdelete\s+from\b/i.test(text) && !/\bwhere\b/i.test(text))) notes.push('⚠️ `DELETE FROM` без `WHERE` затронет все строки.');
-  if (/rm\s+-rf\s+\/|format\s+[a-z]:|diskpart/i.test(text)) notes.push('⚠️ Обнаружена разрушительная команда — проверяйте цель перед запуском.');
-  return notes;
+function evalSafeMath(expr) {
+  const cleaned = expr.replace(/,/g, '.').replace(/×/g, '*').replace(/÷/g, '/').replace(/\^/g, '**');
+  const m = cleaned.match(/([0-9.+\-*/()%^\s]{3,})/);
+  if (!m) return null;
+  const candidate = m[1].trim();
+  if (!/[+\-*/%^]/.test(candidate) || !/^[0-9.+\-*/()%^\s]+$/.test(candidate)) return null;
+  try {
+    const val = Function(`"use strict"; return (${candidate});`)();
+    if (typeof val === 'number' && Number.isFinite(val)) return `${candidate} = **${Number(val.toFixed(6))}**`;
+  } catch (_) {}
+  return null;
 }
+
+const OMNI_IT_PACKS = [
+  { re: /(числ[оа]\s*пи|символов?\s*пи|знаков?\s*пи|\bpi\b|π)/i, title: 'π Число пи (первые 50 знаков)', body: `**${PI_50}**` },
+  { re: /(wifi|wi-?fi|netsh|wlan)/i, title: '📶 Профили Wi-Fi (CMD)', body: `${FENCE}cmd\nnetsh wlan show profiles\nnetsh wlan show profile name="ИМЯ_СЕТИ" key=clear\n${FENCE}` },
+  { re: /(вирус|троян|malware|диспетчер задач|0x80070005|0x800f081f|bsod)/i, title: '🛡 Диагностика Windows', body: `${FENCE}powershell\nsfc /scannow\nDISM /Online /Cleanup-Image /RestoreHealth\ntasklist /svc\n${FENCE}` },
+  { re: /(git|docker|sql|сеть|dns|ping|порт)/i, title: '⚡ Git / Docker / Сеть', body: `${FENCE}bash\ngit status -sb\ndocker compose ps\nping -c 4 1.1.1.1\n${FENCE}` },
+  { re: /(шахмат|chess|эндшпиль|оппозиц)/i, title: '♟ Шахматы — база', body: '• Контроль центра и быстрое развитие фигур.\n• Оппозиция королей в эндшпиле.\n• Проверка шахов, взятий и вилок перед ходом.' },
+  { re: /(китайск|hsk|пиньинь|pinyin|你好)/i, title: '🇨🇳 Китайский (HSK 1)', body: '• **你好 (nǐ hǎo)** — привет.\n• **今天天气怎么样 (jīntiān tiānqì zěnmeyàng)** — какая погода?\n• **谢谢 (xièxie)** — спасибо.' }
+];
 
 function isChitChat(q) {
   return /^(привет|здравствуй|hi|hello|йо|ку|кто ты|ты кто|как дела|что умеешь)/i.test(q.trim());
 }
 
-function builtinEngine(text, apiErrors) {
+function builtinOmniItEngine(text, apiErrors, webContext) {
   const q = (text || '').trim();
-  const hits = KNOWLEDGE_PACKS.filter(p => p.re.test(q));
-  const codeNotes = analyzeCodeSnippet(q);
-
   if (isChitChat(q)) {
-    const note = apiErrors?.length ? '\n\nОблачный API сейчас недоступен (смотри блок ошибок ниже), поэтому отвечаю локально.' : '';
-    return `Я **AIHUH Ultra IT** — локальный помощник по коду, сетям, Windows и диагностике. Выбери язык кода внизу или задай задачу.${note}`;
+    const note = apiErrors?.length ? '\n\nОблачный API сейчас не ответил (см. блок ниже), поэтому отвечаю локально.' : '';
+    return `Я **AIHUH Omni IT** — отвечаю на любые вопросы, но в основе **IT, код, сети, безопасность, логика и т.д.**${note}`;
   }
 
+  const mathRes = evalSafeMath(q);
+  const hits = OMNI_IT_PACKS.filter(p => p.re.test(q));
   const parts = [];
-  if (hits.length > 0) {
-    hits.slice(0, 2).forEach(h => {
-      parts.push(`**${h.title}**\n${h.summary}\n\n${FENCE}${h.lang}\n${h.code}\n${FENCE}`);
-    });
-  } else {
-    const targetLang = codeLang || 'Python';
-    parts.push(`**Встроенный движок AIHUH Ultra**\nЗапрос: *${q.slice(0, 180)}*\n• Для разбора кода приложи стектрейс или выбери язык (сейчас: **${targetLang}**).\n• Для ОС/сети укажи ОС, команду и текст ошибки.`);
-  }
 
-  if (codeNotes.length > 0) parts.push('**Проверка кода:**\n• ' + codeNotes.join('\n• '));
+  if (mathRes) parts.push(`**🧮 Расчёт:** ${mathRes}`);
+  if (hits.length > 0) hits.slice(0, 2).forEach(h => parts.push(`**${h.title}**\n${h.body}`));
+  if (webContext) parts.push(`**Справка из поиска:**\n${webContext.slice(0, 700)}`);
+
+  if (parts.length === 0) {
+    parts.push(`**AIHUH Omni IT (локальный режим)**\nПо теме *«${q.slice(0, 140)}»* точного локального шаблона нет — если нужен глубокий ответ, проверь ключ API кнопкой **Тест** или уточни задачу (код, конфиг, формула, условие).`);
+  }
   return parts.join('\n\n');
 }
 
 function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (_) { return ''; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
-function escapeHtml(s) {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
+function escapeHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function decodeEntities(s) { const t = document.createElement('textarea'); t.innerHTML = s; return t.value; }
 function showToast(text) { toast.textContent = text; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2300); }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -640,11 +627,11 @@ function fetchWithTimeout(url, options, ms) {
 }
 
 const hasCyr = s => /[а-яё]/i.test(s);
-const isSafeTechQuery = q => !/(долбо|дебил|идиот|вертолёт|мем|прикол)/i.test(q) && q.trim().length >= 4;
+const isSafeSearch = q => !/(долбо|дебил|идиот|вертолёт|мем|прикол)/i.test(q) && q.trim().length >= 3 && !isChitChat(q);
 
 async function searchWiki(query) {
   const out = { context: [], sources: [] };
-  if (!isSafeTechQuery(query) || isChitChat(query)) return out;
+  if (!isSafeSearch(query)) return out;
   try {
     const wl = (currentLang === 'ru' && !hasCyr(query)) ? 'en' : currentLang;
     const r = await fetchWithTimeout(`https://${wl}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=2&format=json&origin=*`, {}, 3500);
@@ -662,7 +649,7 @@ async function searchWiki(query) {
 
 async function searchStack(query) {
   const out = { context: [], sources: [] };
-  if (!isSafeTechQuery(query) || isChitChat(query)) return out;
+  if (!isSafeSearch(query) || !/(error|bug|sql|git|docker|python|js|css|api|linux|windows|cmd)/i.test(query)) return out;
   try {
     const site = hasCyr(query) ? 'ru.stackoverflow' : 'stackoverflow';
     const r = await fetchWithTimeout(`https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=relevance&q=${encodeURIComponent(query)}&site=${site}&pagesize=2`, {}, 3500);
@@ -684,13 +671,9 @@ async function searchWeb(query) {
 }
 
 function buildSystem(context) {
-  const lines = [
-    `Ты — AIHUH Ultra IT, старший инженер по безопасности, сетям и разработке. Язык: ${LANGS[currentLang].lang}.`,
-    'Сначала дай точный ответ по делу, затем команды в блоках ```язык ... ```.',
-    'Не выдумывай факты и флаги. Опасные команды помечай ⚠️.',
-    'Не пиши вредоносный код; для защиты и диагностики своего ПК давай легальные инструкции.'
-  ];
-  if (codeLang) lines.push('Основной язык пользователя: ' + codeLang);
+  const V = VIBES[vibeMode] || VIBES.it_omni;
+  const lines = [V.prompt, `Язык ответа: ${LANGS[currentLang].lang}.`];
+  if (codeLang) lines.push('Выбранный язык кода: ' + codeLang);
   if (context) lines.push('Контекст из поиска:\n' + context);
   return lines.join('\n');
 }
@@ -740,17 +723,12 @@ async function callModels(name, key, models, system, msgs, file = null) {
           const body = {
             systemInstruction: { parts: [{ text: system }] },
             contents: toGeminiContents(msgs, file),
-            generationConfig: { temperature: 0.2, maxOutputTokens: 2000 }
+            generationConfig: { temperature: 0.35, maxOutputTokens: 2200 }
           };
-          const r = await fetchWithTimeout(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body)
-          }, 25000);
+          const r = await fetchWithTimeout(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }, 25000);
           const d = await r.json().catch(() => ({}));
           if (!r.ok) {
-            const msg = d.error?.message || ('HTTP ' + r.status);
-            errors.push(`${model}: ${msg}`);
+            errors.push(`${model}: ${d.error?.message || ('HTTP ' + r.status)}`);
             if ((r.status === 503 || r.status === 429) && attempt === 0) { await sleep(700); continue; }
             break;
           }
@@ -759,24 +737,20 @@ async function callModels(name, key, models, system, msgs, file = null) {
           errors.push(`${model}: пустой ответ`);
           break;
         }
-
         const headers = P.kind === 'anthropic'
           ? { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true', 'Content-Type': 'application/json' }
           : { 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json' };
         const body = P.kind === 'anthropic'
-          ? { model, max_tokens: 2000, system, messages: msgs }
-          : { model, messages: [{ role: 'system', content: system }, ...msgs], temperature: 0.2, max_tokens: 2000 };
+          ? { model, max_tokens: 2200, system, messages: msgs }
+          : { model, messages: [{ role: 'system', content: system }, ...msgs], temperature: 0.35, max_tokens: 2200 };
         const r = await fetchWithTimeout(P.url, { method: 'POST', headers, body: JSON.stringify(body) }, 25000);
         const d = await r.json().catch(() => ({}));
         if (!r.ok) {
-          const msg = d.error?.message || ('HTTP ' + r.status);
-          errors.push(`${model}: ${msg}`);
+          errors.push(`${model}: ${d.error?.message || ('HTTP ' + r.status)}`);
           if ((r.status === 503 || r.status === 429) && attempt === 0) { await sleep(700); continue; }
           break;
         }
-        const out = P.kind === 'anthropic'
-          ? (d.content || []).map(c => c.text).join('\n')
-          : d.choices?.[0]?.message?.content;
+        const out = P.kind === 'anthropic' ? (d.content || []).map(c => c.text).join('\n') : d.choices?.[0]?.message?.content;
         if (out) return { out, errors };
         break;
       } catch (e) {
@@ -864,8 +838,8 @@ function updateHint() {
   const key = getKey();
   const p = providerByPrefix(key);
   const modeLabel = engineMode === 'hybrid' ? 'Гибрид' : (engineMode === 'builtin' ? 'Встроенный' : 'Только API');
-  if (!key) keyHint.textContent = `Режим: ${modeLabel}. Ключ не задан — активен встроенный движок + Wiki/SO.`;
-  else if (p) keyHint.textContent = `Режим: ${modeLabel} · Ключ: ${PROVIDERS[p].label}`;
+  if (!key) keyHint.textContent = `Режим: ${modeLabel} · Профиль: ${VIBES[vibeMode].label}.`;
+  else if (p) keyHint.textContent = `Режим: ${modeLabel} · Профиль: ${VIBES[vibeMode].label} · Ключ: ${PROVIDERS[p].label}`;
   else keyHint.textContent = `Режим: ${modeLabel} · Ключ не распознан по префиксу.`;
 }
 
@@ -875,6 +849,28 @@ function toggleEngineMode() {
   modeToggleBtn.textContent = 'Режим: ' + (engineMode === 'hybrid' ? 'Гибрид' : (engineMode === 'builtin' ? 'Встроенный' : 'Только API'));
   updateHint();
   showToast(modeToggleBtn.textContent);
+}
+
+function setVibe(id, silent) {
+  vibeMode = VIBES[id] ? id : 'it_omni';
+  lsSet(VIBE_MODE_KEY, vibeMode);
+  vibeStrip.querySelectorAll('.vibe-chip').forEach(b => b.classList.toggle('active', b.dataset.vibe === vibeMode));
+  headerSub.textContent = VIBES[vibeMode].sub;
+  updateHint();
+  if (!silent) showToast(VIBES[vibeMode].label);
+}
+
+function buildVibeStrip() {
+  Object.entries(VIBES).forEach(([id, v]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'vibe-chip';
+    b.dataset.vibe = id;
+    b.textContent = v.label;
+    b.onclick = () => setVibe(id);
+    vibeStrip.appendChild(b);
+  });
+  setVibe(lsGet(VIBE_MODE_KEY) || 'it_omni', true);
 }
 
 function saveKey() {
@@ -952,7 +948,6 @@ function setCodeLang(name, silent) {
   codeLang = name;
   lsSet(CODE_LANG_KEY, name);
   codeStrip.querySelectorAll('.code-chip').forEach(b => b.classList.toggle('active', b.dataset.lang === name));
-  headerSub.textContent = name ? `IT · ${name} · ULTRA` : 'IT · ULTRA ENGINE · SECURITY';
   if (!silent) showToast(name ? '💻 ' + name : '💻 auto');
 }
 
@@ -990,7 +985,7 @@ async function sendMessage() {
     const provider = providerByPrefix(key);
 
     let out = null;
-    let mode = 'Встроенный ИИ';
+    let mode = 'Встроенный Omni IT';
     let badgeClass = 'mode-badge';
     let apiErrors = [];
 
@@ -998,7 +993,7 @@ async function sendMessage() {
     if (wantApi && provider) {
       const P = PROVIDERS[provider];
       const userContent = file?.kind === 'image'
-        ? [{ type: 'text', text: text || 'Проанализируй скриншот.' }, { type: 'image_url', image_url: { url: file.dataUrl } }]
+        ? [{ type: 'text', text: text || 'Проанализируй изображение.' }, { type: 'image_url', image_url: { url: file.dataUrl } }]
         : (file ? `${text}\n\n[Файл ${file.name}]\n${file.text}` : text);
       history.push({ role: 'user', content: typeof userContent === 'string' ? userContent : text });
       if (history.length > 8) history = history.slice(-8);
@@ -1015,16 +1010,14 @@ async function sendMessage() {
     }
 
     if (!out) {
-      out = builtinEngine(text || file?.name || '', apiErrors);
-      mode = apiErrors.length ? 'Встроенный ИИ (фолбэк после ошибки API)' : 'Встроенный ИИ';
+      out = builtinOmniItEngine(text || file?.name || '', apiErrors, web.context);
+      mode = apiErrors.length ? 'Встроенный Omni IT (фолбэк API)' : 'Встроенный Omni IT';
       badgeClass = apiErrors.length ? 'mode-badge warn' : 'mode-badge';
     }
 
     typing.remove();
     let html = `<span class="${badgeClass}">${escapeHtml(mode)}</span><br>` + renderReply(out);
-    if (apiErrors.length > 0) {
-      html += `<div class="err-box">⚠️ API: ${escapeHtml(apiErrors.slice(0, 3).join(' | '))}</div>`;
-    }
+    if (apiErrors.length > 0) html += `<div class="err-box">⚠️ API: ${escapeHtml(apiErrors.slice(0, 3).join(' | '))}</div>`;
     if (web.sources.length > 0) {
       html += '<div class="sources-bar"><span>Источники:</span>';
       web.sources.forEach(s => { html += `<a class="source-chip" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">🔗 ${escapeHtml(s.title)}</a>`; });
@@ -1046,6 +1039,7 @@ function init() {
     b.onclick = () => setLanguage(code);
     langList.appendChild(b);
   });
+  buildVibeStrip();
   buildCodeStrip();
 
   const savedMode = lsGet(ENGINE_MODE_KEY);

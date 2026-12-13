@@ -141,6 +141,17 @@ body {
   padding: 6px;
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+}
+
+.key-bar select {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  border-radius: 10px;
+  padding: 5px 8px;
+  font-size: 0.78em;
+  outline: none;
 }
 
 .key-bar input {
@@ -151,7 +162,7 @@ body {
   outline: none;
   font-size: 0.86em;
   padding: 4px 8px;
-  min-width: 0;
+  min-width: 140px;
 }
 .key-bar input::placeholder { color: #64748b; }
 
@@ -381,7 +392,17 @@ button.send-btn svg { width: 20px; height: 20px; fill: #fff; }
     <div class="vibe-strip" id="vibeStrip"></div>
 
     <div class="key-bar">
-      <input type="password" id="keyInput" placeholder="API-ключ (Groq, OpenRouter, Gemini, AQ., OpenAI, Claude, DeepSeek, xAI)">
+      <select id="providerSelect" title="Провайдер (auto = по префиксу ключа)">
+        <option value="auto">Auto</option>
+        <option value="groq">Groq</option>
+        <option value="openrouter">OpenRouter</option>
+        <option value="gemini">Gemini</option>
+        <option value="deepseek">DeepSeek</option>
+        <option value="openai">OpenAI</option>
+        <option value="anthropic">Claude</option>
+        <option value="xai">xAI</option>
+      </select>
+      <input type="password" id="keyInput" placeholder="API-ключ (Groq, OpenRouter, Gemini, DeepSeek, OpenAI, Claude, xAI)">
       <button class="sec" onclick="testKey()">Тест</button>
       <button onclick="saveKey()">ОК</button>
     </div>
@@ -403,16 +424,18 @@ button.send-btn svg { width: 20px; height: 20px; fill: #fff; }
 </div>
 
 <script>
-const STORAGE_KEY = 'AIHUH_UNIVERSAL_KEY_V3';
-const CODE_LANG_KEY = 'AIHUH_CODE_LANG_V3';
-const ENGINE_MODE_KEY = 'AIHUH_ENGINE_MODE_V3';
-const VIBE_MODE_KEY = 'AIHUH_VIBE_MODE_V3';
+const STORAGE_KEY = 'AIHUH_UNIVERSAL_KEY_V5';
+const PROVIDER_KEY = 'AIHUH_PROVIDER_V5';
+const CODE_LANG_KEY = 'AIHUH_CODE_LANG_V5';
+const ENGINE_MODE_KEY = 'AIHUH_ENGINE_MODE_V5';
+const VIBE_MODE_KEY = 'AIHUH_VIBE_MODE_V5';
 const FENCE = String.fromCharCode(96).repeat(3);
 
 const chatWindow = document.getElementById('chatWindow');
 const userInput = document.getElementById('userInput');
 const toast = document.getElementById('toast');
 const keyInput = document.getElementById('keyInput');
+const providerSelect = document.getElementById('providerSelect');
 const keyHint = document.getElementById('keyHint');
 const langList = document.getElementById('langList');
 const fileInput = document.getElementById('fileInput');
@@ -489,6 +512,12 @@ function providerByPrefix(key) {
   return null;
 }
 
+function activeProvider(key) {
+  const chosen = providerSelect.value;
+  if (chosen && chosen !== 'auto' && PROVIDERS[chosen]) return chosen;
+  return providerByPrefix(key);
+}
+
 function evalSafeMath(expr) {
   const cleaned = expr.replace(/,/g, '.').replace(/×/g, '*').replace(/÷/g, '/').replace(/\^/g, '**');
   const m = cleaned.match(/([0-9.+\-*/()%^\s]{3,})/);
@@ -540,7 +569,7 @@ function builtinOmniItEngine(text, apiErrors, webContext) {
   if (webContext) parts.push(`**Справка из поиска:**\n${webContext.slice(0, 700)}`);
 
   if (parts.length === 0) {
-    parts.push(`**AIHUH Omni IT (локальный режим)**\nПо *«${q.slice(0, 140)}»* нужен облачный ответ: проверь ключ кнопкой **Тест** и убедись, что выбран **Гибрид** или **Только API**.`);
+    parts.push(`**AIHUH Omni IT (локальный режим)**\nПо *«${q.slice(0, 140)}»* нужен рабочий ключ с балансом/квотой (например, Groq, OpenRouter или Gemini).`);
   }
   return parts.join('\n\n');
 }
@@ -549,7 +578,7 @@ function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (_) { re
 function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
 function escapeHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function decodeEntities(s) { const t = document.createElement('textarea'); t.innerHTML = s; return t.value; }
-function showToast(text) { toast.textContent = text; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2300); }
+function showToast(text) { toast.textContent = text; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2600); }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function fetchWithTimeout(url, options, ms) {
@@ -773,11 +802,11 @@ function applyModeLabel() {
 
 function updateHint() {
   const key = getKey();
-  const p = providerByPrefix(key);
+  const p = activeProvider(key);
   const modeLabel = engineMode === 'hybrid' ? 'Гибрид' : (engineMode === 'builtin' ? 'Встроенный' : 'Только API');
   if (!key) keyHint.textContent = `Режим: ${modeLabel} · Профиль: ${VIBES[vibeMode].label}.`;
-  else if (p) keyHint.textContent = `Режим: ${modeLabel} · Профиль: ${VIBES[vibeMode].label} · Ключ: ${PROVIDERS[p].label}`;
-  else keyHint.textContent = `Режим: ${modeLabel} · Ключ не распознан по префиксу.`;
+  else if (p) keyHint.textContent = `Режим: ${modeLabel} · Профиль: ${VIBES[vibeMode].label} · Провайдер: ${PROVIDERS[p].label}`;
+  else keyHint.textContent = `Режим: ${modeLabel} · Выбери провайдер в списке слева от ключа.`;
 }
 
 function toggleEngineMode() {
@@ -813,22 +842,29 @@ function buildVibeStrip() {
 function saveKey() {
   const v = keyInput.value.trim();
   lsSet(STORAGE_KEY, v);
+  lsSet(PROVIDER_KEY, providerSelect.value);
   if (v && engineMode === 'builtin') {
     engineMode = 'hybrid';
     lsSet(ENGINE_MODE_KEY, engineMode);
     applyModeLabel();
   }
   updateHint();
-  showToast(v ? 'Ключ сохранён (Гибрид включён)' : 'Ключ очищен');
+  showToast(v ? 'Ключ и провайдер сохранены' : 'Ключ очищен');
 }
 
 async function testKey() {
   const key = getKey();
-  const p = providerByPrefix(key);
-  if (!key || !p) { showToast('Введите корректный API-ключ'); return; }
+  const p = activeProvider(key);
+  if (!key || !p) { showToast('Введите ключ и выберите провайдер'); return; }
   showToast('Проверяю ключ...');
   const res = await callModels(p, key, [PROVIDERS[p].text[0]], 'Reply with OK', [{ role: 'user', content: 'ping' }]);
-  showToast(res.out ? `✅ ${PROVIDERS[p].label} работает` : `❌ ${res.errors[0] || 'Ошибка'}`);
+  if (res.out) {
+    showToast(`✅ ${PROVIDERS[p].label} работает`);
+  } else {
+    const err = res.errors[0] || 'Ошибка';
+    const hint = /credit|quota|billing|402/i.test(err) ? ' (нет баланса/квоты)' : '';
+    showToast(`❌ ${err}${hint}`);
+  }
 }
 
 function openLangScreen() { document.getElementById('lang-screen').classList.remove('hidden'); }
@@ -924,7 +960,7 @@ async function sendMessage() {
 
     const web = (file || !text) ? { context: '', sources: [] } : await searchWeb(text);
     const key = getKey();
-    const provider = providerByPrefix(key);
+    const provider = activeProvider(key);
 
     let out = null;
     let mode = 'Встроенный Omni IT';
@@ -987,6 +1023,10 @@ function init() {
   const savedMode = lsGet(ENGINE_MODE_KEY);
   if (['hybrid', 'builtin', 'api'].includes(savedMode)) engineMode = savedMode;
   applyModeLabel();
+
+  const savedProv = lsGet(PROVIDER_KEY);
+  if (savedProv && [...providerSelect.options].some(o => o.value === savedProv)) providerSelect.value = savedProv;
+  providerSelect.addEventListener('change', updateHint);
 
   const savedKey = lsGet(STORAGE_KEY);
   if (savedKey) keyInput.value = savedKey;

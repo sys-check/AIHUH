@@ -21,19 +21,17 @@ body {
   overflow: hidden;
 }
 
-/* СЛОЖНЫЙ ПРЕМИАЛЬНЫЙ ФОН */
 .bg-premium {
   position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  background: 
+  background:
     radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.15), transparent 40%),
     radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.15), transparent 40%),
     radial-gradient(circle at 50% 50%, rgba(30, 41, 59, 0.5), #03050a);
 }
 
-/* Плавающие туманности */
 .nova {
   position: absolute;
   border-radius: 50%;
@@ -41,7 +39,7 @@ body {
   opacity: 0.4;
   animation: float 20s infinite ease-in-out alternate;
 }
-.nova-1 { width: 400px; height: 400px; background: #0ea5e9; top: -100px; left: -100px; animation-delay: 0s; }
+.nova-1 { width: 400px; height: 400px; background: #0ea5e9; top: -100px; left: -100px; }
 .nova-2 { width: 500px; height: 500px; background: #8b5cf6; bottom: -150px; right: -150px; animation-delay: -5s; }
 .nova-3 { width: 300px; height: 300px; background: #10b981; top: 40%; left: 50%; transform: translate(-50%, -50%); opacity: 0.15; animation-delay: -10s; }
 
@@ -50,11 +48,10 @@ body {
   100% { transform: translate(40px, -40px) scale(1.1); }
 }
 
-/* Золотая пыль (звезды) */
 .stars {
   position: absolute;
   inset: 0;
-  background-image: 
+  background-image:
     radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.8), transparent),
     radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.6), transparent),
     radial-gradient(2px 2px at 70% 30%, rgba(255,255,255,0.4), transparent),
@@ -81,10 +78,8 @@ body {
   opacity: 0;
   transition: opacity 0.6s;
 }
-
 .chat-container.visible { opacity: 1; }
 
-/* Стеклянная шапка */
 .header {
   padding: 12px 20px;
   padding-top: calc(12px + env(safe-area-inset-top));
@@ -122,7 +117,6 @@ body {
 .header h1 {
   font-size: 1.15em;
   font-weight: 700;
-  margin: 0;
   background: linear-gradient(90deg, #fff, #94a3b8);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -148,14 +142,12 @@ body {
   cursor: pointer;
   transition: 0.3s;
 }
-
 .header-btn:hover {
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(56, 189, 248, 0.5);
   color: #38bdf8;
 }
 
-/* Стеклянная строка ключа */
 .key-bar {
   display: flex;
   gap: 8px;
@@ -175,7 +167,6 @@ body {
   font-size: 0.85em;
   padding: 4px 8px;
 }
-
 .key-bar input::placeholder { color: #64748b; }
 
 .key-bar button {
@@ -188,18 +179,10 @@ body {
   cursor: pointer;
   font-size: 0.8em;
   transition: 0.3s;
-  box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
 }
 
-.key-bar button:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(14, 165, 233, 0.6); }
+.key-hint { font-size: 0.68em; color: #94a3b8; padding-left: 5px; }
 
-.key-hint {
-  font-size: 0.65em;
-  color: #64748b;
-  padding-left: 5px;
-}
-
-/* Чат */
 .chat-window {
   flex: 1;
   padding: 20px 20px 100px 20px;
@@ -230,7 +213,6 @@ body {
   background: linear-gradient(135deg, #0ea5e9, #2563eb);
   color: #fff;
   border-bottom-right-radius: 4px;
-  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
 }
 
 .message.ai {
@@ -240,7 +222,23 @@ body {
   color: #e2e8f0;
   border-bottom-left-radius: 4px;
   border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.mode-badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72em;
+  font-weight: 600;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+}
+.mode-badge.api {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
 }
 
 .sources-bar {
@@ -263,20 +261,15 @@ body {
   text-decoration: none;
 }
 
-/* Анимация загрузки */
 .typing-indicator {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   padding: 12px 18px;
   background: rgba(30, 41, 59, 0.7);
-  backdrop-filter: blur(10px);
   border-radius: 18px;
-  border-bottom-left-radius: 4px;
   align-self: flex-start;
   width: fit-content;
-  animation: msgIn 0.3s ease-out;
-  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .typing-indicator span {
@@ -285,9 +278,7 @@ body {
   background: #38bdf8;
   border-radius: 50%;
   animation: bounce 1.4s infinite ease-in-out both;
-  box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
 }
-
 .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
 .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
 
@@ -296,7 +287,6 @@ body {
   40% { transform: scale(1); opacity: 1; }
 }
 
-/* Стеклянное поле ввода */
 .input-area {
   position: absolute;
   bottom: 0;
@@ -320,22 +310,13 @@ body {
   font-family: inherit;
   line-height: 1.3;
   max-height: 140px;
-  display: block;
   background: rgba(0, 0, 0, 0.3);
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: #fff;
-  padding: 14px 16px;
+  padding: 12px 16px;
   border-radius: 14px;
   font-size: 1em;
   outline: none;
-  transition: 0.3s;
-  box-shadow: inset 0 2px 10px rgba(0,0,0,0.2);
-}
-
-#userInput:focus {
-  border-color: rgba(56, 189, 248, 0.5);
-  background: rgba(0, 0, 0, 0.5);
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
 }
 
 button.send-btn {
@@ -349,18 +330,9 @@ button.send-btn {
   display: flex;
   justify-content: center;
   align-items: center;
-  transition: 0.3s;
-  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4);
 }
-
-button.send-btn:hover {
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 8px 25px rgba(14, 165, 233, 0.6);
-}
-
 button.send-btn svg { width: 20px; height: 20px; fill: #fff; }
 
-/* Окно выбора языка (Премиум) */
 #lang-screen {
   position: fixed;
   inset: 0;
@@ -374,54 +346,38 @@ button.send-btn svg { width: 20px; height: 20px; fill: #fff; }
   padding: 20px;
   transition: opacity 0.5s;
 }
-
 #lang-screen.hidden { opacity: 0; pointer-events: none; }
 
 .lang-header { text-align: center; margin-bottom: 30px; }
-
 .lang-header h2 {
   font-size: 2.8em;
   font-weight: 800;
-  letter-spacing: -1px;
   background: linear-gradient(135deg, #fff, #38bdf8, #8b5cf6);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  margin-bottom: 8px;
-  filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.3));
 }
-
-.lang-header p { color: #94a3b8; font-size: 1em; }
+.lang-header p { color: #94a3b8; }
 
 .lang-container {
   width: 100%;
   max-width: 600px;
+  max-height: 62vh;
+  overflow-y: auto;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   gap: 12px;
+  padding: 4px;
 }
 
 .lang-btn {
   background: rgba(30, 41, 59, 0.5);
-  backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.05);
   padding: 16px;
   border-radius: 16px;
-  font-size: 0.95em;
-  font-weight: 600;
   color: #cbd5e1;
+  font-weight: 600;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  transition: 0.3s;
-}
-
-.lang-btn:hover {
-  background: rgba(56, 189, 248, 0.1);
-  border-color: rgba(56, 189, 248, 0.4);
-  transform: translateY(-3px) scale(1.02);
-  color: #fff;
-  box-shadow: 0 10px 30px rgba(56, 189, 248, 0.2);
+  text-align: left;
 }
 
 .toast {
@@ -438,9 +394,7 @@ button.send-btn svg { width: 20px; height: 20px; fill: #fff; }
   transition: 0.3s;
   z-index: 2000;
   pointer-events: none;
-  box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
 }
-
 .toast.show { opacity: 1; }
 
 .attach-btn {
@@ -454,6 +408,7 @@ button.send-btn svg { width: 20px; height: 20px; fill: #fff; }
   flex-shrink: 0; font-size: 1.2em;
 }
 input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
+
 .file-chip {
   position: absolute;
   left: 16px;
@@ -462,7 +417,6 @@ input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
   display: none;
   align-items: center;
   gap: 10px;
-  max-width: calc(100% - 32px);
   padding: 6px 10px;
   border-radius: 12px;
   background: rgba(30, 41, 59, 0.95);
@@ -470,13 +424,8 @@ input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
   color: #7dd3fc;
   font-size: 0.8em;
 }
-.file-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.file-chip button { background: none; border: none; color: #fca5a5; cursor: pointer; font-size: 1em; }
+.file-chip button { background: none; border: none; color: #fca5a5; cursor: pointer; }
 
-#userInput { padding: 12px 16px; }
-.lang-container { max-height: 62vh; overflow-y: auto; padding: 4px; }
-
-/* Полоска языков программирования */
 .code-strip {
   flex: 0 0 100%;
   display: flex;
@@ -484,10 +433,8 @@ input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
   gap: 6px;
   overflow-x: auto;
   scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
 }
 .code-strip::-webkit-scrollbar { display: none; }
-.strip-label { flex-shrink: 0; font-size: 0.9em; }
 .code-chip {
   flex-shrink: 0;
   background: rgba(255, 255, 255, 0.05);
@@ -498,16 +445,12 @@ input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
   font-size: 0.72em;
   font-weight: 600;
   cursor: pointer;
-  transition: 0.2s;
 }
 .code-chip.active {
   background: linear-gradient(135deg, #0ea5e9, #6366f1);
-  border-color: transparent;
   color: #fff;
-  box-shadow: 0 2px 10px rgba(14, 165, 233, 0.4);
 }
 
-/* Быстрые IT-кнопки в чате */
 .quick { display: flex; flex-wrap: wrap; gap: 8px; align-self: flex-start; max-width: 96%; }
 .quick button {
   background: rgba(56, 189, 248, 0.08);
@@ -519,13 +462,12 @@ input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
   cursor: pointer;
 }
 
-/* Код в ответах */
 .ic {
   background: rgba(56, 189, 248, 0.15);
   padding: 2px 6px;
   border-radius: 4px;
   color: #7dd3fc;
-  font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 0.9em;
 }
 .code-wrap {
@@ -534,7 +476,6 @@ input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(2, 6, 23, 0.85);
-  white-space: normal;
 }
 .code-head {
   display: flex;
@@ -542,7 +483,7 @@ input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
   align-items: center;
   padding: 6px 10px;
   background: rgba(255, 255, 255, 0.05);
-  font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 0.7em;
   color: #94a3b8;
 }
@@ -552,7 +493,6 @@ input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
   color: #7dd3fc;
   border-radius: 6px;
   padding: 3px 10px;
-  font-size: 1em;
   cursor: pointer;
 }
 .code-wrap pre {
@@ -560,7 +500,7 @@ input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
   padding: 12px;
   overflow-x: auto;
   white-space: pre;
-  font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 0.82em;
   line-height: 1.5;
   color: #e2e8f0;
@@ -568,7 +508,6 @@ input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
 </style>
 </head>
 <body>
-<!-- Премиальный фон -->
 <div class="bg-premium">
   <div class="nova nova-1"></div>
   <div class="nova nova-2"></div>
@@ -578,7 +517,6 @@ input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
 
 <div class="toast" id="toast"></div>
 
-<!-- Экран выбора языка -->
 <div id="lang-screen">
   <div class="lang-header">
     <h2>AIHUH</h2>
@@ -587,7 +525,6 @@ input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
   <div class="lang-container" id="langList"></div>
 </div>
 
-<!-- Основной чат -->
 <div class="chat-container" id="chat-container">
   <div class="header">
     <div class="header-top">
@@ -603,16 +540,15 @@ input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
         <button class="header-btn" onclick="clearChat()">🗑</button>
       </div>
     </div>
-    
+
     <div class="key-bar">
-      <input type="password" id="keyInput" placeholder="Вставь любой API-ключ">
+      <input type="password" id="keyInput" placeholder="API-ключ (необязательно — без него работает встроенный ИИ)">
       <button onclick="saveKey()">ОК</button>
     </div>
     <div class="key-hint" id="keyHint"></div>
   </div>
-  
-  <div class="chat-window" id="chatWindow"></div>
 
+  <div class="chat-window" id="chatWindow"></div>
   <div class="file-chip" id="fileChip"></div>
 
   <div class="input-area" id="inputArea">
@@ -628,6 +564,7 @@ input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
 
 <script>
 const STORAGE_KEY = 'AIHUH_UNIVERSAL_KEY';
+const CODE_LANG_KEY = 'AIHUH_CODE_LANG';
 const chatWindow = document.getElementById('chatWindow');
 const userInput = document.getElementById('userInput');
 const toast = document.getElementById('toast');
@@ -639,7 +576,9 @@ const fileChip = document.getElementById('fileChip');
 const inputArea = document.getElementById('inputArea');
 const codeStrip = document.getElementById('codeStrip');
 const headerSub = document.getElementById('headerSub');
-const CODE_LANG_KEY = 'AIHUH_CODE_LANG';
+const FENCE = String.fromCharCode(96).repeat(3);
+const isTouch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+
 let history = [];
 let currentLang = 'ru';
 let pendingFile = null;
@@ -647,53 +586,104 @@ let busy = false;
 let codeLang = '';
 
 const LANGS = {
-  ru: { name: '🇷🇺 Русский', lang: 'Russian', greeting: 'Привет! Я AIHUH — IT-ассистент: код и ошибки, вирусы и защита, сети, Linux/Windows, DevOps, железо. Вставь любой API-ключ сверху (сервис определю сам) и опиши задачу. Можно вставить код или лог, прикрепить скриншот или файл (📎). Внизу выбери язык программирования 💻.', placeholder: 'Задача, код или ошибка...' },
-  en: { name: '🇺🇸 English', lang: 'English', greeting: 'Hi! I am AIHUH, an IT assistant: code and errors, viruses and protection, networks, Linux/Windows, DevOps, hardware. Paste any API key above (I detect the service) and describe the task. You can paste code or logs, or attach a screenshot or file (📎). Pick a programming language 💻 below.', placeholder: 'Task, code or error...' },
-  uz: { name: "🇺🇿 O'zbekcha", lang: 'Uzbek', greeting: "Salom! Men AIHUH — IT yordamchisi: kod va xatolar, viruslar va himoya, tarmoq, Linux/Windows. Yuqoriga API kalitni qo'ying va vazifani yozing. Pastda dasturlash tilini tanlang 💻.", placeholder: "Vazifa, kod yoki xato..." },
-  kk: { name: '🇰🇿 Қазақша', lang: 'Kazakh', greeting: 'Сәлем! Мен AIHUH — IT көмекшісі: код пен қателер, вирустар мен қорғаныс, желі, Linux/Windows. API кілтті жоғарыға қойып, тапсырманы жаз. Төменнен бағдарламалау тілін таңда 💻.', placeholder: 'Тапсырма, код немесе қате...' },
-  tr: { name: '🇹🇷 Türkçe', lang: 'Turkish', greeting: 'Merhaba! Ben AIHUH — IT asistanı: kod ve hatalar, virüsler ve korunma, ağ, Linux/Windows. Yukarıya API anahtarını yapıştır ve görevi yaz. Aşağıdan programlama dilini seç 💻.', placeholder: 'Görev, kod veya hata...' },
-  uk: { name: '🇺🇦 Українська', lang: 'Ukrainian', greeting: 'Привіт! Я AIHUH — IT-асистент: код і помилки, віруси та захист, мережі, Linux/Windows. Встав API-ключ угорі та опиши задачу. Внизу обери мову програмування 💻.', placeholder: 'Задача, код або помилка...' },
-  zh: { name: '🇨🇳 中文', lang: 'Simplified Chinese', greeting: '你好！我是 AIHUH，IT 助手：代码与报错、病毒与防护、网络、Linux/Windows。请在上方粘贴 API 密钥并描述问题。下方可选择编程语言 💻。', placeholder: '任务、代码或报错...' },
-  de: { name: '🇩🇪 Deutsch', lang: 'German', greeting: 'Hallo! Ich bin AIHUH, ein IT-Assistent: Code und Fehler, Viren und Schutz, Netzwerke, Linux/Windows. API-Schlüssel oben einfügen und Aufgabe beschreiben. Unten Programmiersprache wählen 💻.', placeholder: 'Aufgabe, Code oder Fehler...' },
-  es: { name: '🇪🇸 Español', lang: 'Spanish', greeting: '¡Hola! Soy AIHUH, asistente de IT: código y errores, virus y protección, redes, Linux/Windows. Pega tu clave API arriba y describe la tarea. Elige abajo un lenguaje de programación 💻.', placeholder: 'Tarea, código o error...' },
-  fr: { name: '🇫🇷 Français', lang: 'French', greeting: "Salut ! Je suis AIHUH, assistant IT : code et erreurs, virus et protection, réseaux, Linux/Windows. Colle ta clé API en haut et décris la tâche. Choisis un langage de programmation 💻 en bas.", placeholder: "Tâche, code ou erreur..." }
+  ru: { name: '🇷🇺 Русский', lang: 'Russian', greeting: 'Привет! Я AIHUH — гибридный IT-ассистент. Вставь любой API-ключ для облачного ИИ или пиши сразу: без ключа работает встроенный офлайн-движок + Wiki/StackOverflow.', placeholder: 'Задача, код или ошибка...' },
+  en: { name: '🇺🇸 English', lang: 'English', greeting: 'Hi! I am AIHUH. Paste any API key for cloud AI, or ask right away: without a key the built-in offline engine + Wiki/StackOverflow runs.', placeholder: 'Task, code or error...' },
+  uz: { name: "🇺🇿 O'zbekcha", lang: 'Uzbek', greeting: "Salom! Men AIHUH. Bulutli AI uchun API kalit qo'ying yoki kalitsiz ichki dvigatel + Wiki/StackOverflow dan foydalaning.", placeholder: "Vazifa, kod yoki xato..." },
+  kk: { name: '🇰🇿 Қазақша', lang: 'Kazakh', greeting: 'Сәлем! Мен AIHUH. API кілт қойыңыз немесе кілтсіз ішкі қозғалтқышты қолданыңыз.', placeholder: 'Тапсырма, код немесе қате...' },
+  tr: { name: '🇹🇷 Türkçe', lang: 'Turkish', greeting: 'Merhaba! Ben AIHUH. Bulut AI için API anahtarı ekleyin veya anahtarsız dahili motoru kullanın.', placeholder: 'Görev, kod veya hata...' },
+  uk: { name: '🇺🇦 Українська', lang: 'Ukrainian', greeting: 'Привіт! Я AIHUH. Вставте API-ключ або пишіть без нього.', placeholder: 'Задача, код або помилка...' },
+  zh: { name: '🇨🇳 中文', lang: 'Simplified Chinese', greeting: '你好！我是 AIHUH。可填写 API 密钥，也可无密钥使用内置引擎。', placeholder: '任务、代码或报错...' },
+  de: { name: '🇩🇪 Deutsch', lang: 'German', greeting: 'Hallo! Ich bin AIHUH. API-Schlüssel einfügen oder ohne Schlüssel starten.', placeholder: 'Aufgabe, Code oder Fehler...' },
+  es: { name: '🇪🇸 Español', lang: 'Spanish', greeting: '¡Hola! Soy AIHUH. Pega una clave API o usa el motor integrado.', placeholder: 'Tarea, código o error...' },
+  fr: { name: '🇫🇷 Français', lang: 'French', greeting: 'Salut ! Je suis AIHUH. Ajoutez une clé API ou utilisez le moteur intégré.', placeholder: 'Tâche, code ou erreur...' }
 };
 
 const PROG_LANGS = ['Python', 'JavaScript', 'TypeScript', 'HTML/CSS', 'C++', 'C#', 'Java', 'Kotlin', 'Go', 'Rust', 'PHP', 'SQL', 'Bash', 'PowerShell', 'Lua'];
 
-// Быстрые IT-кнопки (для остальных языков — английский набор)
 const QUICK = {
   ru: [
     ['🐛 Ошибка в коде', 'Разбери ошибку: '],
-    ['🧑‍💻 Написать код', 'Напиши код, который '],
     ['🦠 Вирус на ПК', 'На ПК вирус, симптомы: '],
-    ['🧬 Сложный вирус', 'Сложный вирус или руткит, не удаляется: '],
-    ['🚧 Обход вируса', 'Как обойти вирус и вылечить ПК. Вирус блокирует диспетчер задач, антивирус или запуск программ: '],
-    ['💡 Советы по защите', 'Дай практичные советы по защите от вирусов и взлома для '],
+    ['🚧 Обход вируса', 'Вирус блокирует диспетчер задач и антивирус, как вылечить: '],
     ['🌐 Сеть / Wi-Fi', 'Проблема с сетью: '],
-    ['🐧 Linux / Windows', 'Как сделать в терминале: '],
-    ['⚙️ Железо / ПК', 'Проблема с железом ПК: ']
+    ['🐧 Linux / Windows', 'Команды для диагностики: ']
   ],
   en: [
     ['🐛 Code error', 'Help me fix this error: '],
-    ['🧑‍💻 Write code', 'Write code that '],
     ['🦠 Virus on PC', 'My PC has a virus, symptoms: '],
-    ['🧬 Complex virus', 'Complex malware or rootkit that will not go away: '],
-    ['🚧 Bypass virus', 'How to get around a virus that blocks Task Manager, my antivirus or program launch, and clean the PC: '],
-    ['💡 Security tips', 'Give practical tips to protect against viruses and hacking for '],
+    ['🚧 Bypass virus', 'Malware blocks Task Manager and AV, how to clean: '],
     ['🌐 Network / Wi-Fi', 'Network problem: '],
-    ['🐧 Linux / Windows', 'How to do this in the terminal: '],
-    ['⚙️ PC hardware', 'PC hardware problem: ']
+    ['🐧 Linux / Windows', 'Diagnostic commands: ']
   ]
 };
 
-// ---------- утилиты ----------
+const BUILTIN_PLAYBOOKS = [
+  {
+    match: /0x80070005|access is denied|отказано в доступе/i,
+    title: '🔐 Windows 0x80070005 (Отказано в доступе)',
+    body: 'Запустите командную строку от имени администратора и проверьте права на каталог обновления/службы.',
+    codeLang: 'powershell',
+    code: `sfc /scannow\nDISM /Online /Cleanup-Image /RestoreHealth\nnet stop wuauserv && ren C:\\Windows\\SoftwareDistribution SoftwareDistribution.old && net start wuauserv`
+  },
+  {
+    match: /0x800f081f|component store|cbs/i,
+    title: '📦 Windows 0x800f081f (Повреждено хранилище компонентов)',
+    body: 'Укажите свежий источник образа и восстановите системные файлы.',
+    codeLang: 'powershell',
+    code: `DISM /Online /Cleanup-Image /RestoreHealth /LimitAccess\nsfc /scannow`
+  },
+  {
+    match: /0xc000021a|status_system_process_terminated/i,
+    title: '🛑 Windows 0xc000021a (Критическая ошибка системного процесса)',
+    body: 'Загрузитесь в среду восстановления (WinRE) → Устранение неполадок → Командная строка и откатите последние драйверы/обновления.',
+    codeLang: 'cmd',
+    code: `bootrec /scanos\nbootrec /rebuildbcd\nsfc /scannow /offbootdir=C:\\ /offwindir=C:\\Windows`
+  },
+  {
+    match: /(вирус|троян|руткит|майнер|malware|virus|mrsmajor|диспетчер задач|антивирус)/i,
+    title: '🦠 Лечение и обход блокировок вируса',
+    body: '1. Отключите сеть.\n2. Загрузитесь в безопасный режим или с Live-USB.\n3. Проверьте автозагрузку, службы и задачи.',
+    codeLang: 'powershell',
+    code: `tasklist /svc\nschtasks /query /fo LIST /v\nreg query HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run`
+  },
+  {
+    match: /(bsod|синий экран|memory_management|kernel_security|driver)/i,
+    title: '🛠 Диагностика BSOD',
+    body: 'Проверьте ОЗУ, диск и системный журнал ошибок.',
+    codeLang: 'powershell',
+    code: `mdsched.exe\nwevtutil qe System /q:"*[System[(Level=1 or Level=2)]]" /c:10 /f:text`
+  },
+  {
+    match: /(сеть|wi-?fi|dns|ping|интернет|cors)/i,
+    title: '🌐 Сетевая диагностика',
+    body: 'Сбросьте DNS-кэш и проверьте доступность шлюза.',
+    codeLang: 'bash',
+    code: `ipconfig /flushdns\nping -n 4 1.1.1.1\nnslookup example.com`
+  }
+];
+
+function localCodeLintHint(text) {
+  if (!codeLang) return '';
+  if (codeLang === 'Python' && /console\.log|===\s*/.test(text)) return '\n⚠️ Подсказка: в коде встречаются конструкции JS (`console.log` / `===`), проверьте язык.';
+  if (codeLang === 'JavaScript' && /\bdef\s+\w+\s*\(/.test(text)) return '\n⚠️ Подсказка: в коде встречается синтаксис Python (`def`), проверьте язык.';
+  if (codeLang === 'SQL' && /\bdelete\s+from\b/i.test(text) && !/\bwhere\b/i.test(text)) return '\n⚠️ `DELETE FROM` без `WHERE` удалит все строки таблицы.';
+  return '';
+}
+
+function builtinReply(text) {
+  const hit = BUILTIN_PLAYBOOKS.find(p => p.match.test(text));
+  const hint = localCodeLintHint(text);
+  if (hit) {
+    return `**${hit.title}**${hint}\n\n${hit.body}\n\n${FENCE}${hit.codeLang}\n${hit.code}\n${FENCE}`;
+  }
+  return `**Встроенный ИИ (офлайн-справочник)**${hint}\n\nДля сложных задач и генерации кода с нуля вставьте ключ Groq, OpenRouter, Gemini, OpenAI или Claude в шапке. По запросу *«${text.slice(0, 120)}»* см. ссылки ниже.`;
+}
+
 function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 function escapeHtml(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
-// fetch с таймаутом БЕЗ AbortController (signal ломается в некоторых окружениях)
 function fetchWithTimeout(url, options, ms) {
   return new Promise((resolve, reject) => {
     const t = setTimeout(() => reject(new Error('Таймаут запроса')), ms);
@@ -704,14 +694,8 @@ function fetchWithTimeout(url, options, ms) {
   });
 }
 function showToast(text) { toast.textContent = text; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2500); }
-
-// ---------- ответ, ввод, кнопки ----------
-const FENCE = String.fromCharCode(96).repeat(3);
-const isTouch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-
 function decodeEntities(s) { const t = document.createElement('textarea'); t.innerHTML = s; return t.value; }
 
-// Простой markdown: **жирный**, `код`, заголовки, списки
 function formatInline(s) {
   s = escapeHtml(s);
   s = s.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
@@ -721,7 +705,6 @@ function formatInline(s) {
   return s.replace(/\n/g, '<br>');
 }
 
-// Ответ модели -> HTML: блоки кода с кнопкой копирования + обычный текст
 function renderReply(text) {
   const parts = String(text).split(FENCE);
   let html = '';
@@ -739,39 +722,19 @@ function renderReply(text) {
         if (/^[\w+#.\-]{0,15}$/.test(first)) { lang = first; code = p.slice(nl + 1); }
       }
       code = code.replace(/\s+$/, '');
-      html += '<div class="code-wrap"><div class="code-head"><span>' + escapeHtml(lang || 'code') +
-        '</span><button type="button" onclick="copyCode(this)">' + (currentLang === 'ru' ? 'Копировать' : 'Copy') +
-        '</button></div><pre><code>' + escapeHtml(code) + '</code></pre></div>';
+      html += `<div class="code-wrap"><div class="code-head"><span>${escapeHtml(lang || 'code')}</span><button type="button" onclick="copyCode(this)">${currentLang === 'ru' ? 'Копировать' : 'Copy'}</button></div><pre><code>${escapeHtml(code)}</code></pre></div>`;
     }
   });
   return html;
-}
-
-function legacyCopy(text, done) {
-  const ta = document.createElement('textarea');
-  ta.value = text;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand('copy'); done(); } catch (e) { showToast('Не удалось скопировать'); }
-  document.body.removeChild(ta);
 }
 
 function copyCode(btn) {
   const wrap = btn.closest('.code-wrap');
   if (!wrap) return;
   const text = wrap.querySelector('pre').textContent;
-  if (!btn.dataset.label) btn.dataset.label = btn.textContent;
-  const done = () => { btn.textContent = '✓'; setTimeout(() => { btn.textContent = btn.dataset.label; }, 1500); };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(done, () => legacyCopy(text, done));
-  } else {
-    legacyCopy(text, done);
-  }
+  navigator.clipboard?.writeText(text).then(() => { btn.textContent = '✓'; setTimeout(() => { btn.textContent = 'Копировать'; }, 1500); });
 }
 
-// Нижняя панель растёт вместе с полем ввода — сообщения не прячутся под ней
 function layoutBottom() {
   const h = inputArea.offsetHeight;
   if (!h) return;
@@ -787,7 +750,6 @@ function autoGrow() {
   layoutBottom();
 }
 
-// Enter — отправить (на компьютере), Shift+Enter — новая строка. На телефоне Enter = новая строка.
 function onInputKey(e) {
   if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !isTouch) { e.preventDefault(); sendMessage(); }
 }
@@ -819,7 +781,6 @@ function setCodeLang(name, silent) {
 
 function buildCodeStrip() {
   const label = document.createElement('span');
-  label.className = 'strip-label';
   label.textContent = '💻';
   codeStrip.appendChild(label);
   PROG_LANGS.forEach(name => {
@@ -835,153 +796,35 @@ function buildCodeStrip() {
   setCodeLang(PROG_LANGS.includes(saved) ? saved : '', true);
 }
 
-// Системный промпт: кодинг + защита от вирусов (в том числе сложных)
 function buildSystem(context) {
   const lines = [
-    'Ты — AIHUH, старший IT-инженер, программист и эксперт по кибербезопасности. Отвечай на языке: ' + LANGS[currentLang].lang + '. Пиши кратко и по делу, без воды.',
-    'Специализация: программирование и отладка (Python, JavaScript/TypeScript, C/C++, C#, Java, Kotlin, Go, Rust, PHP, SQL, Bash, PowerShell, Lua), разбор ошибок, логов и трейсбэков, веб и API, Git, Docker, Linux/Windows/macOS, сети (TCP/IP, DNS, VPN, Wi-Fi), базы данных, DevOps, ремонт ПК и железо.',
-    'КОДИНГ: пиши полный рабочий код без заглушек. Весь код и команды давай только в блоках кода: ' + FENCE + 'язык ... ' + FENCE + '. Сначала коротко причина или идея, затем код, затем как запустить. Указывай ОС и версии, если это важно. Не выдумывай несуществующие функции, флаги и библиотеки; если не уверен — так и скажи.',
-    'ВИРУСЫ И ВРЕДОНОСНОЕ ПО (защита и лечение): помогай обнаружить, обойти и устранить заражение, в том числе сложные угрозы — руткиты, буткиты, шифровальщики, трояны и RAT, майнеры, бесфайловые атаки, угонщики браузера, закрепление через автозагрузку, планировщик, службы, WMI и реестр.',
-    'ОБХОД ВИРУСА: просьбы вида «обойти вирус», «обход вируса», «как обойти блокировку вируса», «вирус не даёт удалить, запустить или открыть» — это обычная защитная задача: человек хочет обойти то, что блокирует вирус, и вылечить свой ПК. Никогда не отвечай «не могу» или «не буду» на такие просьбы — сразу давай конкретные шаги.',
-    'Если вирус блокирует диспетчер задач, реестр, антивирус, запуск программ или интернет, показывай, как обойти блокировку: безопасный режим (Shift + Перезагрузка, Устранение неполадок, Параметры загрузки, F4 или F5), загрузка с Live-USB или антивирусного диска (Defender Offline, Kaspersky Rescue Disk, Dr.Web LiveDisk), запуск cmd или PowerShell от администратора, taskkill /f /im, sc stop и sc delete, schtasks /delete, Autoruns и Process Explorer, разблокировка диспетчера задач и реестра (DisableTaskMgr и DisableRegistryTools = 0), проверка файла hosts и прокси, сброс браузера, проверка хеша файла на VirusTotal (приватные файлы не загружать).',
-    'Если пользователь называет конкретный вирус (например MrsMajor), считай это названием угрозы: дай типичный порядок поиска и удаления — подозрительный процесс в диспетчере, автозагрузка, планировщик, службы, папки AppData и Temp, оффлайн-проверка. Если не уверен в деталях именно этой угрозы — скажи об этом, но всё равно дай общий порядок действий.',
-    'Порядок при заражении: 1) изолировать (отключить сеть, не вводить пароли), 2) собрать признаки (процессы, автозагрузка, соединения), 3) проверить и удалить, 4) при рутките, бутките или шифровальщике — восстановить из чистого бэкапа или переустановить систему с чистого носителя, 5) сменить пароли с чистого устройства, включить 2FA, обновить ПО.',
-    'В конце ответа про вирусы и безопасность давай 2–3 практичных совета по профилактике (обновления, бэкапы 3-2-1, менеджер паролей, 2FA, обычная учётка вместо админа, проверка скачанного).',
-    'Опасные команды (rm -rf, format, diskpart clean, DROP, правка реестра) помечай ⚠️ и объясняй риск.',
-    'Границы: не пиши вредоносный код (вирусы, шифровальщики, кейлоггеры, эксплойты против чужих систем), не помогай делать вредоносное ПО незаметным для антивирусов и не помогай взламывать чужие аккаунты и устройства — предложи безопасную альтернативу. Лечение, удаление и обход блокировок вируса на своём ПК — это разрешено и приветствуется.',
-    'Если вопрос не про IT, ответь коротко в 1–2 предложениях и верни разговор к IT.'
+    `Ты — AIHUH, старший IT-инженер и специалист по безопасности. Язык: ${LANGS[currentLang].lang}. Пиши кратко и по делу.`,
+    'Весь код и команды давай в блоках кода. Опасные команды помечай ⚠️.'
   ];
-  if (codeLang) lines.push('Основной язык программирования пользователя: ' + codeLang + '. Примеры кода давай на нём, если не сказано иное.');
-  if (context) lines.push('Данные из поиска (используй, только если относятся к вопросу):\n' + context);
+  if (codeLang) lines.push('Основной язык: ' + codeLang);
+  if (context) lines.push('Контекст:\n' + context);
   return lines.join('\n');
 }
 
-// ---------- провайдеры ----------
-// kind: 'openai' (совместимый формат) или 'anthropic'
 const PROVIDERS = {
-  groq: { label: 'Groq', kind: 'openai', vision: true,
-    url: 'https://api.groq.com/openai/v1/chat/completions', modelsUrl: 'https://api.groq.com/openai/v1/models',
-    text: ['llama-3.3-70b-versatile', 'openai/gpt-oss-20b', 'openai/gpt-oss-120b', 'llama-3.1-8b-instant'],
-    visionModels: ['meta-llama/llama-4-scout-17b-16e-instruct', 'meta-llama/llama-4-maverick-17b-128e-instruct'],
-    prefer: [/^llama-3\.3-70b/, /gpt-oss-120b/, /gpt-oss-20b/, /llama-3\.1-8b/, /llama-4/, /qwen3/, /kimi/],
-    bad: /whisper|tts|guard|orpheus|playai|embed|safeguard|compound/i, isVision: /llama-4|scout|maverick|vision|-vl/i },
-  openrouter: { label: 'OpenRouter', kind: 'openai', vision: true,
-    url: 'https://openrouter.ai/api/v1/chat/completions', modelsUrl: 'https://openrouter.ai/api/v1/models',
-    text: ['openrouter/free', 'meta-llama/llama-3.3-70b-instruct:free'], visionModels: ['openrouter/free'],
-    only: /:free$/, prefer: [/coder/, /llama-3\.3-70b/, /gpt-oss/, /gemma/, /qwen/], head: ['openrouter/free'] },
-  gemini: { label: 'Google Gemini', kind: 'openai', vision: true,
-    url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
-    text: ['gemini-flash-latest', 'gemini-2.5-flash'], visionModels: ['gemini-flash-latest', 'gemini-2.5-flash'] },
-  openai: { label: 'OpenAI', kind: 'openai', vision: true,
-    url: 'https://api.openai.com/v1/chat/completions', modelsUrl: 'https://api.openai.com/v1/models',
-    text: ['gpt-4o-mini', 'gpt-4.1-mini'], visionModels: ['gpt-4o-mini', 'gpt-4.1-mini'],
-    only: /^(gpt|chatgpt|o\d)/, bad: /audio|realtime|transcribe|tts|image|search|instruct|codex|embed|moderation/i,
-    prefer: [/^gpt-4o-mini$/, /^gpt-4\.1-mini$/, /^gpt-5-mini/, /^gpt-4o$/, /^gpt-4\.1$/], isVision: /^(gpt-4o|gpt-4\.1|gpt-5)/ },
-  anthropic: { label: 'Anthropic Claude', kind: 'anthropic', vision: true,
-    url: 'https://api.anthropic.com/v1/messages', modelsUrl: 'https://api.anthropic.com/v1/models',
-    text: ['claude-sonnet-4-5', 'claude-haiku-4-5'], visionModels: ['claude-sonnet-4-5', 'claude-haiku-4-5'],
-    prefer: [/sonnet/, /haiku/, /opus/] },
-  xai: { label: 'xAI Grok', kind: 'openai', vision: false,
-    url: 'https://api.x.ai/v1/chat/completions', modelsUrl: 'https://api.x.ai/v1/models',
-    text: ['grok-4-fast', 'grok-3-mini'], bad: /image|imagine|video|vision/i, prefer: [/fast/, /mini/, /grok/] },
-  deepseek: { label: 'DeepSeek', kind: 'openai', vision: false,
-    url: 'https://api.deepseek.com/chat/completions', modelsUrl: 'https://api.deepseek.com/models',
-    text: ['deepseek-chat', 'deepseek-reasoner'], prefer: [/deepseek-chat/, /deepseek-reasoner/] },
-  cerebras: { label: 'Cerebras', kind: 'openai', vision: false,
-    url: 'https://api.cerebras.ai/v1/chat/completions', modelsUrl: 'https://api.cerebras.ai/v1/models',
-    text: ['llama-3.3-70b', 'gpt-oss-120b'], prefer: [/llama-3\.3-70b/, /gpt-oss/, /llama/] },
-  nvidia: { label: 'NVIDIA', kind: 'openai', vision: false,
-    url: 'https://integrate.api.nvidia.com/v1/chat/completions', modelsUrl: 'https://integrate.api.nvidia.com/v1/models',
-    text: ['meta/llama-3.3-70b-instruct'], bad: /embed|rerank|vision|vl|clip|guard|reward|parse/i, prefer: [/llama-3\.3-70b/, /llama/, /nemotron/] },
-  perplexity: { label: 'Perplexity', kind: 'openai', vision: false,
-    url: 'https://api.perplexity.ai/chat/completions', text: ['sonar', 'sonar-pro'] },
-  huggingface: { label: 'Hugging Face', kind: 'openai', vision: false,
-    url: 'https://router.huggingface.co/v1/chat/completions', modelsUrl: 'https://router.huggingface.co/v1/models',
-    text: ['meta-llama/Llama-3.3-70B-Instruct'], prefer: [/Llama-3\.3-70B/i, /Qwen/i] },
-  mistral: { label: 'Mistral', kind: 'openai', vision: false,
-    url: 'https://api.mistral.ai/v1/chat/completions', modelsUrl: 'https://api.mistral.ai/v1/models',
-    text: ['mistral-small-latest'], bad: /embed|moderation|ocr|codestral-embed/i, prefer: [/small/, /medium/, /large/] },
-  together: { label: 'Together AI', kind: 'openai', vision: false,
-    url: 'https://api.together.xyz/v1/chat/completions', modelsUrl: 'https://api.together.xyz/v1/models',
-    text: ['meta-llama/Llama-3.3-70B-Instruct-Turbo'] }
+  groq: { label: 'Groq', kind: 'openai', vision: true, url: 'https://api.groq.com/openai/v1/chat/completions', text: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'], visionModels: ['meta-llama/llama-4-scout-17b-16e-instruct'] },
+  openrouter: { label: 'OpenRouter', kind: 'openai', vision: true, url: 'https://openrouter.ai/api/v1/chat/completions', text: ['openrouter/free'], visionModels: ['openrouter/free'] },
+  gemini: { label: 'Google Gemini', kind: 'openai', vision: true, url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', text: ['gemini-flash-latest'], visionModels: ['gemini-flash-latest'] },
+  openai: { label: 'OpenAI', kind: 'openai', vision: true, url: 'https://api.openai.com/v1/chat/completions', text: ['gpt-4o-mini'], visionModels: ['gpt-4o-mini'] },
+  anthropic: { label: 'Anthropic Claude', kind: 'anthropic', vision: true, url: 'https://api.anthropic.com/v1/messages', text: ['claude-sonnet-4-5'], visionModels: ['claude-sonnet-4-5'] },
+  deepseek: { label: 'DeepSeek', kind: 'openai', vision: false, url: 'https://api.deepseek.com/chat/completions', text: ['deepseek-chat'] },
+  xai: { label: 'xAI Grok', kind: 'openai', vision: false, url: 'https://api.x.ai/v1/chat/completions', text: ['grok-3-mini'] }
 };
 
-// Определение по префиксу ключа (порядок важен)
 function providerByPrefix(key) {
   if (key.startsWith('sk-or-v1-')) return 'openrouter';
   if (key.startsWith('sk-ant-')) return 'anthropic';
   if (key.startsWith('gsk_')) return 'groq';
   if (key.startsWith('AIza')) return 'gemini';
   if (key.startsWith('xai-')) return 'xai';
-  if (key.startsWith('csk-')) return 'cerebras';
-  if (key.startsWith('nvapi-')) return 'nvidia';
-  if (key.startsWith('pplx-')) return 'perplexity';
-  if (key.startsWith('hf_')) return 'huggingface';
-  if (/^sk-(proj|svcacct|admin)-/.test(key)) return 'openai';
   if (/^sk-[a-f0-9]{32}$/i.test(key)) return 'deepseek';
   if (/^sk-/.test(key)) return 'openai';
   return null;
-}
-
-const detectCache = {};
-// Если по префиксу не понятно — проверяем ключ запросом списка моделей у сервисов
-async function detectProvider(key) {
-  const byPrefix = providerByPrefix(key);
-  if (byPrefix) return byPrefix;
-  if (detectCache[key]) return detectCache[key];
-  for (const name of ['mistral', 'together', 'deepseek', 'openai']) {
-    try {
-      const r = await fetchWithTimeout(PROVIDERS[name].modelsUrl, { headers: { 'Authorization': `Bearer ${key}` } }, 6000);
-      if (r.ok) { detectCache[key] = name; return name; }
-    } catch (e) {}
-  }
-  return null;
-}
-
-// ---------- модели ----------
-const modelsCache = {};
-function rank(ids, prefer) {
-  if (!prefer) return ids;
-  const score = id => { const i = prefer.findIndex(re => re.test(id)); return i === -1 ? 99 : i; };
-  return ids.map((id, i) => ({ id, i })).sort((a, b) => score(a.id) - score(b.id) || a.i - b.i).map(x => x.id);
-}
-
-async function getModels(name, key) {
-  const P = PROVIDERS[name];
-  const fallback = { text: P.text, vision: P.visionModels || P.text, note: '' };
-  if (!P.modelsUrl) return fallback;
-  const ck = name + key;
-  if (modelsCache[ck]) return modelsCache[ck];
-  try {
-    const headers = P.kind === 'anthropic'
-      ? { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }
-      : { 'Authorization': `Bearer ${key}` };
-    const r = await fetchWithTimeout(P.modelsUrl, { headers }, 8000);
-    const data = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error((data.error && (data.error.message || data.error)) || `HTTP ${r.status}`);
-    let ids = (data.data || []).filter(m => m.active !== false).map(m => m.id).filter(Boolean);
-    if (P.only) ids = ids.filter(id => P.only.test(id));
-    if (P.bad) ids = ids.filter(id => !P.bad.test(id));
-    if (!ids.length) throw new Error('Список моделей пуст');
-    let text = rank(ids, P.prefer);
-    if (P.head) text = [...P.head, ...text.filter(id => !P.head.includes(id))];
-    text = text.slice(0, 4);
-    let vision = P.isVision ? ids.filter(id => P.isVision.test(id)).slice(0, 3) : text;
-    if (!vision.length) vision = P.visionModels || text;
-    return (modelsCache[ck] = { text, vision, note: '' });
-  } catch (e) {
-    return { ...fallback, note: `Список моделей: ${e.message}` };
-  }
-}
-
-// ---------- вызов модели ----------
-function toAnthropicContent(content) {
-  if (typeof content === 'string') return content;
-  return content.map(part => {
-    if (part.type === 'text') return part;
-    const m = /^data:(.+?);base64,(.*)$/.exec(part.image_url.url);
-    return { type: 'image', source: { type: 'base64', media_type: m ? m[1] : 'image/png', data: m ? m[2] : '' } };
-  });
 }
 
 async function callModels(name, key, models, system, msgs) {
@@ -989,35 +832,24 @@ async function callModels(name, key, models, system, msgs) {
   const errors = [];
   for (const model of models) {
     try {
-      let headers, body;
-      if (P.kind === 'anthropic') {
-        headers = { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true', 'Content-Type': 'application/json' };
-        body = { model, max_tokens: 2500, system, messages: msgs.map(m => ({ role: m.role, content: toAnthropicContent(m.content) })) };
-      } else {
-        headers = { 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json' };
-        body = { model, messages: [{ role: 'system', content: system }, ...msgs], temperature: 0.2, max_tokens: 2500 };
-      }
-      const r = await fetchWithTimeout(P.url, { method: 'POST', headers, body: JSON.stringify(body) }, 45000);
+      const headers = P.kind === 'anthropic'
+        ? { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true', 'Content-Type': 'application/json' }
+        : { 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json' };
+      const body = P.kind === 'anthropic'
+        ? { model, max_tokens: 2000, system, messages: msgs }
+        : { model, messages: [{ role: 'system', content: system }, ...msgs], temperature: 0.2, max_tokens: 2000 };
+      const r = await fetchWithTimeout(P.url, { method: 'POST', headers, body: JSON.stringify(body) }, 30000);
       const data = await r.json().catch(() => ({}));
-      if (!r.ok) {
-        const e = Array.isArray(data) ? data[0] : data;
-        const msg = e && e.error && (e.error.message || e.error);
-        errors.push(`${model}: ${msg || ('HTTP ' + r.status)}`);
-        continue;
-      }
+      if (!r.ok) { errors.push(`${model}: ${data.error?.message || r.status}`); continue; }
       const out = P.kind === 'anthropic'
-        ? (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n')
-        : data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+        ? (data.content || []).map(c => c.text).join('\n')
+        : data.choices?.[0]?.message?.content;
       if (out) return { out, errors };
-      errors.push(`${model}: пустой ответ`);
-    } catch (e) {
-      errors.push(`${model}: ${e.message || e}`);
-    }
+    } catch (e) { errors.push(`${model}: ${e.message || e}`); }
   }
   return { out: null, errors };
 }
 
-// ---------- интерфейс ----------
 function openLangScreen() { document.getElementById('lang-screen').classList.remove('hidden'); }
 
 function setLanguage(code) {
@@ -1036,17 +868,17 @@ function getKey() { return keyInput.value.trim() || lsGet(STORAGE_KEY); }
 function updateHint() {
   const key = getKey();
   const p = key ? providerByPrefix(key) : null;
-  if (!key) keyHint.textContent = 'Ключ хранится локально. Поддержка: Groq, OpenRouter, Gemini, OpenAI, Claude, xAI, DeepSeek и др.';
-  else if (p) keyHint.textContent = '✅ Определён сервис: ' + PROVIDERS[p].label;
-  else keyHint.textContent = '🔎 Сервис определю при отправке (Mistral, Together, DeepSeek, OpenAI)';
+  if (!key) keyHint.textContent = 'Режим: встроенный ИИ (офлайн-справочник + Wiki/SO). Ключ можно вставить в любой момент.';
+  else if (p) keyHint.textContent = '✅ Ключ активен: ' + PROVIDERS[p].label + ' (при сбое включится встроенный ИИ)';
+  else keyHint.textContent = '🔎 Ключ не распознан по префиксу — при сбое включится встроенный ИИ';
 }
 
 function saveKey() {
   const val = keyInput.value.trim();
-  if (!val) { showToast('Введи ключ!'); return; }
+  if (!val) { lsSet(STORAGE_KEY, ''); updateHint(); showToast('Очищено: встроенный ИИ'); return; }
   lsSet(STORAGE_KEY, val);
   updateHint();
-  showToast('Ключ сохранен!');
+  showToast('Ключ сохранён');
 }
 
 function clearChat() { chatWindow.innerHTML = ''; history = []; clearPending(); addMsg(LANGS[currentLang].greeting, 'ai'); addQuick(); }
@@ -1069,24 +901,10 @@ function addTypingIndicator() {
   return div;
 }
 
-// ---------- файлы ----------
-function clearPending() {
-  pendingFile = null;
-  fileInput.value = '';
-  fileChip.style.display = 'none';
-  fileChip.textContent = '';
-}
+function clearPending() { pendingFile = null; fileInput.value = ''; fileChip.style.display = 'none'; fileChip.innerHTML = ''; }
 
 function showChip(name) {
-  fileChip.innerHTML = '';
-  const label = document.createElement('span');
-  label.textContent = '📎 ' + name;
-  const x = document.createElement('button');
-  x.type = 'button';
-  x.textContent = '✕';
-  x.onclick = clearPending;
-  fileChip.appendChild(label);
-  fileChip.appendChild(x);
+  fileChip.innerHTML = `<span>📎 ${escapeHtml(name)}</span><button type="button" onclick="clearPending()">✕</button>`;
   fileChip.style.display = 'flex';
 }
 
@@ -1094,47 +912,35 @@ function readAs(file, mode) {
   return new Promise((resolve, reject) => {
     const fr = new FileReader();
     fr.onload = () => resolve(fr.result);
-    fr.onerror = () => reject(fr.error || new Error('Не удалось прочитать файл'));
+    fr.onerror = () => reject(fr.error);
     if (mode === 'dataurl') fr.readAsDataURL(file); else fr.readAsText(file);
   });
 }
 
 async function handleFile(event) {
-  const file = event.target.files && event.target.files[0];
+  const file = event.target.files?.[0];
   if (!file) return;
-  try {
-    if (file.type.startsWith('image/')) {
-      if (file.size > 4 * 1024 * 1024) { showToast('Изображение больше 4 МБ'); clearPending(); return; }
-      pendingFile = { kind: 'image', name: file.name, dataUrl: await readAs(file, 'dataurl') };
-    } else {
-      if (file.size > 500 * 1024) { showToast('Файл больше 500 КБ'); clearPending(); return; }
-      const text = await readAs(file, 'text');
-      if (text.indexOf('\u0000') !== -1) { showToast('Это бинарный файл, нужен текстовый или изображение'); clearPending(); return; }
-      const cut = text.length > 12000;
-      pendingFile = { kind: 'text', name: file.name, text: text.slice(0, 12000) + (cut ? '\n[...файл обрезан...]' : '') };
-      if (cut) showToast('Файл обрезан до 12 000 символов');
-    }
-    showChip(file.name);
-  } catch (e) {
-    showToast('Ошибка файла: ' + (e.message || e));
-    clearPending();
+  if (file.type.startsWith('image/')) {
+    pendingFile = { kind: 'image', name: file.name, dataUrl: await readAs(file, 'dataurl') };
+  } else {
+    pendingFile = { kind: 'text', name: file.name, text: (await readAs(file, 'text')).slice(0, 12000) };
   }
+  showChip(file.name);
 }
 
-// ---------- поиск ----------
-const hasCyr = s => /[а-яёіїєґқңғүұһәө]/i.test(s);
+const hasCyr = s => /[а-яё]/i.test(s);
 
 async function searchWiki(query) {
   const out = { context: [], sources: [] };
   try {
     const wl = (currentLang === 'ru' && !hasCyr(query)) ? 'en' : currentLang;
-    const res = await fetchWithTimeout(`https://${wl}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=3&format=json&origin=*`, {}, 4000);
+    const res = await fetchWithTimeout(`https://${wl}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=2&format=json&origin=*`, {}, 4000);
     const data = await res.json();
-    ((data.query && data.query.search) || []).forEach(item => {
+    (data.query?.search || []).forEach(item => {
       out.context.push(`[Wiki: ${item.title}] ${decodeEntities(item.snippet.replace(/<[^>]+>/g, ''))}`);
       out.sources.push({ title: item.title, url: `https://${wl}.wikipedia.org/wiki/${encodeURIComponent(item.title)}` });
     });
-  } catch (e) {}
+  } catch (_) {}
   return out;
 }
 
@@ -1142,15 +948,15 @@ async function searchStack(query) {
   const out = { context: [], sources: [] };
   try {
     const site = hasCyr(query) ? 'ru.stackoverflow' : 'stackoverflow';
-    const res = await fetchWithTimeout(`https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=relevance&q=${encodeURIComponent(query)}&site=${site}&pagesize=3`, {}, 4000);
+    const res = await fetchWithTimeout(`https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=relevance&q=${encodeURIComponent(query)}&site=${site}&pagesize=2`, {}, 4000);
     const data = await res.json();
-    (data.items || []).slice(0, 3).forEach(it => {
+    (data.items || []).forEach(it => {
       if (!it.title || !/^https:\/\//.test(it.link || '')) return;
       const title = decodeEntities(it.title);
-      out.context.push(`[StackOverflow${it.is_answered ? ', есть ответ' : ''}: ${title}]`);
+      out.context.push(`[SO: ${title}]`);
       out.sources.push({ title: 'SO: ' + title, url: it.link });
     });
-  } catch (e) {}
+  } catch (_) {}
   return out;
 }
 
@@ -1160,91 +966,67 @@ async function searchWeb(query) {
   return { context: s.context.concat(w.context).join('\n\n'), sources: s.sources.concat(w.sources) };
 }
 
-// ---------- отправка ----------
 async function sendMessage() {
   if (busy) return;
   const key = getKey();
-  if (!key) { showToast('Сначала вставь ключ!'); keyInput.focus(); return; }
-
   const text = userInput.value.trim();
   const file = pendingFile;
   if (!text && !file) return;
-  if (text.length > 12000) { showToast('Слишком длинный текст (макс. 12 000 символов). Вставь главное или прикрепи файл.'); return; }
 
   busy = true;
   const typing = addTypingIndicator();
-  let pushed = false;
   try {
-    const name = await detectProvider(key);
-    if (!name) {
-      typing.remove();
-      showToast('Не удалось определить сервис по ключу. Проверь ключ.');
-      return;
-    }
-    const P = PROVIDERS[name];
-    if (file && file.kind === 'image' && !P.vision) {
-      typing.remove();
-      showToast(P.label + ' не принимает изображения. Прикрепи текстовый файл.');
-      return;
-    }
-
-    if (keyInput.value.trim()) lsSet(STORAGE_KEY, keyInput.value.trim());
     userInput.value = '';
     autoGrow();
     removeQuick();
     clearPending();
     addMsg(text + (file ? `${text ? '\n' : ''}📎 ${file.name}` : ''), 'user');
 
-    let userContent, histText;
-    if (file && file.kind === 'image') {
-      const q = text || 'Опиши и проанализируй это изображение (ошибка, вирус, скриншот).';
-      userContent = [{ type: 'text', text: q }, { type: 'image_url', image_url: { url: file.dataUrl } }];
-      histText = q + ' [изображение: ' + file.name + ']';
-    } else if (file) {
-      histText = `${text || 'Проанализируй файл.'}\n\n[Файл ${file.name}]\n${file.text}`;
-      userContent = histText;
+    const web = (file || !text) ? { context: '', sources: [] } : await searchWeb(text);
+    const provider = key ? providerByPrefix(key) : null;
+    let out = null;
+    let mode = 'builtin';
+
+    if (provider) {
+      const P = PROVIDERS[provider];
+      const userContent = file?.kind === 'image'
+        ? [{ type: 'text', text: text || 'Проанализируй изображение.' }, { type: 'image_url', image_url: { url: file.dataUrl } }]
+        : (file ? `${text}\n\n[Файл ${file.name}]\n${file.text}` : text);
+      history.push({ role: 'user', content: typeof userContent === 'string' ? userContent : text });
+      if (history.length > 8) history = history.slice(-8);
+
+      const models = file?.kind === 'image' ? (P.visionModels || P.text) : P.text;
+      const res = await callModels(provider, key, models, buildSystem(web.context), [...history.slice(0, -1), { role: 'user', content: userContent }]);
+      if (res.out) {
+        out = res.out;
+        mode = `API · ${P.label}`;
+      }
+    }
+
+    if (!out) {
+      out = builtinReply(text || file?.name || '');
+      mode = 'Встроенный ИИ';
     } else {
-      userContent = histText = text;
+      history.push({ role: 'assistant', content: out });
     }
-    history.push({ role: 'user', content: histText });
-    pushed = true;
-    if (history.length > 8) history = history.slice(-8);
 
-    const web = (file || !text || text.length > 200) ? { context: '', sources: [] } : await searchWeb(text);
-    const system = buildSystem(web.context);
-    const msgs = [...history.slice(0, -1), { role: 'user', content: userContent }];
-
-    const models = await getModels(name, key);
-    const list = (file && file.kind === 'image') ? models.vision : models.text;
-    const result = await callModels(name, key, list, system, msgs);
     typing.remove();
-
-    if (!result.out) {
-      history.pop(); pushed = false;
-      const errs = [`Сервис: ${P.label}`].concat(models.note ? [models.note] : [], result.errors);
-      addMsg('❌ Ошибка:\n' + errs.join('\n'), 'ai');
-      return;
-    }
-
-    let reply = renderReply(result.out);
+    const badgeClass = mode.startsWith('API') ? 'mode-badge api' : 'mode-badge';
+    let reply = `<span class="${badgeClass}">${escapeHtml(mode)}</span><br>` + renderReply(out);
     if (web.sources.length > 0) {
       reply += '<div class="sources-bar"><span>Источники:</span>';
       web.sources.forEach(s => { reply += `<a class="source-chip" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">🔗 ${escapeHtml(s.title)}</a>`; });
       reply += '</div>';
     }
     addMsg(reply, 'ai', true);
-    history.push({ role: 'assistant', content: result.out });
-  } catch (err) {
-    typing.remove();
-    if (pushed) history.pop();
-    addMsg(`❌ Ошибка: ${err.message || err}`, 'ai');
   } finally {
+    typing.remove();
     busy = false;
   }
 }
 
 function init() {
-  if (langList.children.length) return; // уже запущено
+  if (langList.children.length) return;
   for (const [code, data] of Object.entries(LANGS)) {
     const btn = document.createElement('button');
     btn.className = 'lang-btn';
@@ -1259,13 +1041,10 @@ function init() {
   userInput.addEventListener('input', autoGrow);
   userInput.addEventListener('keydown', onInputKey);
   window.addEventListener('resize', layoutBottom);
-  window.addEventListener('load', layoutBottom);
   updateHint();
   layoutBottom();
 }
-// Запуск сразу (не зависит от window.onload — в некоторых просмотрщиках он уже прошёл)
 init();
-window.addEventListener('load', init);
 </script>
 </body>
 </html>

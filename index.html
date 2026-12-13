@@ -119,12 +119,7 @@ body {
 .header-btn:hover { border-color: rgba(56, 189, 248, 0.6); color: #7dd3fc; }
 .header-btn.active { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
 
-.vibe-strip {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
+.vibe-strip { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 .vibe-strip::-webkit-scrollbar { display: none; }
 .vibe-chip {
   flex-shrink: 0;
@@ -137,11 +132,7 @@ body {
   font-weight: 600;
   cursor: pointer;
 }
-.vibe-chip.active {
-  background: linear-gradient(135deg, #0ea5e9, #6366f1);
-  border-color: transparent;
-  color: #fff;
-}
+.vibe-chip.active { background: linear-gradient(135deg, #0ea5e9, #6366f1); border-color: transparent; color: #fff; }
 
 .key-bar {
   display: flex;
@@ -175,10 +166,7 @@ body {
   font-size: 0.78em;
   white-space: nowrap;
 }
-.key-bar button.sec {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
+.key-bar button.sec { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12); }
 
 .key-hint { font-size: 0.7em; color: #94a3b8; padding-left: 4px; }
 
@@ -226,16 +214,8 @@ body {
   border: 1px solid rgba(16, 185, 129, 0.4);
   color: #6ee7b7;
 }
-.mode-badge.api {
-  background: rgba(56, 189, 248, 0.16);
-  border-color: rgba(56, 189, 248, 0.45);
-  color: #7dd3fc;
-}
-.mode-badge.warn {
-  background: rgba(245, 158, 11, 0.16);
-  border-color: rgba(245, 158, 11, 0.45);
-  color: #fcd34d;
-}
+.mode-badge.api { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc; }
+.mode-badge.warn { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
 
 .err-box {
   margin-top: 10px;
@@ -299,10 +279,7 @@ body {
   display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end;
 }
 
-.code-strip {
-  flex: 0 0 100%;
-  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
-}
+.code-strip { flex: 0 0 100%; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 .code-strip::-webkit-scrollbar { display: none; }
 .code-chip {
   flex-shrink: 0;
@@ -351,55 +328,20 @@ button.send-btn svg { width: 20px; height: 20px; fill: #fff; }
   color: #7dd3fc; padding: 7px 12px; border-radius: 999px; font-size: 0.8em; cursor: pointer;
 }
 
-.ic {
-  background: rgba(56, 189, 248, 0.16); padding: 2px 6px; border-radius: 4px;
-  color: #7dd3fc; font-family: 'JetBrains Mono', monospace; font-size: 0.9em;
-}
-.code-wrap {
-  margin: 10px 0; border-radius: 12px; overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.09); background: rgba(2, 6, 23, 0.9);
-}
-.code-head {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 6px 10px; background: rgba(255, 255, 255, 0.05);
-  font-family: 'JetBrains Mono', monospace; font-size: 0.72em; color: #94a3b8;
-}
-.code-head button {
-  background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
-  color: #7dd3fc; border-radius: 6px; padding: 3px 10px; cursor: pointer;
-}
-.code-wrap pre {
-  margin: 0; padding: 12px; overflow-x: auto; white-space: pre;
-  font-family: 'JetBrains Mono', monospace; font-size: 0.82em; line-height: 1.5; color: #e2e8f0;
-}
+.ic { background: rgba(56, 189, 248, 0.16); padding: 2px 6px; border-radius: 4px; color: #7dd3fc; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+.code-wrap { margin: 10px 0; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.09); background: rgba(2, 6, 23, 0.9); }
+.code-head { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: rgba(255, 255, 255, 0.05); font-family: 'JetBrains Mono', monospace; font-size: 0.72em; color: #94a3b8; }
+.code-head button { background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc; border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+.code-wrap pre { margin: 0; padding: 12px; overflow-x: auto; white-space: pre; font-family: 'JetBrains Mono', monospace; font-size: 0.82em; line-height: 1.5; color: #e2e8f0; }
 
-#lang-screen {
-  position: fixed; inset: 0; background: rgba(3, 5, 10, 0.86); backdrop-filter: blur(24px);
-  z-index: 1000; display: flex; flex-direction: column; justify-content: center; align-items: center;
-  padding: 20px; transition: opacity 0.4s;
-}
+#lang-screen { position: fixed; inset: 0; background: rgba(3, 5, 10, 0.86); backdrop-filter: blur(24px); z-index: 1000; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; transition: opacity 0.4s; }
 #lang-screen.hidden { opacity: 0; pointer-events: none; }
 .lang-header { text-align: center; margin-bottom: 24px; }
-.lang-header h2 {
-  font-size: 2.6em; font-weight: 800;
-  background: linear-gradient(135deg, #fff, #38bdf8, #8b5cf6);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-}
-.lang-container {
-  width: 100%; max-width: 600px; max-height: 62vh; overflow-y: auto;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px;
-}
-.lang-btn {
-  background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 15px; border-radius: 15px; color: #e2e8f0; font-weight: 600; cursor: pointer; text-align: left;
-}
+.lang-header h2 { font-size: 2.6em; font-weight: 800; background: linear-gradient(135deg, #fff, #38bdf8, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.lang-container { width: 100%; max-width: 600px; max-height: 62vh; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.lang-btn { background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); padding: 15px; border-radius: 15px; color: #e2e8f0; font-weight: 600; cursor: pointer; text-align: left; }
 
-.toast {
-  position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
-  background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff;
-  padding: 10px 18px; border-radius: 10px; font-size: 0.88em; opacity: 0;
-  transition: 0.25s; z-index: 2000; pointer-events: none;
-}
+.toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 0.88em; opacity: 0; transition: 0.25s; z-index: 2000; pointer-events: none; }
 .toast.show { opacity: 1; }
 </style>
 </head>
@@ -461,10 +403,10 @@ button.send-btn svg { width: 20px; height: 20px; fill: #fff; }
 </div>
 
 <script>
-const STORAGE_KEY = 'AIHUH_UNIVERSAL_KEY_V2';
-const CODE_LANG_KEY = 'AIHUH_CODE_LANG_V2';
-const ENGINE_MODE_KEY = 'AIHUH_ENGINE_MODE_V2';
-const VIBE_MODE_KEY = 'AIHUH_VIBE_MODE_V2';
+const STORAGE_KEY = 'AIHUH_UNIVERSAL_KEY_V3';
+const CODE_LANG_KEY = 'AIHUH_CODE_LANG_V3';
+const ENGINE_MODE_KEY = 'AIHUH_ENGINE_MODE_V3';
+const VIBE_MODE_KEY = 'AIHUH_VIBE_MODE_V3';
 const FENCE = String.fromCharCode(96).repeat(3);
 
 const chatWindow = document.getElementById('chatWindow');
@@ -498,30 +440,14 @@ const VIBES = {
     sub: 'IT CORE · OMNI ANSWERS · ULTRA',
     prompt: 'Ты — AIHUH Omni IT. Отвечай на любые вопросы (жизнь, учёба, математика, языки, тексты, игры), но основной фокус и глубина — на IT: код, архитектура, сети, Linux/Windows, безопасность и автоматизация. Код — в блоках ```язык```, опасные команды помечай ⚠️.'
   },
-  it_deep: {
-    label: '💻 IT Хардкор',
-    sub: 'IT · CODING · SECURITY',
-    prompt: 'Ты — senior-инженер по разработке, сетям и безопасности. Максимум практики, точные команды и разбор причин.'
-  },
-  study: {
-    label: '📚 Учёба и языки',
-    sub: 'STUDY · MATH · LANGUAGES',
-    prompt: 'Ты — сильный репетитор (математика, логика, языки, CS). Объясняй коротко и по шагам.'
-  },
-  creative: {
-    label: '🔥 Тексты и идеи',
-    sub: 'CREATIVE · COPY · BRAINSTORM',
-    prompt: 'Ты — креативный соавтор для постов, проектов, сценариев и мемов без воды.'
-  }
+  it_deep: { label: '💻 IT Хардкор', sub: 'IT · CODING · SECURITY', prompt: 'Ты — senior-инженер по разработке, сетям и безопасности. Максимум практики, точные команды и разбор причин.' },
+  study: { label: '📚 Учёба и языки', sub: 'STUDY · MATH · LANGUAGES', prompt: 'Ты — сильный репетитор (математика, логика, языки, CS). Объясняй коротко и по шагам.' },
+  creative: { label: '🔥 Тексты и идеи', sub: 'CREATIVE · COPY · BRAINSTORM', prompt: 'Ты — креативный соавтор для постов, проектов, сценариев и мемов без воды.' }
 };
 
 const LANGS = {
   ru: { name: '🇷🇺 Русский', lang: 'Russian', greeting: 'Привет! Это **AIHUH Omni IT** — отвечаю на любые вопросы, но в основе **IT, код, сети, безопасность, логика и т.д.**', placeholder: 'Любой вопрос (в основе IT, код, сети, логика и т.д.)...' },
-  en: { name: '🇺🇸 English', lang: 'English', greeting: 'Hi! This is **AIHUH Omni IT** — answers anything, with IT, code, networks, and security at the core.', placeholder: 'Ask anything (IT-first, code, networks, logic)...' },
-  uz: { name: "🇺🇿 O'zbekcha", lang: 'Uzbek', greeting: "Salom! Bu **AIHUH Omni IT** — har qanday savol, asosi IT va tizimlar.", placeholder: "Istalgan savol..." },
-  kk: { name: '🇰🇿 Қазақша', lang: 'Kazakh', greeting: 'Сәлем! Бұл **AIHUH Omni IT**.', placeholder: 'Кез келген сұрақ...' },
-  tr: { name: '🇹🇷 Türkçe', lang: 'Turkish', greeting: 'Merhaba! **AIHUH Omni IT** hazır.', placeholder: 'Her şeyi sor...' },
-  uk: { name: '🇺🇦 Українська', lang: 'Ukrainian', greeting: 'Привіт! Це **AIHUH Omni IT**.', placeholder: 'Будь-яке питання...' }
+  en: { name: '🇺🇸 English', lang: 'English', greeting: 'Hi! This is **AIHUH Omni IT** — answers anything, with IT, code, networks, and security at the core.', placeholder: 'Ask anything...' }
 };
 
 const PROG_LANGS = ['Python', 'JavaScript', 'TypeScript', 'HTML/CSS', 'C++', 'C#', 'Java', 'Kotlin', 'Go', 'Rust', 'PHP', 'SQL', 'Bash', 'PowerShell', 'Lua'];
@@ -531,13 +457,11 @@ const QUICK = {
     ['π 50 знаков', 'Первые 50 символов числа пи'],
     ['📶 Wi-Fi CMD', 'Как посмотреть сохранённые профили Wi-Fi и ключи в CMD'],
     ['🐳 Git / Docker', 'Частые команды Git и Docker для отладки'],
-    ['🧮 Расчёт', 'Посчитай: (1250 * 0.18) + 340'],
-    ['🇨🇳 Китайский', 'Разбери фразу: 你好，今天天气怎么样']
+    ['🧮 Расчёт', 'Посчитай: (1250 * 0.18) + 340']
   ],
   en: [
     ['π 50 digits', 'First 50 digits of pi'],
-    ['📶 Wi-Fi CMD', 'How to check saved Wi-Fi profiles in CMD'],
-    ['🐳 Git / Docker', 'Useful Git and Docker debug commands']
+    ['📶 Wi-Fi CMD', 'How to check saved Wi-Fi profiles in CMD']
   ]
 };
 
@@ -583,12 +507,17 @@ const OMNI_IT_PACKS = [
   { re: /(wifi|wi-?fi|netsh|wlan)/i, title: '📶 Профили Wi-Fi (CMD)', body: `${FENCE}cmd\nnetsh wlan show profiles\nnetsh wlan show profile name="ИМЯ_СЕТИ" key=clear\n${FENCE}` },
   { re: /(вирус|троян|malware|диспетчер задач|0x80070005|0x800f081f|bsod)/i, title: '🛡 Диагностика Windows', body: `${FENCE}powershell\nsfc /scannow\nDISM /Online /Cleanup-Image /RestoreHealth\ntasklist /svc\n${FENCE}` },
   { re: /(git|docker|sql|сеть|dns|ping|порт)/i, title: '⚡ Git / Docker / Сеть', body: `${FENCE}bash\ngit status -sb\ndocker compose ps\nping -c 4 1.1.1.1\n${FENCE}` },
-  { re: /(шахмат|chess|эндшпиль|оппозиц)/i, title: '♟ Шахматы — база', body: '• Контроль центра и быстрое развитие фигур.\n• Оппозиция королей в эндшпиле.\n• Проверка шахов, взятий и вилок перед ходом.' },
-  { re: /(китайск|hsk|пиньинь|pinyin|你好)/i, title: '🇨🇳 Китайский (HSK 1)', body: '• **你好 (nǐ hǎo)** — привет.\n• **今天天气怎么样 (jīntiān tiānqì zěnmeyàng)** — какая погода?\n• **谢谢 (xièxie)** — спасибо.' }
+  { re: /(шахмат|chess|эндшпиль|оппозиц)/i, title: '♟ Шахматы — база', body: '• Контроль центра и быстрое развитие фигур.\n• Оппозиция королей в эндшпиле.\n• Проверка шахов, взятий и вилок перед ходом.' }
 ];
 
 function isChitChat(q) {
   return /^(привет|здравствуй|hi|hello|йо|ку|кто ты|ты кто|как дела|что умеешь)/i.test(q.trim());
+}
+
+function hashSeed(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return Math.abs(h);
 }
 
 function builtinOmniItEngine(text, apiErrors, webContext) {
@@ -598,16 +527,20 @@ function builtinOmniItEngine(text, apiErrors, webContext) {
     return `Я **AIHUH Omni IT** — отвечаю на любые вопросы, но в основе **IT, код, сети, безопасность, логика и т.д.**${note}`;
   }
 
+  if (/вероятност|шанс|рандом/i.test(q)) {
+    const pct = (hashSeed(q.toLowerCase()) % 91) + 5;
+    return `**Оценка (эвристика):** ~**${pct}%** — если это не мем, уточни условия или данные (в IT это лучше считать по логам/метрикам).`;
+  }
+
   const mathRes = evalSafeMath(q);
   const hits = OMNI_IT_PACKS.filter(p => p.re.test(q));
   const parts = [];
-
   if (mathRes) parts.push(`**🧮 Расчёт:** ${mathRes}`);
   if (hits.length > 0) hits.slice(0, 2).forEach(h => parts.push(`**${h.title}**\n${h.body}`));
   if (webContext) parts.push(`**Справка из поиска:**\n${webContext.slice(0, 700)}`);
 
   if (parts.length === 0) {
-    parts.push(`**AIHUH Omni IT (локальный режим)**\nПо теме *«${q.slice(0, 140)}»* точного локального шаблона нет — если нужен глубокий ответ, проверь ключ API кнопкой **Тест** или уточни задачу (код, конфиг, формула, условие).`);
+    parts.push(`**AIHUH Omni IT (локальный режим)**\nПо *«${q.slice(0, 140)}»* нужен облачный ответ: проверь ключ кнопкой **Тест** и убедись, что выбран **Гибрид** или **Только API**.`);
   }
   return parts.join('\n\n');
 }
@@ -627,7 +560,7 @@ function fetchWithTimeout(url, options, ms) {
 }
 
 const hasCyr = s => /[а-яё]/i.test(s);
-const isSafeSearch = q => !/(долбо|дебил|идиот|вертолёт|мем|прикол)/i.test(q) && q.trim().length >= 3 && !isChitChat(q);
+const isSafeSearch = q => !/(долбо|дебил|идиот|вертолёт|мем|прикол|лелю)/i.test(q) && q.trim().length >= 3 && !isChitChat(q);
 
 async function searchWiki(query) {
   const out = { context: [], sources: [] };
@@ -834,6 +767,10 @@ function addQuick() {
 
 function getKey() { return keyInput.value.trim() || lsGet(STORAGE_KEY); }
 
+function applyModeLabel() {
+  modeToggleBtn.textContent = 'Режим: ' + (engineMode === 'hybrid' ? 'Гибрид' : (engineMode === 'builtin' ? 'Встроенный' : 'Только API'));
+}
+
 function updateHint() {
   const key = getKey();
   const p = providerByPrefix(key);
@@ -846,7 +783,7 @@ function updateHint() {
 function toggleEngineMode() {
   engineMode = engineMode === 'hybrid' ? 'builtin' : (engineMode === 'builtin' ? 'api' : 'hybrid');
   lsSet(ENGINE_MODE_KEY, engineMode);
-  modeToggleBtn.textContent = 'Режим: ' + (engineMode === 'hybrid' ? 'Гибрид' : (engineMode === 'builtin' ? 'Встроенный' : 'Только API'));
+  applyModeLabel();
   updateHint();
   showToast(modeToggleBtn.textContent);
 }
@@ -876,8 +813,13 @@ function buildVibeStrip() {
 function saveKey() {
   const v = keyInput.value.trim();
   lsSet(STORAGE_KEY, v);
+  if (v && engineMode === 'builtin') {
+    engineMode = 'hybrid';
+    lsSet(ENGINE_MODE_KEY, engineMode);
+    applyModeLabel();
+  }
   updateHint();
-  showToast(v ? 'Ключ сохранён' : 'Ключ очищен');
+  showToast(v ? 'Ключ сохранён (Гибрид включён)' : 'Ключ очищен');
 }
 
 async function testKey() {
@@ -1044,7 +986,7 @@ function init() {
 
   const savedMode = lsGet(ENGINE_MODE_KEY);
   if (['hybrid', 'builtin', 'api'].includes(savedMode)) engineMode = savedMode;
-  modeToggleBtn.textContent = 'Режим: ' + (engineMode === 'hybrid' ? 'Гибрид' : (engineMode === 'builtin' ? 'Встроенный' : 'Только API'));
+  applyModeLabel();
 
   const savedKey = lsGet(STORAGE_KEY);
   if (savedKey) keyInput.value = savedKey;

@@ -489,13 +489,13 @@ const QUICK = {
 
 const PROVIDERS = {
   aq: {
-    label: 'Google AQ / Express',
-    kind: 'openai',
+    label: 'Google AQ / Gemini REST',
+    kind: 'gemini_native',
     vision: true,
-    url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+    baseUrl: 'https://generativelanguage.googleapis.com/v1beta/models',
     modelsUrl: null,
-    text: ['gemini-2.5-flash', 'gemini-flash-latest'],
-    visionModels: ['gemini-2.5-flash', 'gemini-flash-latest']
+    text: ['gemini-2.5-flash', 'gemini-2.0-flash'],
+    visionModels: ['gemini-2.5-flash', 'gemini-2.0-flash']
   },
   groq: {
     label: 'Groq',
@@ -507,7 +507,14 @@ const PROVIDERS = {
     visionModels: ['meta-llama/llama-4-scout-17b-16e-instruct']
   },
   openrouter: { label: 'OpenRouter', kind: 'openai', vision: true, url: 'https://openrouter.ai/api/v1/chat/completions', text: ['openrouter/free'], visionModels: ['openrouter/free'] },
-  gemini: { label: 'Google Gemini', kind: 'openai', vision: true, url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', text: ['gemini-flash-latest'], visionModels: ['gemini-flash-latest'] },
+  gemini: {
+    label: 'Google Gemini',
+    kind: 'gemini_native',
+    vision: true,
+    baseUrl: 'https://generativelanguage.googleapis.com/v1beta/models',
+    text: ['gemini-2.5-flash', 'gemini-2.0-flash'],
+    visionModels: ['gemini-2.5-flash', 'gemini-2.0-flash']
+  },
   openai: { label: 'OpenAI', kind: 'openai', vision: true, url: 'https://api.openai.com/v1/chat/completions', text: ['gpt-4o-mini'], visionModels: ['gpt-4o-mini'] },
   anthropic: { label: 'Anthropic Claude', kind: 'anthropic', vision: true, url: 'https://api.anthropic.com/v1/messages', text: ['claude-sonnet-4-5'], visionModels: ['claude-sonnet-4-5'] },
   deepseek: { label: 'DeepSeek', kind: 'openai', vision: false, url: 'https://api.deepseek.com/chat/completions', text: ['deepseek-chat'] },
@@ -623,6 +630,7 @@ function escapeHtml(s) {
 }
 function decodeEntities(s) { const t = document.createElement('textarea'); t.innerHTML = s; return t.value; }
 function showToast(text) { toast.textContent = text; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2300); }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function fetchWithTimeout(url, options, ms) {
   return new Promise((resolve, reject) => {
@@ -698,7 +706,23 @@ async function fetchDynamicModels(name, key) {
   } catch (_) { return []; }
 }
 
-async function callModels(name, key, models, system, msgs) {
+function toGeminiContents(msgs, file) {
+  return msgs.map((m, idx) => {
+    const role = m.role === 'assistant' ? 'model' : 'user';
+    const isLast = idx === msgs.length - 1;
+    if (isLast && file?.kind === 'image' && role === 'user') {
+      const match = /^data:([^;]+);base64,(.+)$/.exec(file.dataUrl || '');
+      const parts = [];
+      if (match) parts.push({ inline_data: { mime_type: match[1], data: match[2] } });
+      parts.push({ text: typeof m.content === 'string' ? m.content : (m.content?.find?.(x => x.type === 'text')?.text || 'Проанализируй изображение.') });
+      return { role, parts };
+    }
+    const text = typeof m.content === 'string' ? m.content : (Array.isArray(m.content) ? m.content.filter(x => x.type === 'text').map(x => x.text).join('\n') : '');
+    return { role, parts: [{ text }] };
+  });
+}
+
+async function callModels(name, key, models, system, msgs, file = null) {
   const P = PROVIDERS[name];
   const errors = [];
   let list = [...models];
@@ -709,23 +733,58 @@ async function callModels(name, key, models, system, msgs) {
   list = [...new Set(list)];
 
   for (const model of list) {
-    try {
-      const headers = P.kind === 'anthropic'
-        ? { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true', 'Content-Type': 'application/json' }
-        : (name === 'aq'
-            ? { 'x-goog-api-key': key, 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json' }
-            : { 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json' });
-      const body = P.kind === 'anthropic'
-        ? { model, max_tokens: 2000, system, messages: msgs }
-        : { model, messages: [{ role: 'system', content: system }, ...msgs], temperature: 0.2, max_tokens: 2000 };
-      const r = await fetchWithTimeout(P.url, { method: 'POST', headers, body: JSON.stringify(body) }, 25000);
-      const d = await r.json().catch(() => ({}));
-      if (!r.ok) { errors.push(`${model}: ${d.error?.message || ('HTTP ' + r.status)}`); continue; }
-      const out = P.kind === 'anthropic'
-        ? (d.content || []).map(c => c.text).join('\n')
-        : d.choices?.[0]?.message?.content;
-      if (out) return { out, errors };
-    } catch (e) { errors.push(`${model}: ${e.message || e}`); }
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        if (P.kind === 'gemini_native') {
+          const endpoint = `${P.baseUrl}/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+          const body = {
+            systemInstruction: { parts: [{ text: system }] },
+            contents: toGeminiContents(msgs, file),
+            generationConfig: { temperature: 0.2, maxOutputTokens: 2000 }
+          };
+          const r = await fetchWithTimeout(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+          }, 25000);
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok) {
+            const msg = d.error?.message || ('HTTP ' + r.status);
+            errors.push(`${model}: ${msg}`);
+            if ((r.status === 503 || r.status === 429) && attempt === 0) { await sleep(700); continue; }
+            break;
+          }
+          const out = (d.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('\n').trim();
+          if (out) return { out, errors };
+          errors.push(`${model}: пустой ответ`);
+          break;
+        }
+
+        const headers = P.kind === 'anthropic'
+          ? { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true', 'Content-Type': 'application/json' }
+          : { 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json' };
+        const body = P.kind === 'anthropic'
+          ? { model, max_tokens: 2000, system, messages: msgs }
+          : { model, messages: [{ role: 'system', content: system }, ...msgs], temperature: 0.2, max_tokens: 2000 };
+        const r = await fetchWithTimeout(P.url, { method: 'POST', headers, body: JSON.stringify(body) }, 25000);
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          const msg = d.error?.message || ('HTTP ' + r.status);
+          errors.push(`${model}: ${msg}`);
+          if ((r.status === 503 || r.status === 429) && attempt === 0) { await sleep(700); continue; }
+          break;
+        }
+        const out = P.kind === 'anthropic'
+          ? (d.content || []).map(c => c.text).join('\n')
+          : d.choices?.[0]?.message?.content;
+        if (out) return { out, errors };
+        break;
+      } catch (e) {
+        errors.push(`${model}: ${e.message || e}`);
+        if (attempt === 0) { await sleep(500); continue; }
+        break;
+      }
+    }
   }
   return { out: null, errors };
 }
@@ -945,7 +1004,7 @@ async function sendMessage() {
       if (history.length > 8) history = history.slice(-8);
 
       const models = file?.kind === 'image' ? (P.visionModels || P.text) : P.text;
-      const res = await callModels(provider, key, models, buildSystem(web.context), [...history.slice(0, -1), { role: 'user', content: userContent }]);
+      const res = await callModels(provider, key, models, buildSystem(web.context), [...history.slice(0, -1), { role: 'user', content: userContent }], file);
       apiErrors = res.errors || [];
       if (res.out) {
         out = res.out;
